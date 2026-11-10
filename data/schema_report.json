@@ -1,0 +1,192 @@
+{
+  "schemas": {
+    "artifacts": [
+      {
+        "column": "repo_full_name",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "path",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "filename",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "location_class",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "file_sha",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "discovered_at",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "content",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "content_fetched",
+        "type": "BIGINT"
+      },
+      {
+        "column": "frontmatter_valid",
+        "type": "BIGINT"
+      },
+      {
+        "column": "name",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "description",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "body_chars",
+        "type": "BIGINT"
+      },
+      {
+        "column": "history_fetched",
+        "type": "BIGINT"
+      },
+      {
+        "column": "composition_fetched",
+        "type": "BIGINT"
+      },
+      {
+        "column": "dedup_primary",
+        "type": "BIGINT"
+      },
+      {
+        "column": "first_commit_at",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "last_commit_at",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "commit_count",
+        "type": "BIGINT"
+      },
+      {
+        "column": "sibling_count",
+        "type": "BIGINT"
+      },
+      {
+        "column": "sibling_bytes",
+        "type": "BIGINT"
+      },
+      {
+        "column": "has_scripts",
+        "type": "BIGINT"
+      },
+      {
+        "column": "has_references",
+        "type": "BIGINT"
+      },
+      {
+        "column": "content_sha_ok",
+        "type": "BIGINT"
+      },
+      {
+        "column": "composition_truncated",
+        "type": "BIGINT"
+      },
+      {
+        "column": "first_commit_author",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "first_commit_author_type",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "first_commit_message",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "last_commit_author",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "last_commit_author_type",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "last_commit_message",
+        "type": "VARCHAR"
+      }
+    ],
+    "repos": [
+      {
+        "column": "full_name",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "owner",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "stars",
+        "type": "BIGINT"
+      },
+      {
+        "column": "forks",
+        "type": "BIGINT"
+      },
+      {
+        "column": "is_fork",
+        "type": "BIGINT"
+      },
+      {
+        "column": "language",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "license",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "description",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "created_at",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "pushed_at",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "metadata_fetched",
+        "type": "BIGINT"
+      }
+    ]
+  },
+  "metrics": {
+    "artifact_rows": 3797117,
+    "repository_rows": 282200,
+    "distinct_contents": 1877981,
+    "distinct_artifact_repositories": 282200,
+    "distinct_owners": 195841,
+    "missing_content_hashes": 0,
+    "malformed_content_hashes": 0,
+    "missing_artifact_repositories": 0,
+    "missing_artifact_paths": 0,
+    "missing_repository_names": 0,
+    "missing_repository_owners": 0,
+    "duplicate_repository_name_rows": 0,
+    "duplicate_repository_path_rows": 0,
+    "distinct_content_repository_pairs": 3127142,
+    "unmatched_artifact_rows": 0,
+    "joined_rows": 3797117,
+    "joined_rows_missing_owner": 0,
+    "extra_occurrences_within_content_repository_pairs": 669975
+  }
+}
