@@ -1,5 +1,5 @@
 {
-  "output": "data/processed/skill_repositories.parquet",
+  "output": "data/processed/rq1_skill_repository_owners.parquet",
   "columns": [
     "content_hash",
     "repository_id",

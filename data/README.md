@@ -33,10 +33,10 @@ See [relationships.md](relationships.md) for the verified RQ1 fields, join,
 and cleaning implications. [schema_report.json](schema_report.json) records
 the complete inspected schemas and validation counts.
 
-## Consistent reuse table
+## RQ1 skill content, repository, and owner table
 
 Run `.venv/bin/python scripts/build_reuse_table.py` to create
-`data/processed/skill_repositories.parquet` with three string columns:
+`data/processed/rq1_skill_repository_owners.parquet` with three string columns:
 `content_hash`, `repository_id`, and `owner_id`. Each row represents one
 distinct content–repository pair. Repository and owner IDs are the names from
 the source snapshot. All source occurrences contribute, including copies that
@@ -55,6 +55,6 @@ To query it in Python:
 ```python
 import duckdb
 
-table = duckdb.read_parquet('data/processed/skill_repositories.parquet')
+table = duckdb.read_parquet('data/processed/rq1_skill_repository_owners.parquet')
 table.limit(10).show()
 ```

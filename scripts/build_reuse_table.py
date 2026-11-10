@@ -53,7 +53,7 @@ def main():
         raise ValueError(f'{invalid} occurrences have missing or invalid identifiers.')
 
     con.execute('CREATE TEMP TABLE reuse AS SELECT DISTINCT * FROM occurrences')
-    output = output_dir / 'skill_repositories.parquet'
+    output = output_dir / 'rq1_skill_repository_owners.parquet'
     con.sql('SELECT * FROM reuse ORDER BY content_hash, repository_id').write_parquet(
         str(output), compression='zstd'
     )

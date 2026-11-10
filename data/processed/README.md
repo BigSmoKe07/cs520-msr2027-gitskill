@@ -1,6 +1,13 @@
 # Cleaned RQ1 dataset
 
-`skill_repositories.parquet` contains three string columns:
+This table supports RQ1 by linking identical skill contents to repositories and
+their owners. It can also supply reuse counts for RQ2, but is not a complete
+RQ2 feature dataset. RQ2 additionally needs description and body properties,
+bundled-resource features, and repository characteristics such as stars,
+language, and age. The downloaded raw tables contain additional source fields
+that can be used to construct those features.
+
+`rq1_skill_repository_owners.parquet` contains three string columns:
 
 | Column | Source | Meaning |
 | --- | --- | --- |
