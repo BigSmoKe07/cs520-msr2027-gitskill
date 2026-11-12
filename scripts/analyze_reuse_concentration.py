@@ -3,9 +3,10 @@
 Run: .venv/bin/python scripts/analyze_reuse_concentration.py
 
 Input is the Task 1 table, one row per distinct content-repository pair. Top-k
-groups take the ceil(k * n) contents with the most repositories; tied contents
-have equal counts, so shares do not depend on tie order. Definitions and
-results are in data/analysis/concentration.md.
+groups take the ceil(k * n) contents with the most repositories; owner shares
+rank contents by owner count instead. Tied contents have equal counts, so
+shares do not depend on tie order. Definitions and results are in
+data/analysis/concentration.md.
 """
 
 import csv

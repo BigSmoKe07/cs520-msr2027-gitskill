@@ -15,8 +15,8 @@ project root:
 .venv/bin/python scripts/analyze_reuse_concentration.py
 ```
 
-The script stops if the table does not match the row and content counts in
-`data/processed/validation.json`, so results always describe the full dataset.
+The script stops if the table's row or content count differs from
+`data/processed/validation.json`, which catches a partial or stale table.
 
 Outputs in `data/analysis/`:
 
@@ -35,9 +35,10 @@ distinct owner accounts.
 
 - **Repository occurrences**: the sum of repository counts, which equals the
   number of content–repository pairs (3,127,142).
-- **Owner occurrences**: the sum of owner counts (2,962,403). Shares are
-  computed after ranking contents by owner count, so one owner copying a skill
-  into many of their own repositories does not inflate them.
+- **Owner occurrences**: the sum of owner counts (2,962,403), so one owner
+  copying a skill into several of their own repositories counts once. Owner
+  shares rank contents by owner count, the way repository shares rank them by
+  repository count.
 - **Cross-repository copies**: the sum of repository count minus one
   (1,249,161). This counts repositories beyond the first for each content, so
   contents found in a single repository contribute nothing. It measures the
@@ -79,8 +80,8 @@ occurrences (78.6%) lie outside the top 1%. Concentration is therefore much
 stronger when measured on cross-repository copies than on all occurrences.
 
 Owner-based shares are within one percentage point of repository-based shares
-at every cutoff. The concentration does not come from single owners copying a
-skill across their own repositories.
+at every cutoff, each with contents ranked by its own count. The concentration
+does not come from single owners copying a skill across their own repositories.
 
 The rank-frequency plot shows a heavy tail: counts fall steadily from 951
 repositories at rank 1 to 13 at the top-1% cutoff (rank 18,780), then step down
