@@ -20,7 +20,7 @@ def main():
             for row in con.execute(f'DESCRIBE {table}').fetchall()
         ]
 
-    # Materialize only identifiers to avoid repeatedly scanning full source tables.
+    # Materialize identifiers once instead of rescanning the full tables.
     con.execute('CREATE TEMP TABLE skill_keys AS SELECT file_sha, repo_full_name, path FROM artifacts')
     con.execute('CREATE TEMP TABLE repo_keys AS SELECT full_name, owner FROM repos')
 

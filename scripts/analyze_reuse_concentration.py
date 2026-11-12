@@ -1,12 +1,10 @@
-"""Measure how concentrated cross-repository skill reuse is (RQ1, Task 3).
+"""Measure how concentrated skill reuse is (RQ1, Task 3).
 
 Run: .venv/bin/python scripts/analyze_reuse_concentration.py
 
-Input is the Task 1 table, one row per distinct content-repository pair. Top-k
-groups take the ceil(k * n) contents with the most repositories; owner shares
-rank contents by owner count instead. Tied contents have equal counts, so
-shares do not depend on tie order. Definitions and results are in
-data/analysis/concentration.md.
+Top-k groups are the ceil(k * n) contents with the most repositories (most
+owners, for owner shares). Tied contents share a count, so tie order cannot
+change a share. See data/analysis/concentration.md.
 """
 
 import csv
@@ -23,7 +21,7 @@ os.environ.setdefault('MPLCONFIGDIR', str(Path(tempfile.gettempdir()) / 'gitskil
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-import numpy as np  # installed as a matplotlib dependency
+import numpy as np  # ships with matplotlib
 
 ROOT = Path(__file__).resolve().parents[1]
 TOP_PERCENTS = ('0.1', '1', '5', '10')
@@ -50,10 +48,10 @@ def main():
     ''').fetchnumpy()
     repos = np.sort(counts['repo_count'])[::-1]
     owners = np.sort(counts['owner_count'])[::-1]
-    copies = repos - 1  # repositories beyond the first; zero for single-repository contents
+    copies = repos - 1  # repositories beyond each content's first
     n = len(repos)
 
-    # Stop on a partial or stale table instead of reporting a different population.
+    # Stop on a partial or stale table.
     expected = json.loads((ROOT / 'data/processed/validation.json').read_text())
     if (int(repos.sum()), n) != (expected['output_rows'], expected['distinct_contents']):
         raise ValueError('Input does not match data/processed/validation.json; rebuild the Task 1 table.')
@@ -77,7 +75,7 @@ def main():
         metrics[f'{name}_share_owner_occurrences'] = float(owners[:k].sum() / owners.sum())
         metrics[f'{name}_share_cross_repository_copies'] = float(copies[:k].sum() / copies.sum())
     for target in (50, 80):
-        # Integer comparison avoids rounding at the exact target share.
+        # Integer math avoids rounding at the exact target share.
         k = int(np.argmax(copies.cumsum() * 100 >= target * copies.sum())) + 1
         metrics[f'contents_for_{target}pct_of_copies'] = k
         metrics[f'fraction_of_contents_for_{target}pct_of_copies'] = k / n
@@ -95,7 +93,7 @@ def main():
         writer.writerow(['metric', 'value'])
         writer.writerows(metrics.items())
 
-    # Log-spaced ranks keep the curves exact at plotted points without drawing 1.9M points.
+    # Plot 2,000 log-spaced ranks, not all 1.9M points.
     idx = np.unique(np.geomspace(1, n, 2000).astype(int)) - 1
     rank = idx + 1
     top1 = metrics['top_1pct_n']

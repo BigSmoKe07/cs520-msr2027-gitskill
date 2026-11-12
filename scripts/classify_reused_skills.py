@@ -2,12 +2,10 @@
 
 Run: .venv/bin/python scripts/classify_reused_skills.py
 
-Samples the 50 most-reused contents plus 50 more from the rest of the top 1%
-(the first 50 by content hash, which is effectively random). Gathers evidence
-from the raw tables, joins the hand-assigned codes in
-data/analysis/qualitative_codes.csv, and validates them. To code a new sample,
-start from a header-only codes file: the script writes the evidence, then stops.
-Method, codebook, and case studies are in data/analysis/qualitative_analysis.md.
+Samples the 50 most-reused contents and, from the rest of the top 1%, the first
+50 by hash (effectively random). Adds evidence from the raw tables and checks
+the hand codes in data/analysis/qualitative_codes.csv. With a header-only codes
+file it writes the evidence and stops. See data/analysis/qualitative_analysis.md.
 """
 
 from pathlib import Path
@@ -17,7 +15,7 @@ import duckdb
 ROOT = Path(__file__).resolve().parents[1]
 HEAD = 50
 SAMPLE = 50
-CATALOG_SIZE = 100  # distinct contents in one repository; about the top 1% of repositories
+CATALOG_SIZE = 100  # contents per repository; about the top 1% of repositories
 CATEGORIES = ('official_example', 'vendor_guidance', 'community_collection',
               'framework_bundle', 'project_specific', 'template_or_placeholder')
 
@@ -40,7 +38,7 @@ def main():
         FROM pairs GROUP BY content_hash
     ''')
     n = con.execute('SELECT count(*) FROM ranked').fetchall()[0][0]
-    top1 = -(-n // 100)  # ceil(1% of contents): the Task 3 top-1% group
+    top1 = -(-n // 100)  # ceil(1% of contents), as in Task 3
     con.execute(f'''
         CREATE TEMP TABLE sample AS
         SELECT 'head' AS stratum, * FROM ranked WHERE rank <= {HEAD}
@@ -98,7 +96,7 @@ def main():
             FROM pairs p JOIN codes c USING (content_hash) WHERE c.source IS NOT NULL
         ),
         siblings AS (
-            -- Share of a content's repositories that also hold another sampled content with its source.
+            -- Share of a content's repositories holding another sampled content with its source.
             SELECT a.content_hash,
                    count(DISTINCT a.repository_id) FILTER (WHERE b.content_hash IS NOT NULL)
                        / count(DISTINCT a.repository_id) AS sibling_share
@@ -126,7 +124,7 @@ def main():
         LEFT JOIN siblings sb USING (content_hash)
         ORDER BY s.rank
     ''')
-    # Written before validation so a coder can see the evidence for uncoded rows.
+    # Written before validation so uncoded rows still show their evidence.
     con.sql('SELECT * FROM classified').write_csv(str(output / 'qualitative_classification.csv'), header=True)
     problems = [row[0] for row in con.execute(f'''
         SELECT 'uncoded ' || content_hash FROM classified WHERE category IS NULL

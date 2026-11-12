@@ -1,4 +1,4 @@
-"""Download and verify the RQ1 input tables using Python and curl."""
+"""Download and verify the RQ1 input tables with curl."""
 
 import hashlib
 import json

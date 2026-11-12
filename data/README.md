@@ -1,48 +1,14 @@
 # GitSkills data
 
-## Reuse prevalence analysis
-
-Run `.venv/bin/python scripts/analyze_reuse_prevalence.py` after installing
-`requirements.txt`. Matplotlib is required for the PNG; DuckDB performs aggregation.
-The script prefers `processed/rq1_skill_repository_owners.parquet`, then the
-legacy `processed/skill_repositories.parquet`, then `cleaned/skill_repositories.csv`.
-It never combines or changes input files.
-
-The locally reproduced full input was generated using the unchanged scripts from
-`origin/data-creation_clean` at commit `4fa1924`: download 32 source files using
-`download_data.py`, then run `build_reuse_table.py` in that checkout. All manifest
-sizes and SHA-256 checks passed. `processed/reproduction.json` records the build
-checks without replacing the existing Task 1 validation report. Raw data is not
-required to rerun this analysis once the cleaned Parquet has been saved.
-
-Three outputs are written under `data/analysis/`:
-
-- `reuse_summary.csv`: metric/value table, input scope, and validation counts.
-- `reuse_by_content.csv`: all contents, ordered by hash, with distinct repository
-  and known-owner counts. Teammates can join features on `content_hash`.
-- `reuse_distribution.png`: repository and known-owner distributions, with
-  explicit count ranges and a logarithmic frequency axis.
-
-Reuse means presence in at least two distinct repositories. The prevalence
-denominator is all distinct contents, including singletons. Quantiles use
-continuous linear interpolation. Input `n_rows` is measured before deduplication;
-duplicate metrics count excess rows. Missing/blank required identifiers and
-conflicting owner mappings stop analysis. Missing owners are excluded from owner
-counts and affected contents are reported. One known owner does not prove all
-copies belong to that owner. Scope defaults to unknown without matching local
-reproduction provenance.
-
-The input retains forks and files irrespective of front-matter validity. Hashes
-detect byte-identical main files, not edited copies or identical bundled resources;
-repository counts do not identify original authors. No concentration analysis is
-performed. The large content CSV is a local sharing artifact, excluded from Git;
-it can be regenerated with the command above.
-
 Source: https://huggingface.co/datasets/mvaccargiu/gitskills
-
 Paper: https://arxiv.org/abs/2608.10906
 
-The RQ1 input tables are stored locally as:
+Run commands from the project root. [processed/README.md](processed/README.md)
+shows the `.venv` setup.
+
+## Raw tables
+
+RQ1 needs two tables, 6,468,877,464 bytes (6.47 GB) in all, kept out of Git:
 
 ```text
 data/raw/
@@ -50,49 +16,62 @@ data/raw/
   repos/       # 1 Parquet file: repository metadata, including owners
 ```
 
-The download totals 6,468,877,464 bytes (about 6.47 GB). Raw data is excluded
-from Git. The other dataset tables are not needed for RQ1 task one.
-
-To download or verify the files, run from the project root:
+Download or verify them (needs Python 3, curl, and internet access):
 
 ```sh
 python3 scripts/download_data.py
 ```
 
-Requires Python 3, curl, and internet access. The script downloads four files
-at a time, resumes partial downloads, and checks file sizes and SHA-256 hashes
-against `download_manifest.json`. The manifest records the source files and
-expected hashes retrieved from Hugging Face. If the upstream files change,
-checksum validation will fail rather than silently accepting different data.
+The script fetches four files at a time, resumes partial downloads, and checks
+each size and SHA-256 hash against `download_manifest.json`. A changed upstream
+file fails the check.
 
-These are raw source tables; cleaning and deduplication are a separate step.
+[relationships.md](relationships.md) covers the fields and join;
+[schema_report.json](schema_report.json) has the full schemas and counts.
 
-See [relationships.md](relationships.md) for the verified RQ1 fields, join,
-and cleaning implications. [schema_report.json](schema_report.json) records
-the complete inspected schemas and validation counts.
+## RQ1 table
 
-## RQ1 skill content, repository, and owner table
+`scripts/build_reuse_table.py` writes `processed/rq1_skill_repository_owners.parquet`
+(kept out of Git): one row per distinct content–repository pair, with string
+columns `content_hash`, `repository_id`, and `owner_id`. Every occurrence counts,
+including non-representative copies; repeated paths in one repository collapse
+to one row.
 
-Run `.venv/bin/python scripts/build_reuse_table.py` to create
-`data/processed/rq1_skill_repository_owners.parquet` with three string columns:
-`content_hash`, `repository_id`, and `owner_id`. Each row represents one
-distinct content–repository pair. Repository and owner IDs are the names from
-the source snapshot. All source occurrences contribute, including copies that
-are not representatives; multiple paths with the same content in one repository
-are collapsed. The raw Parquet files retain all original file occurrences.
-
-The build checks identifiers, join row counts, uniqueness, and complete coverage
-of source combinations against the saved output. Results are recorded in
-`processed/validation.json`; `processed/preview.csv` shows the first 20 rows.
-The generated Parquet table is excluded from Git and can be rebuilt locally.
-See [processed/README.md](processed/README.md) for cleaning decisions and
-reproduction instructions.
-
-To query it in Python:
+The build checks identifiers, join counts, uniqueness, and source coverage, then
+writes `processed/validation.json` and the first 20 rows to
+`processed/preview.csv`. Cleaning decisions are in
+[processed/README.md](processed/README.md).
 
 ```python
 import duckdb
 
-table = duckdb.read_parquet('data/processed/rq1_skill_repository_owners.parquet')
-table.limit(10).show()
+duckdb.read_parquet('data/processed/rq1_skill_repository_owners.parquet').limit(10).show()
 ```
+
+## Reuse prevalence
+
+`scripts/analyze_reuse_prevalence.py` reads the RQ1 table, or else the legacy
+`processed/skill_repositories.parquet` or `cleaned/skill_repositories.csv`, and
+writes to `analysis/`:
+
+- `reuse_summary.csv`: metrics, input scope, and validation counts.
+- `reuse_by_content.csv`: repository and known-owner counts per content, for
+  joining features on `content_hash`. Kept out of Git.
+- `reuse_distribution.png`: repository and known-owner distributions on a log
+  frequency axis.
+
+A content is reused when it appears in at least two repositories; the
+denominator is all contents. Quantiles use linear interpolation, and `n_rows`
+counts input rows before deduplication. Missing identifiers or conflicting
+owners stop the script; missing owners are left out of owner counts and
+reported. Scope is `full` only when `processed/reproduction.json`, the record of
+a checksum-verified rebuild from commit `4fa1924`, matches the input.
+
+Hashes match byte-identical main files only, so edited copies and bundled
+resources are missed. Repository counts do not identify authors. The input
+keeps forks and files with invalid front matter.
+
+## Concentration and qualitative analysis
+
+See [analysis/concentration.md](analysis/concentration.md) and
+[analysis/qualitative_analysis.md](analysis/qualitative_analysis.md).

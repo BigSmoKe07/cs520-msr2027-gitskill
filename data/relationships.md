@@ -1,10 +1,9 @@
 # RQ1 fields and relationships
 
-These findings were checked against all downloaded Parquet files with
-`scripts/inspect_schema.py`. Full column names, types, and validation counts
-are recorded in `schema_report.json`.
+`scripts/inspect_schema.py` checked these against all downloaded Parquet files.
+`schema_report.json` has every column, type, and count.
 
-## Fields to use
+## Fields
 
 | Table | Field | Type | Meaning |
 | --- | --- | --- | --- |
@@ -14,10 +13,10 @@ are recorded in `schema_report.json`.
 | repos | full_name | VARCHAR | Unique repository name; matches repo_full_name |
 | repos | owner | VARCHAR | Repository owner's account name |
 
-The tables do not contain numeric repository IDs or owner IDs. Use repository
-full names and owner account names as identifiers within this dataset snapshot.
-An owner can have many repositories; a repository can contain many skill files;
-the same content hash can occur at multiple paths and in multiple repositories.
+There are no numeric repository or owner IDs, so repository full names and owner
+account names are the identifiers. An owner can have many repositories, a
+repository many skill files, and one hash can appear at several paths and in
+several repositories.
 
 ## Join
 
@@ -32,10 +31,9 @@ LEFT JOIN read_parquet('data/raw/repos/*.parquet') AS r
     ON a.repo_full_name = r.full_name;
 ```
 
-Run from the project root using DuckDB. The aliases `repository_id` and
-`owner_id` are readable names for string identifiers, not numeric source IDs.
-The left join preserves occurrences if metadata is missing; the current data
-has no unmatched repositories or missing owners.
+Run it from the project root with DuckDB. `repository_id` and `owner_id` are
+aliases for string names. The left join keeps occurrences that lack metadata;
+the current data has none.
 
 ## Full-data checks
 
@@ -56,21 +54,17 @@ has no unmatched repositories or missing owners.
 | Distinct content–repository pairs | 3,127,142 |
 | Extra occurrences within content–repository pairs | 669,975 |
 
-## Implications for cleaning
+## Cleaning implications
 
-Preserve the occurrence table, including `path`, for file occurrence counts.
-For repository-based reuse, derive a second table with one row per distinct
-`content_hash, repository_id, owner_id` combination. Multiple paths containing
-the same hash in one repository count as one repository for that content.
-Keep the same content hash across different repositories.
-
-Do not filter to `dedup_primary = 1` for reuse analysis: that selects a single
-representative per content and would discard the other occurrences needed to
-measure reuse. Missing enriched text on nonrepresentative rows does not mean
-the occurrence should be removed.
-
-`owner` identifies the repository owner, not the skill's author or original
-creator. This join cannot identify which repository first created the skill.
+- Keep the occurrence table, with `path`, for file-occurrence counts.
+- For repository-based reuse, keep one row per distinct
+  `content_hash, repository_id, owner_id`. Several paths with one hash in a
+  repository count once, and the hash stays in every repository.
+- Do not filter to `dedup_primary = 1`: it keeps one representative per content
+  and drops the copies that measure reuse. Missing enriched text on the other
+  rows is no reason to drop them.
+- `owner` is the repository owner, not the skill's author. The join cannot tell
+  which repository created a skill.
 
 ## Reproduce the inspection
 
@@ -80,4 +74,4 @@ python3 -m venv .venv
 .venv/bin/python scripts/inspect_schema.py
 ```
 
-The inspection writes the schema report but does not create cleaned tables.
+It writes the schema report only and builds no tables.

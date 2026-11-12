@@ -1,53 +1,37 @@
 # RQ1 reuse concentration
 
-This analysis asks whether cross-repository skill reuse is dominated by a few
-contents. It uses the Task 1 table
-`data/processed/rq1_skill_repository_owners.parquet`, where each row is one
-distinct content–repository pair.
+This analysis measures how much of skill reuse the most-copied contents hold,
+using the RQ1 table (one row per distinct content–repository pair).
 
 ## Run
 
-With the Task 1 table built (see `data/processed/README.md`), run from the
-project root:
-
 ```sh
-.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python scripts/analyze_reuse_concentration.py
 ```
 
 The script stops if the table's row or content count differs from
-`data/processed/validation.json`, which catches a partial or stale table.
+`data/processed/validation.json`. It writes to `data/analysis/`:
 
-Outputs in `data/analysis/`:
-
-- `concentration_metrics.csv`: every metric below, as a metric/value table.
+- `concentration_metrics.csv`: every metric below.
 - `concentration_curve.png`: cumulative share held by the top fraction of
-  contents, for repository occurrences, owner occurrences, and cross-repository
-  copies.
+  contents.
 - `concentration_rank_frequency.png`: repositories and owners per content by
   rank, on log-log axes.
 
 ## Definitions
 
-For each distinct content (exact file hash), the repository count is the number
-of distinct repositories containing it and the owner count is the number of
-distinct owner accounts.
+Each content (exact file hash) has a repository count and an owner count.
 
-- **Repository occurrences**: the sum of repository counts, which equals the
-  number of content–repository pairs (3,127,142).
-- **Owner occurrences**: the sum of owner counts (2,962,403), so one owner
-  copying a skill into several of their own repositories counts once. Owner
-  shares rank contents by owner count, the way repository shares rank them by
-  repository count.
+- **Repository occurrences**: the sum of repository counts, equal to the
+  3,127,142 content–repository pairs.
+- **Owner occurrences**: the sum of owner counts (2,962,403), so one owner's
+  copies count once. Owner shares rank contents by owner count.
 - **Cross-repository copies**: the sum of repository count minus one
-  (1,249,161). This counts repositories beyond the first for each content, so
-  contents found in a single repository contribute nothing. It measures the
-  volume of reuse itself.
-- **Top k%**: the ceil(k% × 1,877,981) contents with the highest counts. Many
-  contents tie at the cutoff, so the set is not unique, but tied contents have
-  equal counts and the shares are.
-- **Gini coefficient**: 0 when every content has the same repository count,
-  approaching 1 when one content holds all occurrences.
+  (1,249,161), counting each content's repositories beyond its first.
+- **Top k%**: the ceil(k% × 1,877,981) contents with the highest counts. Tied
+  contents share a count, so tie order cannot change a share.
+- **Gini coefficient**: 0 when all contents have equal repository counts, near
+  1 when one content holds them all.
 
 ## Results
 
@@ -61,44 +45,32 @@ distinct owner accounts.
 | Top 5% | 93,900 | 3 | 34.9% | 34.6% | 79.8% |
 | Top 10% | 187,799 | 2 | 42.2% | 41.5% | 90.5% |
 
-- Half of all cross-repository copies come from 16,885 contents (0.90% of
-  distinct contents); 80% come from 94,860 contents (5.05%).
-- The Gini coefficient of repository counts is 0.377 across all contents and
-  0.522 among the 306,088 contents found in at least two repositories.
+Half of all cross-repository copies come from 16,885 contents (0.90%), and 80%
+from 94,860 (5.05%). The Gini coefficient of repository counts is 0.377 over
+all contents and 0.522 over the 306,088 contents in two or more repositories.
 
 ## Interpretation
 
-Reuse is concentrated, but not dominated by a handful of skills. The top 1% of
-contents, each found in at least 13 repositories, account for 21.4% of all
-repository occurrences and 51.9% of all cross-repository copies. In contrast, the
-ten most-copied contents account for only 0.5% of copies and the top 100 for
-2.5%. Concentration comes from a broad head of roughly 17,000–19,000 contents
-rather than from a few outliers.
+Reuse concentrates in a broad head of roughly 17,000–19,000 contents. The top
+1%, each in at least 13 repositories, hold 21.4% of repository occurrences and
+51.9% of cross-repository copies, while the top 10 hold 0.5% of copies and the
+top 100 hold 2.5%. Because 83.7% of contents sit in one repository, 78.6% of
+occurrences fall outside the top 1%, so concentration shows mainly in copies.
 
-Because 83.7% of contents appear in only one repository, most repository
-occurrences (78.6%) lie outside the top 1%. Concentration is therefore much
-stronger when measured on cross-repository copies than on all occurrences.
-
-Owner-based shares are within one percentage point of repository-based shares
-at every cutoff, each with contents ranked by its own count. The concentration
-does not come from single owners copying a skill across their own repositories.
-
-The rank-frequency plot shows a heavy tail: counts fall steadily from 951
-repositories at rank 1 to 13 at the top-1% cutoff (rank 18,780), then step down
-through small integers. No distribution was fitted, so we do not claim a power
-law.
+Owner shares stay within one percentage point of repository shares at every
+cutoff, so owners copying a skill across their own repositories do not drive
+the result. Counts fall from 951 repositories at rank 1 to 13 at rank 18,780,
+then step down through small integers. We fitted no distribution and claim no
+power law.
 
 ## Limitations
 
-- Hashes detect byte-identical files only. Different versions of one skill have
-  different hashes and are ranked separately; for example, among the 30
+- Exact hashes rank each version of a skill separately. Among the 30
   most-copied contents, `pdf`, `docx`, `xlsx`, `pptx`, `skill-creator`, and
-  `frontend-design` (front-matter names in the artifacts table) each appear
-  twice. Concentration at the level of a skill, rather than an exact file, is
-  likely higher than reported here.
-- Counts measure presence in repositories, not usage or authorship. The first
-  repository is not necessarily the original source.
-- Forks are not excluded, but the source data contains almost none: 3
-  repositories (6 content–repository pairs) are marked as forks and 515
-  repositories (5,514 pairs) have unknown fork status. Excluding both would
-  remove at most 0.18% of pairs, so no separate fork-excluded run was made.
+  `frontend-design` each appear twice, so skill-level concentration is likely
+  higher.
+- Counts measure presence, not usage or authorship. The first repository need
+  not be the source.
+- Forks stay in, but only 3 repositories (6 pairs) are forks and 515 (5,514
+  pairs) have unknown fork status. That is at most 0.18% of pairs, so we made
+  no fork-free run.

@@ -30,7 +30,7 @@ def main():
     if unmatched:
         raise ValueError(f'{unmatched} occurrences have no matching repository metadata.')
 
-    # A left join exposes missing metadata rather than silently dropping skills.
+    # A left join keeps rows without metadata, so the count check catches them.
     con.execute('''
         CREATE TEMP TABLE occurrences AS
         SELECT a.file_sha AS content_hash,

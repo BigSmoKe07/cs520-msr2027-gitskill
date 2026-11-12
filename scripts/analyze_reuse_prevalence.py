@@ -1,9 +1,9 @@
-"""Run: .venv/bin/python scripts/analyze_reuse_prevalence.py
+"""Measure skill reuse prevalence (RQ1, Task 2).
 
-Input is the untouched Task 1 table. All contents, including singletons, are
-included. Counts measure exact-file presence, not authorship or modified copies.
-Owner counts use known owners only. Quantiles use continuous interpolation.
-See data/README.md for provenance, reproduction, and output definitions.
+Run: .venv/bin/python scripts/analyze_reuse_prevalence.py
+
+Counts exact-file presence over all contents, including single-repository ones.
+Owner counts use known owners only. See data/README.md.
 """
 
 import csv
@@ -29,7 +29,7 @@ def require(condition, message):
 
 
 def main():
-    # Task 1's current name first, so a stale pre-rename file is never preferred.
+    # Current Task 1 name first, so a stale legacy file never wins.
     candidates = [ROOT / 'data/processed/rq1_skill_repository_owners.parquet',
                   ROOT / 'data/processed/skill_repositories.parquet',
                   ROOT / 'data/cleaned/skill_repositories.csv']
@@ -85,7 +85,7 @@ def main():
                 avg((owner_count >= 2)::INTEGER),
                 count(*) FILTER (WHERE repo_count >= 2 AND owner_count = 1),
                 count(*) FILTER (WHERE missing_owner) FROM counts''').fetchone()))
-    # Scope is certified only by the locally reproduced, checksum-verified provenance.
+    # Scope is 'full' only with matching checksum-verified provenance.
     provenance = ROOT / 'data/processed/reproduction.json'
     if provenance.exists():
         record = json.loads(provenance.read_text())
