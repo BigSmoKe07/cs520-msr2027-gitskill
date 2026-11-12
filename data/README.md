@@ -4,8 +4,8 @@
 
 Run `.venv/bin/python scripts/analyze_reuse_prevalence.py` after installing
 `requirements.txt`. Matplotlib is required for the PNG; DuckDB performs aggregation.
-The script prefers `processed/skill_repositories.parquet`, then
-`processed/rq1_skill_repository_owners.parquet`, then `cleaned/skill_repositories.csv`.
+The script prefers `processed/rq1_skill_repository_owners.parquet`, then the
+legacy `processed/skill_repositories.parquet`, then `cleaned/skill_repositories.csv`.
 It never combines or changes input files.
 
 The locally reproduced full input was generated using the unchanged scripts from

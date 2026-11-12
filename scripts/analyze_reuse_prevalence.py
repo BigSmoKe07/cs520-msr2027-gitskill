@@ -29,8 +29,9 @@ def require(condition, message):
 
 
 def main():
-    candidates = [ROOT / 'data/processed/skill_repositories.parquet',
-                  ROOT / 'data/processed/rq1_skill_repository_owners.parquet',
+    # Task 1's current name first, so a stale pre-rename file is never preferred.
+    candidates = [ROOT / 'data/processed/rq1_skill_repository_owners.parquet',
+                  ROOT / 'data/processed/skill_repositories.parquet',
                   ROOT / 'data/cleaned/skill_repositories.csv']
     source = next((p for p in candidates if p.exists()), None)
     require(source is not None, 'No cleaned input available; run Task 1 separately.')
