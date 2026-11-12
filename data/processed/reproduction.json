@@ -1,0 +1,26 @@
+{
+  "output": "data/processed/rq1_skill_repository_owners.parquet",
+  "columns": [
+    "content_hash",
+    "repository_id",
+    "owner_id"
+  ],
+  "source_occurrences": 3797117,
+  "joined_occurrences": 3797117,
+  "duplicate_repository_join_keys": 0,
+  "unmatched_source_occurrences": 0,
+  "output_rows": 3127142,
+  "distinct_contents": 1877981,
+  "distinct_repositories": 282200,
+  "distinct_owners": 195841,
+  "contents_preserved_in_multiple_repositories": 306088,
+  "collapsed_within_repository_occurrences": 669975,
+  "invalid_identifier_rows": 0,
+  "duplicate_content_repository_pairs": 0,
+  "missing_source_combinations": 0,
+  "unexpected_output_combinations": 0,
+  "input_path": "data/processed/rq1_skill_repository_owners.parquet",
+  "all_source_checksums_verified": true,
+  "source_git_commit": "4fa1924",
+  "data_scope": "full"
+}

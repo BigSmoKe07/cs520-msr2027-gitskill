@@ -1,5 +1,43 @@
 # GitSkills data
 
+## Reuse prevalence analysis
+
+Run `.venv/bin/python scripts/analyze_reuse_prevalence.py` after installing
+`requirements.txt`. Matplotlib is required for the PNG; DuckDB performs aggregation.
+The script prefers `processed/rq1_skill_repository_owners.parquet`, then the
+legacy `processed/skill_repositories.parquet`, then `cleaned/skill_repositories.csv`.
+It never combines or changes input files.
+
+The locally reproduced full input was generated using the unchanged scripts from
+`origin/data-creation_clean` at commit `4fa1924`: download 32 source files using
+`download_data.py`, then run `build_reuse_table.py` in that checkout. All manifest
+sizes and SHA-256 checks passed. `processed/reproduction.json` records the build
+checks without replacing the existing Task 1 validation report. Raw data is not
+required to rerun this analysis once the cleaned Parquet has been saved.
+
+Three outputs are written under `data/analysis/`:
+
+- `reuse_summary.csv`: metric/value table, input scope, and validation counts.
+- `reuse_by_content.csv`: all contents, ordered by hash, with distinct repository
+  and known-owner counts. Teammates can join features on `content_hash`.
+- `reuse_distribution.png`: repository and known-owner distributions, with
+  explicit count ranges and a logarithmic frequency axis.
+
+Reuse means presence in at least two distinct repositories. The prevalence
+denominator is all distinct contents, including singletons. Quantiles use
+continuous linear interpolation. Input `n_rows` is measured before deduplication;
+duplicate metrics count excess rows. Missing/blank required identifiers and
+conflicting owner mappings stop analysis. Missing owners are excluded from owner
+counts and affected contents are reported. One known owner does not prove all
+copies belong to that owner. Scope defaults to unknown without matching local
+reproduction provenance.
+
+The input retains forks and files irrespective of front-matter validity. Hashes
+detect byte-identical main files, not edited copies or identical bundled resources;
+repository counts do not identify original authors. No concentration analysis is
+performed. The large content CSV is a local sharing artifact, excluded from Git;
+it can be regenerated with the command above.
+
 Source: https://huggingface.co/datasets/mvaccargiu/gitskills
 
 Paper: https://arxiv.org/abs/2608.10906
