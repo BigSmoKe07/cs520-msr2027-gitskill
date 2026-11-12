@@ -31,8 +31,8 @@ for uncoded rows to the classification table, then stops.
 
 ## Sample
 
-Contents are ranked by repository count, then owner count, then hash, as in
-Task 3. The sample has two strata of 50 contents each:
+Contents are ranked by repository count, with ties broken by owner count and
+then hash. The sample has two strata of 50 contents each:
 
 - **head**: the 50 most-reused contents (ranks 1–50, 250–951 repositories each).
 - **top1pct_sample**: 50 contents from the rest of the top 1% (ranks
@@ -52,6 +52,7 @@ Task 3. The sample has two strata of 50 contents each:
 | `common_path` | Most frequent file path |
 | `most_starred_repo`, `most_starred_repo_stars` | Most-starred repository containing the content; not necessarily its origin |
 | `source_evidence` | Whether the coded source repository holds this exact content (`exact_copy`), another skill with the same name (`same_name`), neither (`not_found`), or is missing from the snapshot (`not_in_snapshot`) |
+| `sibling_share` | Share of the content's repositories that also hold another sampled content coded with the same `source`; blank when no source is coded |
 
 ## Codebook
 
@@ -100,9 +101,9 @@ snapshot, or co-occurrence with sibling skills. Otherwise it is blank.
    independent projects.
 3. **Below the head, catalogs dominate.** In the top-1% sample, 31 of 50
    contents are catalog entries and the median catalog share is 0.90. Eleven
-   carry front-matter fields such as `risk`, `source`, and `date_added` that a
-   catalog added, so the copied bytes are the catalog's version, not the
-   author's.
+   have a `risk` front-matter field, and eight of them also have `source` and
+   `date_added`. A catalog added these fields, so the copied bytes are the
+   catalog's version, not the author's.
 4. **Exact hashes split skills into versions.** The 50 head contents have only
    40 distinct names: `pdf`, `docx`, `xlsx`, `pptx`, `skill-creator`,
    `grill-me`, `find-skills`, and `dispatching-parallel-agents` each appear
@@ -118,12 +119,13 @@ snapshot, or co-occurrence with sibling skills. Otherwise it is blank.
 Twenty head contents come from anthropics/skills (19 examples and a template)
 and one from anthropics/claude-code. The document skills (`pdf`, `docx`, `xlsx`, `pptx`)
 carry `license: Proprietary. LICENSE.txt has complete terms`; most others carry
-`license: Complete terms in LICENSE.txt`. They travel together: for 15 of the 20
-contents from anthropics/skills, at least 82% of their repositories also hold
-another Anthropic skill.
+`license: Complete terms in LICENSE.txt`. They travel together: 15 of the 20
+contents from anthropics/skills have a `sibling_share` of at least 0.80, so at
+least 80% of their repositories also hold another sampled Anthropic skill.
 
-Copies preserve old versions. Five of these skills appear in the head in two
-versions, and `frontend-design` in three. The snapshot's copy of
+Copies preserve old versions. Five of these Anthropic skills (`pdf`, `docx`,
+`xlsx`, `pptx`, `skill-creator`) appear in the head in two versions, and
+`frontend-design` in three. The snapshot's copy of
 anthropics/skills holds yet another `docx` (rank 12,027; 20 repositories) and
 `pptx` (rank 23,855; 10 repositories). For these two skills, most copies hold a
 version other than the one in the publisher's repository. The same repository's
@@ -134,8 +136,8 @@ meant to replace.
 
 Eleven head contents (5,073 repository occurrences) come from obra/superpowers,
 including `test-driven-development`, `systematic-debugging`, and
-`brainstorming`. For each, 73–97% of its repositories also hold another
-superpowers skill. The median repository holding one contains 26 skill contents,
+`brainstorming`. Their `sibling_share` ranges from 0.73 to 0.97: that share of
+each content's repositories also holds another sampled superpowers skill. The median repository holding one contains 26 skill contents,
 which fits a project's own agent folder rather than a catalog. Versions drift
 here too: the snapshot's obra/superpowers holds a `using-superpowers` that ranks
 3,093 (55 repositories), while the most-copied version ranks 44 (273
@@ -185,7 +187,8 @@ re-upload the framework's whole repository, as in paths like
   link stored as its target path, such as
   `../../../product-team/product-discovery/SKILL.md`. Across the dataset, 2,393
   distinct contents (11,070 repository occurrences) consist only of a relative
-  path to a Markdown file.
+  path to a Markdown file: their trimmed text starts with `./` or `../` and ends
+  in `.md`.
 - `g-skl-tasks` (rank 9,959) appears in 24 repositories that all belong to
   Gald3r-Labs, one per platform-specific variant of its project template. The
   owner count (1) shows this; the repository count (24) does not.

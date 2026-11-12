@@ -92,6 +92,20 @@ def main():
                      THEN 'same_name'
                 ELSE 'not_found' END AS source_evidence
             FROM codes c
+        ),
+        coded_pairs AS (
+            SELECT p.repository_id, c.content_hash, c.source
+            FROM pairs p JOIN codes c USING (content_hash) WHERE c.source IS NOT NULL
+        ),
+        siblings AS (
+            -- Share of a content's repositories that also hold another sampled content with its source.
+            SELECT a.content_hash,
+                   count(DISTINCT a.repository_id) FILTER (WHERE b.content_hash IS NOT NULL)
+                       / count(DISTINCT a.repository_id) AS sibling_share
+            FROM coded_pairs a
+            LEFT JOIN coded_pairs b ON b.repository_id = a.repository_id
+                AND b.source = a.source AND b.content_hash <> a.content_hash
+            GROUP BY a.content_hash
         )
         SELECT s.rank, s.stratum, s.content_hash, a.name, s.repo_count, s.owner_count,
                round(sp.catalog_share, 3) AS catalog_share,
@@ -99,7 +113,8 @@ def main():
                round(l.vendored_repos / s.repo_count, 3) AS vendored_share,
                a.body_chars, a.has_scripts, a.has_references, cp.common_path,
                sp.most_starred_repo, sp.most_starred_repo_stars,
-               c.category, c.source, sc.source_evidence, c.rationale,
+               c.category, c.source, sc.source_evidence,
+               round(sb.sibling_share, 3) AS sibling_share, c.rationale,
                regexp_replace(a.description, '\\s+', ' ', 'g') AS description
         FROM sample s
         JOIN artifacts a ON a.file_sha = s.content_hash AND a.dedup_primary = 1
@@ -108,6 +123,7 @@ def main():
         JOIN common cp USING (content_hash)
         LEFT JOIN codes c USING (content_hash)
         LEFT JOIN source_check sc USING (content_hash)
+        LEFT JOIN siblings sb USING (content_hash)
         ORDER BY s.rank
     ''')
     # Written before validation so a coder can see the evidence for uncoded rows.
