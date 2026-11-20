@@ -1,0 +1,64 @@
+{
+  "audited_at_utc": "2026-11-20T03:41:45.762816+00:00",
+  "feature_table": "data/processed/rq2_description_features.parquet",
+  "overall_status": "passes_member_1_requirements_with_documented_readability_limitations",
+  "source_checks": {
+    "feature_rows": 1877981,
+    "unique_feature_hashes": 1877981,
+    "missing_raw_contents": 0,
+    "extra_feature_contents": 0,
+    "raw_description_or_validity_mismatches": 0,
+    "raw_repository_count_mismatches": 0,
+    "raw_owner_count_mismatches": 0,
+    "conflicting_nonblank_raw_descriptions": 0,
+    "present_zero_word_descriptions": 691,
+    "missing_description_feature_errors": 0,
+    "readability_eligibility_errors": 0
+  },
+  "calculation_checks": {
+    "sampled_feature_recalculations_passed": 5000,
+    "all_row_character_and_presence_checks_passed": 1877981,
+    "independent_correlations_passed": 30,
+    "description_length_reuse.png": {
+      "format": "PNG",
+      "size": [
+        1980,
+        1080
+      ]
+    },
+    "description_readability_reuse.png": {
+      "format": "PNG",
+      "size": [
+        1980,
+        1080
+      ]
+    }
+  },
+  "summary_and_group_coverage_checks": "passed",
+  "nonzero_word_length_sensitivity": {
+    "description_words": {
+      "n_contents": 1648070,
+      "spearman_repo_count_excluding_zero_word_descriptions": -0.018770840971674904
+    },
+    "description_chars": {
+      "n_contents": 1648070,
+      "spearman_repo_count_excluding_zero_word_descriptions": -0.0071191994533250326
+    }
+  },
+  "requirement_alignment": {
+    "extract_descriptions_per_unique_content": "passed; raw descriptions preserved, missing values retained",
+    "word_and_character_counts": "passed; definitions documented",
+    "readability_metric": "passed with qualification; Flesch formula with approximate English hyphenation syllables",
+    "compare_with_reuse_counts": "passed; correlations, grouped reuse rates, and sensitivity checks",
+    "feature_table": "passed; one row per content_hash, suitable for Member 4 joins",
+    "short_explanation": "passed; description_analysis.md includes findings and presentation wording",
+    "two_visualizations": "passed; length and readability charts; scatterplot in plan is optional"
+  },
+  "limitations": [
+    "229220 missing or blank descriptions; no invented values",
+    "691 nonblank descriptions have zero alphabetic words; retained for length, excluded from readability",
+    "ASCII script filter is not English language detection",
+    "Flesch score estimates syllables with US English hyphenation; short technical descriptions can be unreliable",
+    "Unadjusted associations do not establish causation; combined modeling belongs to Member 4"
+  ]
+}

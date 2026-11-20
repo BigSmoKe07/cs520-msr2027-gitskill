@@ -75,3 +75,26 @@ keeps forks and files with invalid front matter.
 
 See [analysis/concentration.md](analysis/concentration.md) and
 [analysis/qualitative_analysis.md](analysis/qualitative_analysis.md).
+
+## RQ2 description analysis
+
+Member 1's script extracts description word and character counts and estimated
+Flesch Reading Ease, then compares them with repository and owner reuse counts:
+
+```sh
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/analyze_descriptions.py
+```
+
+The complete feature table is
+`processed/rq2_description_features.parquet`, with one row per `content_hash`
+and the same content coverage as RQ1. Large Parquet files remain outside Git.
+The script writes two charts, grouped statistics, correlations, a summary, and
+a 20-row feature preview to `analysis/`. Methods, findings, and presentation
+notes are in [analysis/description_analysis.md](analysis/description_analysis.md).
+
+Focused measurement checks can be run with:
+
+```sh
+.venv/bin/python -m unittest discover -s tests -v
+```
