@@ -1,0 +1,17 @@
+{
+  "unique_contents": 1877981,
+  "with_description": 1648761,
+  "missing_description": 229220,
+  "readability_eligible": 1502717,
+  "descriptions_under_3_words": 10349,
+  "descriptions_below_ascii_threshold": 142111,
+  "median_description_words": 29.0,
+  "median_description_chars": 207.0,
+  "median_flesch": 44.35380434782613,
+  "reuse_rate_with_description": 0.15958832116965407,
+  "reuse_rate_without_description": 0.1874400139603874,
+  "validation_status": "passed",
+  "p99_repo_count": 13.0,
+  "feature_table": "data/processed/rq2_description_features.parquet",
+  "pyphen_version": "0.18.1"
+}
