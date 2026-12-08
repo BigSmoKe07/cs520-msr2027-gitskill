@@ -1,0 +1,171 @@
+{
+  "status": "passed",
+  "source_manifest": "data/download_manifest.json",
+  "manifest_sha256": "f7990012d3e915c6cc7337748aa80ba5b285472f0da66093a2249d2a60474505",
+  "verified_artifact_files": 31,
+  "verified_artifact_bytes": 6449224347,
+  "preserved_q1_input_sha256": {
+    "data/analysis/reuse_by_content.csv": "cd606ed0b37f69a272648ad7d2fee8ecd47027c8cc470a10c9e3ab0ecfd4f346",
+    "data/processed/rq1_skill_repository_owners.parquet": "f201f7b939e438ded8583a41accabd1d6c1737b49d00e853487a9968f883a709"
+  },
+  "representative_uniqueness": "passed",
+  "bidirectional_content_coverage": "passed",
+  "join_cardinality": "passed",
+  "output_parquet_roundtrip": "passed",
+  "group_and_bin_coverage": "passed",
+  "missing_flags_preserved": true,
+  "output_features_sha256": "93bf749611e599a9fbcfc76f58a611cc57a7f581af904bce456cae3e147f33e5",
+  "chart_data": {
+    "structure_body_reuse.png": {
+      "n_contents": 1877981,
+      "plotted_reuse_prevalence": [
+        0.10655365856357259,
+        0.138725774230094,
+        0.13898609320505287,
+        0.18224859443380212,
+        0.16004001852561006,
+        0.18658162924293006,
+        0.1858003716212748
+      ],
+      "plotted_mean_repo_count": [
+        1.441428682076192,
+        1.430420907888023,
+        1.5235497554544046,
+        1.5440648062243165,
+        1.7588943980078955,
+        1.9839270826370983,
+        1.797250823828931
+      ],
+      "image_size": [
+        2340,
+        1080
+      ]
+    },
+    "structure_scripts_reuse.png": {
+      "n_contents": 1624187,
+      "plotted_reuse_prevalence": [
+        0.14597415475544212,
+        0.15359300873907616
+      ],
+      "plotted_mean_repo_count": [
+        1.6880831104185088,
+        1.8151260923845194
+      ],
+      "image_size": [
+        2340,
+        1080
+      ]
+    },
+    "structure_references_reuse.png": {
+      "n_contents": 1624187,
+      "plotted_reuse_prevalence": [
+        0.1387607231962815,
+        0.1679384435038021
+      ],
+      "plotted_mean_repo_count": [
+        1.6402440274787244,
+        1.8675111881840436
+      ],
+      "image_size": [
+        2340,
+        1080
+      ]
+    }
+  },
+  "independent_numpy_checks": {
+    "group_statistics_verified": 23,
+    "full_sample_spearman": 0.04580947543897492,
+    "status": "passed"
+  },
+  "scope_exclusion_counts": [
+    {
+      "scope": "main_untruncated",
+      "n_total": 1877981,
+      "n_included": 1624187,
+      "n_excluded": 253794,
+      "n_missing_either_resource_flag": 1544,
+      "n_known_flags_unknown_truncation": 0,
+      "n_known_flags_truncated": 252250,
+      "n_conflicts_excluded_after_other_filters": 0
+    },
+    {
+      "scope": "including_truncated",
+      "n_total": 1877981,
+      "n_included": 1876437,
+      "n_excluded": 1544,
+      "n_missing_either_resource_flag": 1544,
+      "n_known_flags_unknown_truncation": 0,
+      "n_known_flags_truncated": 252250,
+      "n_conflicts_excluded_after_other_filters": 0
+    },
+    {
+      "scope": "untruncated_no_conflicts",
+      "n_total": 1877981,
+      "n_included": 1624084,
+      "n_excluded": 253897,
+      "n_missing_either_resource_flag": 1544,
+      "n_known_flags_unknown_truncation": 0,
+      "n_known_flags_truncated": 252250,
+      "n_conflicts_excluded_after_other_filters": 103
+    },
+    {
+      "scope": "including_truncated_no_conflicts",
+      "n_total": 1877981,
+      "n_included": 1876306,
+      "n_excluded": 1675,
+      "n_missing_either_resource_flag": 1544,
+      "n_known_flags_unknown_truncation": 0,
+      "n_known_flags_truncated": 252250,
+      "n_conflicts_excluded_after_other_filters": 131
+    }
+  ],
+  "summary": {
+    "data_scope": "full",
+    "raw_rows": 3797117,
+    "unique_contents": 1877981,
+    "valid_body_contents": 1877981,
+    "missing_body_contents": 0,
+    "missing_either_resource_flag": 1544,
+    "contents_with_observed_scripts_conflict": 57,
+    "contents_with_observed_references_conflict": 111,
+    "any_resource_conflicts": 131,
+    "body_conflicts": 0,
+    "body_spearman_repo_count": 0.04580947543897219,
+    "feature_table": "data/processed/rq2_structure_features.parquet",
+    "validation_status": "passed"
+  },
+  "conflict_detection": "Distinct non-null flags across ALL raw occurrences; unknown values are not disagreements.",
+  "raw_missingness": [
+    {
+      "dedup_primary": 0,
+      "n_rows": 1919136,
+      "missing_body": 1916788,
+      "missing_scripts": 1916776,
+      "missing_references": 1916776
+    },
+    {
+      "dedup_primary": 1,
+      "n_rows": 1877981,
+      "missing_body": 0,
+      "missing_scripts": 1544,
+      "missing_references": 1544
+    }
+  ],
+  "resource_status": [
+    {
+      "composition_fetched": 1,
+      "composition_truncated": 0,
+      "n_contents": 1624187
+    },
+    {
+      "composition_fetched": 1,
+      "composition_truncated": 1,
+      "n_contents": 252250
+    },
+    {
+      "composition_fetched": 0,
+      "composition_truncated": null,
+      "n_contents": 1544
+    }
+  ]
+}

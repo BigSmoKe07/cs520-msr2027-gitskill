@@ -1,0 +1,5 @@
+scope,n_total,n_included,n_excluded,n_missing_either_resource_flag,n_known_flags_unknown_truncation,n_known_flags_truncated,n_conflicts_excluded_after_other_filters
+main_untruncated,1877981,1624187,253794,1544,0,252250,0
+including_truncated,1877981,1876437,1544,1544,0,252250,0
+untruncated_no_conflicts,1877981,1624084,253897,1544,0,252250,103
+including_truncated_no_conflicts,1877981,1876306,1675,1544,0,252250,131

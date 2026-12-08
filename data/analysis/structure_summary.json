@@ -1,0 +1,15 @@
+{
+  "data_scope": "full",
+  "raw_rows": 3797117,
+  "unique_contents": 1877981,
+  "valid_body_contents": 1877981,
+  "missing_body_contents": 0,
+  "missing_either_resource_flag": 1544,
+  "contents_with_observed_scripts_conflict": 57,
+  "contents_with_observed_references_conflict": 111,
+  "any_resource_conflicts": 131,
+  "body_conflicts": 0,
+  "body_spearman_repo_count": 0.04580947543897219,
+  "feature_table": "data/processed/rq2_structure_features.parquet",
+  "validation_status": "passed"
+}
