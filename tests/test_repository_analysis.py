@@ -29,6 +29,34 @@ class RepositoryAggregationTests(unittest.TestCase):
         self.assertEqual(picked, {'tie': 'Go', 'clear': 'Rust', 'none_only': 'none'})
         self.assertNotIn('unknown', picked)  # No known language stays NULL, not 'none'.
 
+    def test_the_null_mode_follows_the_same_tie_break_as_the_real_one(self):
+        self.c.execute('''CREATE TABLE shuffled_rows AS SELECT * FROM (VALUES
+            ('tie', 'Rust'), ('tie', 'Go'),
+            ('clear', 'Go'), ('clear', 'Rust'), ('clear', 'Rust'),
+            ('unknown', NULL)) t(content_hash, shuffled_language)''')
+        picked = dict(self.c.execute('''SELECT content_hash, shuffled_language FROM (
+            SELECT content_hash, shuffled_language, count(*) AS n_repos,
+                row_number() OVER(PARTITION BY content_hash
+                    ORDER BY count(*) DESC, shuffled_language ASC) AS rk
+            FROM shuffled_rows WHERE shuffled_language IS NOT NULL
+            GROUP BY content_hash, shuffled_language) WHERE rk = 1''').fetchall())
+        self.assertEqual(picked, {'tie': 'Go', 'clear': 'Rust'})
+
+    def test_permuting_languages_keeps_every_language_count(self):
+        self.c.execute('''CREATE TABLE numbered AS SELECT * FROM (VALUES
+            (1, 'Go'), (2, 'Go'), (3, 'Rust'), (4, NULL), (5, 'Python'))
+            t(rn, language)''')
+        self.c.execute('''CREATE TABLE permuted AS SELECT language AS shuffled_language,
+            row_number() OVER(ORDER BY hash(rn * 2654435761 + 20261209), rn) AS language_rn
+            FROM numbered''')
+        multiset = '''SELECT list_sort(list(language || ':' || n)) FROM (
+            SELECT {column} AS language, count(*) AS n FROM {table}
+            WHERE {column} IS NOT NULL GROUP BY {column})'''
+        before = self.c.execute(multiset.format(column='language', table='numbered')).fetchone()[0]
+        after = self.c.execute(multiset.format(column='shuffled_language', table='permuted')).fetchone()[0]
+        self.assertEqual(after, before)
+        self.assertEqual(sorted(before), ['Go:2', 'Python:1', 'Rust:1'])
+
     def test_median_resists_one_popular_copy_while_maximum_does_not(self):
         self.c.execute("""CREATE TABLE content_repos AS SELECT * FROM (VALUES
             ('a', 0), ('a', 0), ('a', 0), ('a', 90000)) t(content_hash, stars)""")

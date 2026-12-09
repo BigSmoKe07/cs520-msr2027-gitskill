@@ -187,23 +187,43 @@ def main():
     # repository counts and the star distribution are unchanged but the link to the content
     # is destroyed. Aggregating a heavy-tailed variable over N rows depends on N by itself;
     # this says how much of the observed star association that alone can produce.
-    c.execute('''CREATE TEMP TABLE numbered AS SELECT content_hash, stars, repo_age_days,
+    c.execute('''CREATE TEMP TABLE numbered AS SELECT content_hash, stars, repo_age_days, language,
         row_number() OVER(ORDER BY content_hash, full_name) AS rn FROM content_repos''')
-    # Stars and age are permuted independently, so neither null inherits the other's structure.
+    # Each feature is permuted independently, so no null inherits another's structure.
     c.execute(f'''CREATE TEMP TABLE permuted AS SELECT
         stars AS shuffled_stars, repo_age_days AS shuffled_repo_age_days,
+        language AS shuffled_language,
         row_number() OVER(ORDER BY hash(rn * 1000003 + {SHUFFLE_SEED}), rn) AS rn,
-        row_number() OVER(ORDER BY hash(rn * 7368787 + {SHUFFLE_SEED}), rn) AS age_rn FROM numbered''')
+        row_number() OVER(ORDER BY hash(rn * 7368787 + {SHUFFLE_SEED}), rn) AS age_rn,
+        row_number() OVER(ORDER BY hash(rn * 2654435761 + {SHUFFLE_SEED}), rn) AS language_rn
+        FROM numbered''')
+    language_multiset = '''SELECT list_sort(list(language || ':' || n)) FROM (
+        SELECT {column} AS language, count(*) AS n FROM {table}
+        WHERE {column} IS NOT NULL GROUP BY {column})'''
     require(scalar('SELECT count(*) FROM permuted') == scalar('SELECT count(*) FROM numbered')
             and scalar('SELECT sum(shuffled_stars) FROM permuted') == scalar('SELECT sum(stars) FROM numbered')
-            and scalar('SELECT sum(shuffled_repo_age_days) FROM permuted') == scalar('SELECT sum(repo_age_days) FROM numbered'),
+            and scalar('SELECT sum(shuffled_repo_age_days) FROM permuted') == scalar('SELECT sum(repo_age_days) FROM numbered')
+            and scalar(language_multiset.format(column='shuffled_language', table='permuted'))
+                == scalar(language_multiset.format(column='language', table='numbered')),
             'A permutation changed the data.')
+    c.execute('''CREATE TEMP TABLE shuffled_rows AS
+        SELECT n.content_hash, s.shuffled_stars, a.shuffled_repo_age_days, l.shuffled_language
+        FROM numbered n JOIN permuted s ON n.rn = s.rn
+        JOIN permuted a ON n.rn = a.age_rn
+        JOIN permuted l ON n.rn = l.language_rn''')
     c.execute('''CREATE TEMP TABLE shuffled AS SELECT content_hash,
         median(shuffled_stars) AS shuffled_median_stars,
-        median(shuffled_repo_age_days) AS shuffled_median_repo_age_days FROM (
-            SELECT n.content_hash, s.shuffled_stars, a.shuffled_repo_age_days
-            FROM numbered n JOIN permuted s ON n.rn = s.rn
-            JOIN permuted a ON n.rn = a.age_rn) GROUP BY content_hash''')
+        median(shuffled_repo_age_days) AS shuffled_median_repo_age_days
+        FROM shuffled_rows GROUP BY content_hash''')
+    # The mode is taken the same way as the real one, so only the link to the content differs.
+    c.execute('''CREATE TEMP TABLE modal_shuffled AS
+        SELECT content_hash, shuffled_language AS shuffled_modal_language FROM (
+            SELECT content_hash, shuffled_language, count(*) AS n_repos,
+                row_number() OVER(PARTITION BY content_hash
+                    ORDER BY count(*) DESC, shuffled_language ASC) AS rk
+            FROM shuffled_rows WHERE shuffled_language IS NOT NULL
+            GROUP BY content_hash, shuffled_language)
+        WHERE rk = 1''')
 
     # Modal language: most repositories, alphabetical tie-break, so reruns agree.
     c.execute('''CREATE TEMP TABLE modal AS SELECT content_hash, language AS modal_language,
@@ -224,9 +244,10 @@ def main():
         median(repo_age_days) AS median_repo_age_days, max(repo_age_days) AS max_repo_age_days
         FROM content_repos GROUP BY content_hash''')
     c.execute('''CREATE TEMP TABLE features AS SELECT a.*, m.modal_language, m.modal_language_repos,
-        n.shuffled_median_stars, n.shuffled_median_repo_age_days
+        n.shuffled_median_stars, n.shuffled_median_repo_age_days, z.shuffled_modal_language
         FROM aggregated a LEFT JOIN modal m USING(content_hash)
-        JOIN shuffled n USING(content_hash)''')
+        JOIN shuffled n USING(content_hash)
+        LEFT JOIN modal_shuffled z USING(content_hash)''')
 
     n = scalar('SELECT count(*) FROM reuse')
     require(scalar('SELECT count(*) FROM features') == n
@@ -290,27 +311,49 @@ def main():
         prevalence_chart(out / filename, current, xlabel, title, note)
     write_csv(out / 'repository_groups.csv', groups)
 
-    languages = rows(f'''SELECT modal_language AS language, {GROUP_STATS}
-        FROM features WHERE modal_language IS NOT NULL
-        GROUP BY modal_language ORDER BY n_contents DESC, language''')
+    # The null model takes the mode of permuted languages: a content in many repositories
+    # draws the common languages more often, which moves prevalence by itself.
+    languages = rows(f'''WITH observed AS (
+            SELECT modal_language AS language, {GROUP_STATS}
+            FROM features WHERE modal_language IS NOT NULL GROUP BY modal_language),
+        null_model AS (
+            SELECT shuffled_modal_language AS language, count(*) AS null_n_contents,
+                avg((repo_count >= 2)::INTEGER) AS null_reuse_prevalence
+            FROM features WHERE shuffled_modal_language IS NOT NULL GROUP BY shuffled_modal_language)
+        SELECT * FROM observed FULL OUTER JOIN null_model USING(language)
+        ORDER BY n_contents DESC NULLS LAST, language''')
     write_csv(out / 'repository_languages.csv', languages)
-    top = sorted(languages[:TOP_LANGUAGES], key=lambda g: g['reuse_prevalence'], reverse=True)
-    fig, ax = plt.subplots(figsize=(11, 6))
+    require(sum(g['n_contents'] or 0 for g in languages)
+            == scalar('SELECT count(*) FROM features WHERE modal_language IS NOT NULL')
+            and sum(g['null_n_contents'] or 0 for g in languages)
+            == scalar('SELECT count(*) FROM features WHERE shuffled_modal_language IS NOT NULL'),
+            'Language groups do not cover every content.')
+    named = [g for g in languages if g['n_contents']]
+    top = sorted(named[:TOP_LANGUAGES], key=lambda g: g['reuse_prevalence'], reverse=True)
+    fig, ax = plt.subplots(figsize=(11, 6.6))
+    positions = list(range(len(top)))[::-1]
     heights = [g['reuse_prevalence'] * 100 for g in top]
-    ax.barh(range(len(top))[::-1], heights, color='#3974a5')
-    ax.set_yticks(range(len(top))[::-1], [f"{g['language']} (n={g['n_contents']:,})" for g in top], fontsize=9)
+    nulls = [(g['null_reuse_prevalence'] or 0) * 100 for g in top]
+    ax.barh([i + .2 for i in positions], heights, height=.4, color='#3974a5', label='observed')
+    ax.barh([i - .2 for i in positions], nulls, height=.4, color='#b9b9b9',
+            label='permutation null (language shuffled across repositories)')
+    ax.set_yticks(positions, [f"{g['language']} (n={g['n_contents']:,})" for g in top], fontsize=9)
     ax.set_xlabel('Contents appearing in 2+ repositories (%)')
     ax.set_title(f'Reuse by modal repository language (top {len(top)} by content count)')
     ax.grid(axis='x', alpha=.2)
     ax.set_axisbelow(True)
-    for i, height in zip(range(len(top))[::-1], heights):
-        ax.annotate(f'{height:.1f}%', (height, i), xytext=(4, 0),
+    ax.legend(loc='lower right', fontsize=9)
+    for i, height, null in zip(positions, heights, nulls):
+        ax.annotate(f'{height:.1f}%', (height, i + .2), xytext=(4, 0),
                     textcoords='offset points', va='center', fontsize=9)
-    ax.set_xlim(0, max(heights) * 1.12)
+        ax.annotate(f'{null:.1f}%', (null, i - .2), xytext=(4, 0),
+                    textcoords='offset points', va='center', fontsize=8, color='#555555')
+    ax.set_xlim(0, max(heights + nulls) * 1.14)
     fig.text(.5, .015, "'none' means GitHub detected no primary language. One observation per unique "
-                       'content; the modal language is the most common one across its repositories.',
+                       'content; the modal language is the most common one across its repositories. '
+                       'The null keeps every repository count and the language distribution.',
              ha='center', fontsize=9)
-    fig.tight_layout(rect=(0, .04, 1, 1))
+    fig.tight_layout(rect=(0, .045, 1, 1))
     fig.savefig(out / 'repository_language_reuse.png', dpi=180)
     plt.close(fig)
 
@@ -323,7 +366,11 @@ def main():
         contents_with_incomplete_metadata=scalar('SELECT count(*) FROM features WHERE repos_with_metadata < repo_count'),
         contents_touching_a_fork=scalar('SELECT count(*) FROM features WHERE fork_repo_count > 0'),
         contents_with_no_detected_language=scalar("SELECT count(*) FROM features WHERE modal_language = 'none'"),
-        distinct_modal_languages=len(languages),
+        distinct_modal_languages=len(named),
+        top_language_prevalence_spread=max(g['reuse_prevalence'] for g in top)
+            - min(g['reuse_prevalence'] for g in top),
+        top_language_null_prevalence_spread=max(g['null_reuse_prevalence'] or 0 for g in top)
+            - min(g['null_reuse_prevalence'] or 0 for g in top),
         median_stars_spearman_repo_count=correlations[0]['spearman_repo_count'],
         median_stars_spearman_reused_only=next(r['spearman_repo_count'] for r in correlations
             if r['feature'] == 'median_stars' and r['scope'] == 'reused_only'),
@@ -351,7 +398,7 @@ def main():
         reuse_counts_match_q1='passed', join_cardinality='passed',
         output_parquet_roundtrip='passed', bin_coverage='passed',
         aggregation='median primary, maximum as sensitivity only; modal language with alphabetical tie-break',
-        permutation_nulls=dict(seed=SHUFFLE_SEED, features=['stars', 'repo_age_days'],
+        permutation_nulls=dict(seed=SHUFFLE_SEED, features=['stars', 'repo_age_days', 'language'],
             preserves='repository counts and each feature distribution',
             destroys="the link between a content and its own repositories' values",
             independent_permutations=True),

@@ -70,24 +70,41 @@ primary language detected" and is kept as its own category, not as missing.
 291 distinct modal languages appear; the ten largest cover 1,744,910 contents
 and the remaining 281 cover 132,397.
 
-| Modal language | Contents | Mean repositories | Reused in 2+ repositories |
-| --- | ---: | ---: | ---: |
-| HTML | 173,949 | 1.6288 | 46.12% |
-| C# | 26,546 | 1.6402 | 23.75% |
-| Python | 719,068 | 2.1085 | 16.83% |
-| JavaScript | 154,934 | 1.4707 | 15.47% |
-| Go | 34,655 | 1.2769 | 14.48% |
-| TypeScript | 314,032 | 1.5260 | 10.94% |
-| PowerShell | 14,748 | 1.1654 | 8.62% |
-| Rust | 34,051 | 1.1782 | 7.14% |
-| none | 145,249 | 1.0989 | 5.64% |
-| Shell | 127,678 | 1.1119 | 4.76% |
+The mode carries the same coupling as the medians, and in a sharper form: a
+content in many repositories draws more languages, so the globally common ones
+win its mode more often. The null column takes the mode of languages permuted
+across content–repository rows, keeping every repository count and the whole
+language distribution, so it shows what the aggregation produces on its own.
 
-HTML repositories stand out at 46.12%, roughly ten times the Shell rate.
-Language is a property of the repository, not of the skill, so this most
-likely separates kinds of repositories, such as documentation or catalogue
+| Modal language | Contents | Mean repositories | Reused in 2+ repositories | Permutation null | Excess over null |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| HTML | 173,949 | 1.6288 | 46.12% | 23.09% | +23.03 |
+| C# | 26,546 | 1.6402 | 23.75% | 24.60% | −0.85 |
+| Python | 719,068 | 2.1085 | 16.83% | 20.03% | −3.20 |
+| JavaScript | 154,934 | 1.4707 | 15.47% | 20.46% | −4.99 |
+| Go | 34,655 | 1.2769 | 14.48% | 23.77% | −9.29 |
+| TypeScript | 314,032 | 1.5260 | 10.94% | 7.02% | +3.92 |
+| PowerShell | 14,748 | 1.1654 | 8.62% | 17.38% | −8.76 |
+| Rust | 34,051 | 1.1782 | 7.14% | 7.29% | −0.15 |
+| none | 145,249 | 1.0989 | 5.64% | 2.55% | +3.09 |
+| Shell | 127,678 | 1.1119 | 4.76% | 7.45% | −2.69 |
+
+The null reproduces about half the spread, 22.05 points against the observed
+41.36, so half the apparent language effect is the aggregation. It does not
+reproduce the ordering, which is what makes the rest informative. HTML is the
+one language far above its null, at +23.03 points, and the only entry whose
+reuse the aggregation cannot account for. Shell is low on its own terms, below
+its null; Go and PowerShell are the furthest below theirs, so their low
+observed rates understate how little their skills travel. Python sits 3.20
+points under its null: it wins the permuted mode most often because it is the
+most common language overall, so what once looked like a drift toward Python
+runs the other way once the null is in place.
+
+Language is a property of the repository, not of the skill, so even the excess
+most likely separates kinds of repositories, such as documentation or catalogue
 sites, rather than kinds of skills. Full statistics for all 291 languages,
-including medians, P95, and maxima, are in `repository_languages.csv`.
+including medians, P95, maxima, and the null columns, are in
+`repository_languages.csv`.
 
 ### Sensitivity: aggregation artifacts and the reversal inside reused contents
 
@@ -168,7 +185,7 @@ material effect on this dataset.
 | Language | Modal language, alphabetical tie-break, `none` kept as a category |
 | Forks | `fork_repo_count` and `nonfork_repo_count` kept separately |
 | Missing metadata | Excluded from aggregates, never read as zero |
-| Artifact check | Seeded permutation nulls for stars and for age |
+| Artifact check | Seeded permutation nulls for stars, age, and modal language |
 
 ## Data processing
 
@@ -188,10 +205,11 @@ material effect on this dataset.
   their reuse counts and get NULL features rather than zeros.
 - Keep every content in the export, singletons included. Scopes are applied
   only when computing statistics.
-- Build `shuffled_median_stars` and `shuffled_median_repo_age_days` from two
-  independent fixed permutations over the content–repository rows (seed
-  20261209) and require the row count and each feature's total to survive them.
-  They are diagnostic nulls, not features to model.
+- Build `shuffled_median_stars`, `shuffled_median_repo_age_days`, and
+  `shuffled_modal_language` from three independent fixed permutations over the
+  content–repository rows (seed 20261209) and require the row count, each
+  numeric total, and the per-language counts to survive them. They are
+  diagnostic nulls, not features to model.
 
 ## Limitations
 
@@ -200,8 +218,8 @@ material effect on this dataset.
 - Aggregates are computed over the same repositories that define the outcome,
   so part of every association here is mechanical. The permutation nulls
   measure how much: most of the star association, only a fifth of the age one.
-  No null was computed for the modal language, which is a mode rather than a
-  median and would need a different one.
+  The modal language has its own null, built the same way; roughly half its
+  spread across the top ten languages is aggregation.
 - The repositories used to build these features are the same repositories that
   define the outcome, so the two are not independent by construction. This is
   clearest in the maximum aggregates.
@@ -221,7 +239,7 @@ material effect on this dataset.
 | `repository_languages.csv` | Per-language statistics, all 291 |
 | `repository_stars_reuse.png` | Reuse prevalence by median stars |
 | `repository_age_reuse.png` | Reuse prevalence by median repository age |
-| `repository_language_reuse.png` | Reuse prevalence by modal language, top 10 |
+| `repository_language_reuse.png` | Reuse prevalence by modal language against its null, top 10 |
 | `repository_summary.json` | Headline metrics |
 | `repository_audit.json` | Every validation result and input hash |
 
