@@ -8,8 +8,21 @@ the exact main file. Owner counts provide a second measure of spread.
 The full-data results provide little support for the idea that shorter,
 simpler descriptions are more widely reused. Length has almost no overall
 rank association with repository count, and higher estimated readability has
-a weak negative association. Member 4 can assess these features alongside
-skill structure and repository characteristics in the combined model.
+a weak negative association.
+
+Member 4 has since fitted these features alongside skill structure and
+repository characteristics, and reports a clear negative association where the
+rank coefficients below show almost none: one standard deviation more
+description length goes with 0.74 to 0.89 times the repository count across
+five models. The two results measure different things rather than disagreeing.
+In that model sample 84.7% of contents sit at zero extra repositories, so the
+ranks are mostly ties and a monotone ordering barely exists, while an incidence
+rate ratio tracks a mean the long tail dominates. The model also holds skill
+body size fixed, and body size carries the opposite sign, so its description
+term is a partial effect that no unadjusted correlation can show. Read the
+coefficients below as the strength of an ordering over all contents, and
+Member 4's as the size of an effect on the expected number of copies:
+[modeling_analysis.md](modeling_analysis.md).
 
 ## Results
 
