@@ -1,0 +1,596 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+
+\captionsetup{font=small,labelfont=bf}
+\titlespacing*{\section}{0pt}{1.4ex plus .3ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.1ex plus .2ex}{0.6ex}
+\setlength{\parskip}{0.15ex}
+\sisetup{group-separator={,},group-minimum-digits=4,group-digits=integer}
+
+\newcommand{\rqone}{\textbf{RQ1}}
+\newcommand{\rqtwo}{\textbf{RQ2}}
+
+\title{\vspace{-3.5em}\textbf{How Agent Skills Are Reused\\Across GitHub Repositories}}
+\author{Team GPT67 --- Enling Cao, Pavithra Gurusamy, Guru Saran Kannan, Aidan Jiang\\
+\small CS 520, Fall 2026 --- MSR 2027 Mining Challenge (GitSkills)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\begin{abstract}
+\noindent
+Agent skills are Markdown files that instruct AI coding agents, and they spread by being copied
+rather than by being depended upon. Using the GitSkills dataset of \num{3797117} skill files from
+\num{282200} GitHub repositories, we measure how much of that copying happens and what travels.
+Reuse is uncommon but extremely concentrated: \num{16.30}\% of \num{1877981} distinct contents appear in
+more than one repository, and the top 1\% of contents carry \num{51.95}\% of all cross-repository
+copies. Hand-coding the 50 most-copied contents shows they are publisher material---official
+examples, community collections and vendor guidance---not individual projects' own work. Fitting
+negative binomial models to \num{1480032} contents, bundled reference files (IRR \num{1.30}--\num{1.48}) and
+larger skill bodies (\num{1.17}--\num{1.35} per SD) go with more copies, while longer descriptions go with
+fewer once body size and bundled files are held constant (\num{0.74}--\num{0.89}), though the
+unadjusted relation rises before it falls; bundled scripts show no association that survives. We also report two
+negative methodological results: repository-level features are mechanically coupled to the reuse
+outcome, and the modal repository language is decided by an alphabetical tie-break for \num{42.16}\% of
+reused contents and is therefore unusable. Permutation nulls quantify both.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+AI coding agents are increasingly configured by \emph{agent skills}: Markdown files, conventionally
+named \texttt{SKILL.md}, that tell an agent how to perform some task. Unlike libraries, skills have
+no package manager, no version constraints and no dependency graph. A developer who wants a skill
+someone else wrote copies the file. That makes skill ecosystems an unusually direct place to observe
+software reuse in its rawest form, and it raises a practical question for the people building these
+ecosystems: is there a small set of widely shared skills that a registry or standard library ought to
+serve, or is almost everything bespoke?
+
+We study the GitSkills dataset~\citep{gitskills2026}, one of the two datasets of the MSR 2027 Mining
+Challenge,\footnote{\url{https://2027.msrconf.org/track/msr-2027-mining-challenge}} and ask the two
+research questions from our project plan:
+
+\begin{itemize}
+  \item[\rqone] \textbf{Reuse prevalence and concentration.} What proportion of distinct skill
+    contents appear in more than one repository, how concentrated is that reuse, and what are the
+    most-copied skills?
+  \item[\rqtwo] \textbf{Correlates of reuse.} Which skill-level properties (description length and
+    readability, body size, bundled scripts or reference files) and repository-level properties
+    (stars, primary language, age) are associated with a skill's copy count?
+\end{itemize}
+
+\paragraph{Relation to the challenge.}
+The challenge page poses example research questions for GitSkills under several headings,
+and ours follow two of them directly. Under \emph{Reuse without a package manager} it asks
+how concentrated reuse is --- a long tail of rarely copied contents, or a small set of widely
+copied templates. That is \rqone{}, and our answer is: both at once, with the long tail holding
+almost all contents and a small published set holding most copies. Under \emph{Software metrics
+for natural-language instructions} it asks which properties of the description --- the text the
+agent matches against when deciding whether to load a skill --- are associated with reuse, and
+whether observable quality indicators can be compared against proxies such as copy count. That
+is \rqtwo{}, with copy count as the proxy. A third heading asks which projects adopt the format
+first in terms of programming language, popularity and age; our repository-level analysis takes
+up the reuse counterpart of that question and reports, as a negative result, that two of those
+three attributes cannot carry the weight such a design assumes (Section~\ref{sec:negative}).
+
+\paragraph{What we found.}
+For \rqone{}, reuse is uncommon but very unequally distributed. Of \num{1877981} distinct contents,
+\num{306088} (\num{16.30}\%) appear in at least two repositories and \num{230355} (\num{12.27}\%) in
+at least two owner accounts; \num{83.70}\% are in exactly one repository. Concentration is severe:
+the top 1\% of contents (\num{18780}) hold \num{21.35}\% of all occurrences and \num{51.95}\% of all
+cross-repository copies, and \num{0.90}\% of contents account for half the copies. The Gini
+coefficient of repository counts is \num{0.377} over all contents and \num{0.522} over reused ones.
+Hand-coding the 50 most-copied contents shows what circulates: official examples carry \num{47.4}\%
+of that head's occurrences, community collections \num{37.8}\% and vendor guidance \num{13.0}\%,
+while none of the 50 is one project's own work.
+
+For \rqtwo{}, we fit negative binomial regressions to \num{1480032} contents. Skills that bundle
+reference files are copied more (incidence rate ratio \num{1.30}--\num{1.48} across five model
+variants), as are skills with larger bodies (\num{1.17}--\num{1.35} per standard deviation). Longer
+descriptions go with fewer copies (\num{0.74}--\num{0.89}), but only after body size and bundling
+are held constant: unadjusted, mean repositories rise across the first four length bins, which hold
+two thirds of described contents, before falling. Bundled scripts show no
+association that survives removing the repository terms (IRR \num{0.985}, $p=\num{0.15}$). Two of our
+findings are negative and methodological, and we think they are the most transferable part of this
+work: repository-level aggregates are mechanically coupled to the outcome they predict, and the
+modal repository language is an artifact of a tie-break rather than a measurement. Section~\ref{sec:results}
+quantifies both with permutation nulls, and Section~\ref{sec:discussion} explains why we report them
+rather than the headline numbers they would otherwise have produced.
+
+\section{Background and Related Work}
+\label{sec:related}
+
+\paragraph{Duplication in software corpora.}
+Large-scale duplication on GitHub is well documented. \citet{dejavu2017} mapped file-level
+duplicates across millions of non-fork GitHub projects and found duplication pervasive, attributing
+it mainly to copy-and-paste of files and whole libraries rather than to forking.
+\citet{baltes2019} studied a narrower channel---Stack Overflow snippets copied into GitHub
+projects---and found that copied snippets frequently go unattributed, with licensing consequences
+for the projects containing them. Our setting differs in an important way: for library code, copying is one option among
+several, and a package manager is usually the alternative. For agent skills there is no alternative,
+so the duplication rate is not a symptom of poor practice but the ecosystem's only distribution
+mechanism. That is why we measure concentration rather than duplication alone: the question is not
+whether skills are copied but whether the copying converges on a shared core.
+
+\paragraph{Agent skills.}
+The GitSkills dataset paper~\citep{gitskills2026} introduces the corpus and states the condition
+that motivates this study: skills have no central registry or package manager, so developers reuse
+them by copying folders between repositories. Several concurrent studies examine the same population.
+Closest to \rqone{} is \citet{seddik2026constellations}, which reconstructs a dated copy network from
+the git history of every \texttt{SKILL.md} in GitSkills, covering \num{2193119} adoptions, and
+reports that a few repositories are the source of almost all copies and that GitHub stars do not
+identify them. Our results agree from an independent direction: we use a single snapshot and never
+touch commit history, yet we also find a small publisher-supplied head
+(Section~\ref{sec:rq1}) and that the star association is largely an aggregation artifact
+(Section~\ref{sec:negative}). \citet{gao2026registry} study skills as engineered artefacts across
+registries and repositories and find that reuse is largely a one-time copy operation: most reused
+skills stay near-verbatim and \num{53}\% are never modified after adoption. Their sample is \num{3709} registry-to-repository reuse links rather than GitSkills, and
+``near-verbatim'' is not byte-identical, so the figure is an indication rather than a bound: it
+suggests roughly half of adopted copies later diverge, and exact matching may miss a comparable
+share (Section~\ref{sec:threats}).
+\citet{huang2026evolve} study evolution across \num{750898} commits and find that changes
+concentrate in project-coupled skills. \citet{sanko2026oversight} study oversight-loosening
+directives in \num{1.53} million GitSkills skills and report a concentration echoing ours:
+\num{2.4}\% of the affected skill families account for half of all copies.
+
+What we add is a content-level measurement of the whole corpus: the prevalence and concentration of
+reuse across all \num{1877981} distinct contents, a hand-coded account of what occupies the head,
+and count models testing which skill properties predict copy count. We also document two
+measurement artifacts that an aggregate-and-correlate design invites on this dataset.
+
+\paragraph{Count models.}
+Reuse counts are non-negative integers with a long right tail, so we follow standard practice for
+overdispersed count data and use negative binomial regression rather than Poisson~\citep{cameron2013}.
+We report incidence rate ratios, which multiply the expected count.
+
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Dataset and selection}
+
+We use the GitSkills dataset only; we did not use SpecMine. GitSkills records \num{3797117}
+\texttt{SKILL.md} file occurrences collected from \num{282200} public GitHub repositories in July
+2026~\citep{gitskills2026}. We work from the Parquet mirror on Hugging Face\footnote{\url{https://huggingface.co/datasets/mvaccargiu/gitskills}}
+(\num{6.47}\,GB), using the \texttt{artifacts} and \texttt{repos} tables. Every file is verified
+against a recorded SHA-256 manifest before any analysis runs, and the download step refuses to
+proceed on a mismatch.
+
+A \emph{content} is the byte-identical body of a skill file, identified by the dataset's
+\texttt{file\_sha}. A content is \emph{reused} when it appears in at least two distinct repositories;
+its \emph{reuse count} is the number of distinct repositories holding it. We also count distinct
+owner accounts, so that a single owner spreading one file over many of their own repositories does
+not count as community reuse.
+
+\subsection{Processing pipeline}
+
+Joining \texttt{artifacts} to \texttt{repos} on repository name and deduplicating
+(content, repository) pairs yields \num{3127142} distinct content--repository pairs over
+\num{1877981} distinct contents and \num{195841} owner accounts. The collapse from \num{3797117}
+occurrences to \num{3127142} pairs is exactly the removal of \num{669975} repeated occurrences of
+the same content inside one repository; no occurrence is dropped for any other reason, and no source
+occurrence fails to join. As a cross-check on our reading of the corpus, \num{1877981} distinct
+contents over \num{3797117} files means \num{50.5}\% of files are not the first instance of their
+content, matching the duplication rate the challenge page reports. We validate at every step: identifiers must be well-formed 40-character hexadecimal
+hashes, the join must not change the row count, no repository may map to two owners, and the written
+Parquet table must round-trip back to the in-memory table exactly. All analysis is in Python with
+DuckDB; each script fails loudly rather than producing a quiet wrong answer.
+
+\subsection{Experimental design and sample sizes}
+
+Table~\ref{tab:samples} states how many data points each analysis uses and why they differ.
+\rqone{} analyses use all \num{1877981} contents. \rqtwo{} feature extraction also covers all
+contents, but the regression requires every predictor to be present, which excludes \num{397949}
+contents (\num{21.2}\%).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Data points per analysis. Differences come from feature availability, not sampling.}
+\label{tab:samples}
+\begin{tabular}{llr}
+\toprule
+Analysis & Unit & $N$ \\
+\midrule
+RQ1 prevalence, concentration & distinct contents & \num{1877981} \\
+RQ1 qualitative coding & most-copied contents (50 head, 50 sampled) & \num{100} \\
+RQ2 description features & contents with a non-blank description & \num{1648761} \\
+RQ2 readability & descriptions eligible for a Flesch estimate & \num{1502717} \\
+RQ2 structure features & distinct contents & \num{1877981} \\
+\quad of which untruncated compositions (Sec.~\ref{sec:results}) & distinct contents & \num{1624187} \\
+RQ2 repository features & distinct contents (over \num{3127142} pairs) & \num{1877981} \\
+\quad with repository metadata, used in Table~\ref{tab:nulls} & distinct contents & \num{1877307} \\
+\quad the same, restricted to reused contents & distinct contents & \num{306016} \\
+RQ2 regression (main sample) & contents with all predictors present & \num{1480032} \\
+RQ2 regression, readability variant & main sample with a readability estimate & \num{1348336} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{RQ1.}
+We group pairs by content to get repository and owner counts, then compute prevalence, the full
+count distribution, top-$k$ shares and Gini coefficients. Top-$k$ cut-offs use exact rational
+arithmetic so a share is never off by one content. For the qualitative part, one of us coded the
+50 most-copied contents and 50 contents drawn by hash order from the rest of the top 1\% into six
+categories (official example, vendor guidance, community collection, framework bundle,
+project-specific, template or placeholder). Each code is stored in the repository with a written
+rationale so that a second coder can check it, and the script validates the codes against the
+sample. No inter-rater agreement was measured; Section~\ref{sec:threats} returns to this.
+
+\paragraph{RQ2.}
+Each of four feature families is extracted by its own script into a content-level table, then joined
+on content hash: description length and Flesch reading ease; body size and bundled scripts or
+reference files; repository stars, age and modal primary language; and the reuse counts themselves.
+Repository age uses a fixed reference date taken from the data (2026-07-21), never the run
+date. Because a reused content sits in many repositories, repository features must be aggregated: we
+use the median across all repositories holding the content as the primary aggregate and report the
+maximum only as a sensitivity check, since a maximum rises with repository count by construction.
+
+We report Spearman rank correlations (computed as an average-rank query, not by sampling) and then
+fit negative binomial regressions. The outcome is $\texttt{repo\_count}-1$, the number of extra
+repositories beyond the first, because \texttt{repo\_count} has no zeros and a count model on it
+would be misspecified. Continuous predictors are $\log(1+x)$-transformed and standardized, so each
+coefficient reads as an incidence rate ratio per standard deviation. The dispersion parameter is
+found by profile likelihood over a golden-section search on $\log\alpha$; joint maximum likelihood
+collapsed to the Poisson boundary ($\alpha \approx 5\times10^{-9}$) and the moment estimator returned
+$\alpha \approx 40$ against a profile optimum near \num{12}, so neither was usable. We fit five
+variants: the full model, a skill-features-only model, one excluding contents above the 99th
+percentile of reuse, one using owner count as the outcome, and one on the readability subset.
+
+\paragraph{Reproducibility.}
+Every figure, table and number in this report is produced by scripts in the replication package
+(Section~\ref{sec:conclusion}). Forty-eight fixture-based unit tests cover the measurement rules, and
+they run in continuous integration on every push.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: reuse is uncommon, and extremely concentrated}
+\label{sec:rq1}
+
+Of \num{1877981} distinct contents, \num{306088} (\num{16.30}\%) appear in two or more repositories.
+Restricting to copies that cross owner accounts, \num{230355} (\num{12.27}\%) qualify. The mean
+repository count is \num{1.67} and the median is 1; the 99th percentile is 13 and the maximum is
+\num{951}.
+
+Table~\ref{tab:concentration} shows the concentration. The top 1\% of contents hold just over a fifth
+of all occurrences but more than half of all cross-repository copies, and half of all copies are
+accounted for by \num{16885} contents, \num{0.90}\% of the corpus. Figure~\ref{fig:concentration}
+shows the full cumulative curve. The Gini coefficient of repository counts is \num{0.377} over all
+contents and \num{0.522} over reused contents alone.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Concentration of reuse. Shares are of all \num{3127142} occurrences and of the
+\num{1249161} cross-repository copies (repositories beyond each content's first).}
+\label{tab:concentration}
+\begin{tabular}{lrrrr}
+\toprule
+Group & Contents & Min.\ repositories & Share of occurrences & Share of copies \\
+\midrule
+Top 10      & \num{10}    & \num{555} & \num{0.2}\%  & \num{0.5}\%  \\
+Top 100     & \num{100}   & \num{192} & \num{1.0}\%  & \num{2.5}\%  \\
+Top 1\%     & \num{18780} & \num{13}  & \num{21.4}\% & \num{51.9}\% \\
+Top 5\%     & \num{93900} & \num{3}   & \num{34.9}\% & \num{79.8}\% \\
+Top 10\%    & \num{187799}& \num{2}   & \num{42.2}\% & \num{90.5}\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.74\textwidth]{../data/analysis/concentration_curve.png}
+\caption{Cumulative share of occurrences, owner occurrences and cross-repository copies by content
+rank. The copies curve rises far faster than the occurrence curve: concentration is in the copying,
+not in the corpus.}
+\label{fig:concentration}
+\end{figure}
+
+\paragraph{What is actually being copied.}
+Coding the head tells us the concentration is publisher-driven. Among the 50 most-copied contents
+(each in \num{250}--\num{951} repositories), official examples carry \num{47.4}\% of the stratum's
+occurrences, community collections \num{37.8}\%, vendor guidance \num{13.0}\% and templates
+\num{1.9}\%. Eleven source repositories account for all 50. None of the 50 is one project's own work.
+In the sample from the wider top 1\%, community collections dominate (\num{61.3}\% of occurrences)
+and project-specific skills account for only \num{3.8}\%. So the answer to the practical question
+behind \rqone{} is that a shared core does exist, but it is small and it is published by a handful of
+vendors and curators rather than emerging from the community at large.
+
+\subsection{RQ2: skill content predicts copies; repository properties mostly do not}
+
+\paragraph{Unadjusted associations.}
+Rank correlations between skill properties and repository count are weak throughout: description
+length $\rho = \num{-0.019}$ ($N=\num{1648761}$), description characters $\rho = \num{-0.007}$,
+Flesch reading ease $\rho = \num{-0.063}$ ($N=\num{1502717}$), and body size $\rho = \num{0.046}$
+($N=\num{1877981}$; no content is excluded).
+Unadjusted group differences are likewise small. Over the \num{1624187} contents whose folder
+composition is recorded untruncated, contents bundling reference files are reused at \num{16.79}\%
+against \num{13.88}\% without (a \num{2.92}-point difference), and bundling scripts gives
+\num{15.36}\% against \num{14.60}\%, a \num{0.76}-point difference that reverses sign when the
+truncated compositions are added back---which is why we report it as a sensitivity rather than a
+result.
+
+\paragraph{The outcome is heavily overdispersed.}
+Over the model sample of \num{1480032} contents the outcome has mean \num{0.746} and variance
+\num{29.72}, a variance-to-mean ratio of \num{39.8}, with \num{84.7}\% zeros and a maximum of
+\num{950}. A Poisson fit gives a Pearson $\chi^2/\mathrm{df}$ of \num{20.9}; the negative binomial
+with $\alpha = \num{12.36}$ improves the log-likelihood by \num{2063699}. Poisson is not defensible
+here.
+
+\paragraph{Regression results.}
+Table~\ref{tab:model} gives the skill-only model, which is the one we consider interpretable, with
+the range across all five variants. Bundled reference files carry the largest effect. Because the outcome counts repositories
+\emph{beyond the first}, an IRR of \num{1.479} means such a skill is expected to be copied about
+\num{1.5} times as often---not to sit in \num{1.5} times as many repositories; at the sample mean
+of \num{0.746} extra repositories that is roughly \num{1.2} times as many repositories. Larger
+bodies go with more copies. Longer descriptions go with \emph{fewer} copies, by a wide margin, and
+the direction is stable across every variant---but this is an adjusted estimate, and the unadjusted
+relation is not monotone (below). We read it as ``among skills of the same body size and bundling,
+those with longer descriptions are copied less'', not as ``long descriptions suppress copying''. Bundled scripts are the clear null: the point estimate
+sits below 1 in all five models, but once the repository terms are dropped its interval covers 1
+($p = \num{0.15}$), so we report no association. Easier-to-read descriptions also go with slightly
+fewer copies (IRR \num{0.927} per SD in the readability variant), the opposite of what a
+``clear descriptions spread further'' hypothesis would predict.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Negative binomial estimates, skill features only ($N=\num{1480032}$, $\alpha=\num{15.04}$).
+Continuous terms are per standard deviation of $\log(1+x)$. The last column is the range of the point
+estimate across all five model variants.}
+\label{tab:model}
+\begin{tabular}{lrrr}
+\toprule
+Term & IRR & 95\% CI & Range across models \\
+\midrule
+Bundled reference files      & \num{1.479} & \num{1.456}--\num{1.502} & \num{1.30}--\num{1.48} \\
+Body size (per SD)           & \num{1.354} & \num{1.344}--\num{1.364} & \num{1.17}--\num{1.35} \\
+Description length (per SD)  & \num{0.738} & \num{0.733}--\num{0.744} & \num{0.74}--\num{0.89} \\
+Bundled scripts              & \num{0.985} & \num{0.964}--\num{1.006} & \num{0.81}--\num{0.99} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rank correlations and the regression disagree in magnitude, and the reason is instructive rather
+than contradictory. With \num{84.7}\% of contents tied at zero extra repositories, a rank statistic
+has almost no ordering to detect, while an incidence rate ratio tracks a mean the long tail
+dominates. The unadjusted group means are also non-monotone in description length---mean repositories
+rise from \num{1.458} below five words to \num{1.835} at 20--40 words, then fall to \num{1.187} above
+320---so a single rank coefficient nets the two directions against each other.
+
+\subsection{Two negative results about repository-level features}
+\label{sec:negative}
+
+Our plan proposed repository stars, age and primary language as \rqtwo{} predictors. We report them
+as unusable or heavily caveated, and we think this is a result rather than a failure.
+
+\paragraph{Aggregates are coupled to the outcome.}
+A content in $N$ repositories has its repository features aggregated over those same $N$
+repositories, so a median over more repositories behaves differently from a median over one for
+purely mechanical reasons. To measure how much, we permute each feature across all \num{3127142}
+content--repository rows with a fixed seed. This keeps every repository count and the entire feature
+distribution and destroys only the link between a content and its own repositories, so any
+association that survives is produced by aggregation alone. Table~\ref{tab:nulls} gives the result.
+Most of the star association is mechanical; only about a fifth to a third of the age association is.
+We therefore do not rank repository features against skill features, and the skill-only model in
+Table~\ref{tab:model} is our headline.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Spearman $\rho$ with repository count, observed against a seeded permutation null.
+$N=\num{1877307}$ over all contents and \num{306016} over reused contents; the permutation
+columns differ by at most \num{2151} contents, which the null's own missing values explain.}
+\label{tab:nulls}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{All contents} & \multicolumn{2}{c}{Reused contents only} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Feature & Observed & Null & Observed & Null \\
+\midrule
+Median stars            & \num{0.0995} & \num{0.0633} & \num{-0.3929} & \num{-0.2552} \\
+Median repository age   & \num{0.0800} & \num{0.0246} & \num{-0.2256} & \num{-0.0460} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The modal language is not a measurement.}
+We first found a striking contrast: skills whose repositories are mostly HTML are reused at
+\num{46.12}\%, against \num{4.76}\% for Shell. It does not hold. A content in two repositories with
+two different languages has no majority at all---each language holds one repository---so the
+alphabetical tie-break in the mode decides it. That is not a corner case: it decides the modal
+language for \num{129022} contents, every one of them reused---\num{42.16}\% of the \num{306016}
+reused contents carrying repository metadata---and it favours alphabetically earlier names.
+Restricting to contents with one strictly most common language cuts the spread across the top ten languages from
+\num{41.36} points to \num{14.07}, and HTML falls from \num{46.12}\% to \num{12.90}\%
+(Figure~\ref{fig:language}). The permutation null is no help here because it takes the mode the same
+way and is tied even more often (\num{55.37}\%). We therefore withdraw the language contrast. HTML
+still leads Shell about six to one among untied contents, so the effect does not vanish, but the two
+columns disagree too much for either to carry a number, and the language terms in our models are
+assigned partly by the outcome they are regressed on---only a reused content can tie.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.84\textwidth]{../data/analysis/repository_language_reuse.png}
+\caption{Reuse prevalence by modal repository language. The grey bars restrict to contents with one
+strictly most common language. The gap between the pairs is the tie-break, not a property of the
+language.}
+\label{fig:language}
+\end{figure}
+
+\section{Discussion and Threats to Validity}
+\label{sec:discussion}
+
+\subsection{What the results mean}
+
+Agent skills are copied the way folklore spreads: a few authoritative texts travel very widely, and
+almost everything else stays where it was written. The \num{16.30}\% prevalence figure on its own
+would suggest a modest amount of sharing; the concentration figures show that what sharing exists is
+nearly all traffic in a small published core. The challenge page frames GitSkills as opening
+research directions on the adoption, reuse, structure, authorship, maintenance and security of
+agent skills; for the reuse direction our result suggests the interesting unit of study is the
+publisher, not the repository, since eleven source repositories explain the entire head of the
+distribution.
+
+The \rqtwo{} results point the same way. The properties that predict copying are the ones that make a
+skill a reusable artifact rather than a note to self: it ships reference material, and it has
+substance. The negative coefficient on description length is consistent with the same reading if long
+descriptions mark project-specific skills, though we cannot test that directly.
+
+We want to be explicit that our two negative results cost us the more quotable findings. An earlier
+draft of this work reported that popular repositories hold more-copied skills and that HTML
+repositories reuse skills ten times as often as Shell ones. Both were artifacts---the first of
+aggregating over the same repositories that define the outcome, the second of a tie-break---and both
+were found by building null models rather than by inspecting the numbers, which looked entirely
+plausible. We would recommend a permutation null as routine practice for any mining study that
+aggregates a repository-level attribute up to an artifact that spans repositories.
+
+\subsection{Threats to validity}
+\label{sec:threats}
+
+\paragraph{Construct validity.}
+We detect byte-identical copies only. Any skill edited after copying is invisible to us, so every
+reuse figure is a lower bound. Two concurrent results bound how loose it is, and they point in
+opposite directions. \citet{gao2026registry} find reuse is largely a one-time copy, with most reused
+skills staying near-verbatim and \num{53}\% never modified after adoption, which suggests exact
+matching captures a substantial share of real reuse---though the converse is that about
+\num{47}\% were modified, their corpus is registry links rather than GitSkills, and near-verbatim
+copies are still invisible to us. \citet{huang2026evolve} find skills do change after
+creation, with changes concentrated in project-coupled skills---which are the skills our head
+analysis already finds are rarely copied, so the copies we miss are plausibly the ones least
+relevant to concentration. Our concentration figures are nonetheless affected asymmetrically:
+heavily edited copies of a popular skill count as separate contents, understating concentration. We
+chose exact matching because it has no tuning parameters and no false positives; a near-duplicate
+analysis is the obvious extension.
+
+\paragraph{The qualitative coding is unvalidated.}
+Section~\ref{sec:rq1}'s categories were assigned by a single coder with written rationales and no
+measured inter-rater agreement, so the category boundaries are one reader's judgement. The
+occurrence shares should be read accordingly. The headline claim that part rests on---that no
+content in the head is one project's own work---is the most robust of them, since it needs only the
+project-specific category to be empty rather than the other five to be drawn correctly.
+
+\paragraph{Internal validity.}
+Everything we report is an association. Nothing here identifies a cause: skills may bundle reference
+files because their authors intended them to be shared, rather than being shared because they bundle
+reference files. The dataset enriches one representative per content
+with the skill's full text and folder contents, so our skill-level features describe that
+representative; repository metadata comes from the separate repository table, which covers all
+\num{282200} repositories, so the medians in Section~\ref{sec:method} are taken over genuinely
+differing values (median and maximum stars differ for \num{85.2}\% of reused contents). No field
+identifies which repository created a skill, so repository-level results describe where a skill was
+found, not where it came from. The aggregation coupling and tie-break problems above are internal
+validity threats we found and quantified; we cannot rule out others of the same shape.
+
+\paragraph{External validity.}
+The data is a July 2026 snapshot of public GitHub. Private repositories, other hosts and later
+changes are out of scope. The ecosystem is young and moving quickly, so these proportions should be
+expected to shift.
+
+\paragraph{Statistical conclusion validity.}
+Our samples are large enough that essentially every coefficient is significant at conventional
+levels, which makes $p$-values nearly uninformative; we therefore report effect sizes with intervals
+and emphasise the range across model variants. The negative binomial still understates variance in
+the top deciles of fitted values (\num{171.1} observed against \num{42.5} implied), so predictions
+for the most-copied skills are unreliable even though the coefficients are stable. The model sample
+excludes \num{397949} contents (\num{21.2}\%), mostly for a missing description or a truncated
+composition record, and these are not missing at random---skills without descriptions are reused at a
+\emph{higher} unadjusted rate (\num{18.74}\%) than those with one (\num{15.96}\%), so the model
+sample is not representative of the corpus on the outcome.
+
+\paragraph{Mitigations.}
+Every analysis runs over the full corpus rather than a sample; inputs are checksum-verified; each
+script re-hashes its upstream inputs to prove it did not modify them; all measurement rules are
+covered by unit tests that run in CI; and every finding is reported across several scopes (all
+contents, reused only, multi-owner only, excluding the top 1\%, excluding known forks). We note that
+the planned fork robustness check turned out to be moot: the snapshot contains only 3 fork
+repositories out of \num{282200}, touching 6 contents.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We measured cross-repository reuse of agent skills in the GitSkills corpus. Reuse is uncommon
+(\num{16.30}\% of \num{1877981} contents) and extremely concentrated (the top 1\% carry
+\num{51.95}\% of cross-repository copies), and what circulates at the head is published material from
+a handful of vendors and curators rather than projects' own work. Among skill properties, bundling
+reference files and having a larger body go with more copies; longer descriptions go with fewer
+once body size and bundling are held constant, though the unadjusted relation rises before it
+falls; and bundled scripts go with nothing that survives scrutiny. We also contribute two cautionary
+results---aggregation coupling and tie-break bias---together with permutation-null procedures that
+detect both.
+
+Future work we would prioritise: near-duplicate detection to capture edited copies and to measure how
+far a skill drifts from its source; using the dataset's sibling-file information to study whether
+whole skill bundles travel together rather than single files; and a longitudinal view, since a
+snapshot cannot distinguish a skill that spread last week from one that spread a year ago.
+
+\paragraph{Replication package.}
+All code, tests, generated tables, figures and the instructions to reproduce every number in this
+report are at \url{https://github.com/BigSmoKe07/cs520-msr2027-gitskill}. The repository
+\texttt{README} explains how to install dependencies, download and verify the dataset, and run the
+nine analysis scripts in order. Raw data (\num{6.47}\,GB) and the derived feature tables are not
+committed; the download script fetches and checksum-verifies them.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section*{Appendix A: Contributions Statement}
+\addcontentsline{toc}{section}{Appendix A: Contributions Statement}
+
+All four members contributed substantially to the analysis and to the write-up. Work was divided into
+four tasks per research question, each owned by one member and developed on its own branch.
+
+\paragraph{Aidan Jiang.}
+\begin{itemize}\itemsep0pt
+  \item Built the data extraction pipeline: \texttt{download\_data.py} (checksum-verified download of
+    the \num{6.47}\,GB Parquet mirror), \texttt{inspect\_schema.py}, and \texttt{build\_reuse\_table.py},
+    which produces the validated content--repository--owner table all other analyses consume.
+  \item Ran the RQ2 description analysis (\texttt{analyze\_descriptions.py}): description length,
+    character count and Flesch reading-ease features, the two description figures, and the
+    write-up \texttt{description\_analysis.md}.
+\end{itemize}
+
+\paragraph{Enling Cao.}
+\begin{itemize}\itemsep0pt
+  \item Implemented the RQ1 prevalence analysis (\texttt{analyze\_reuse\_prevalence.py}): reuse and
+    multi-owner prevalence, the count distribution, and the per-content reuse table used downstream.
+  \item Ran the RQ2 skill-structure analysis (\texttt{analyze\_structure.py}): body size and bundled
+    scripts/reference-file features, the truncation sensitivity analysis that reversed the scripts
+    contrast, and \texttt{structure\_analysis.md}.
+\end{itemize}
+
+\paragraph{Pavithra Gurusamy.}
+\begin{itemize}\itemsep0pt
+  \item Implemented the RQ1 concentration analysis (\texttt{analyze\_reuse\_concentration.py}):
+    top-$k$ shares with exact rational cut-offs, Gini coefficients, and both concentration figures
+    (Table~\ref{tab:concentration}, Figure~\ref{fig:concentration}).
+  \item Ran the RQ2 repository-characteristics analysis (\texttt{analyze\_repositories.py}): the
+    median-based aggregation scheme, the three permutation nulls, and the diagnosis that the modal
+    language is decided by a tie-break (Table~\ref{tab:nulls}, Figure~\ref{fig:language}).
+\end{itemize}
+
+\paragraph{Guru Saran Kannan.}
+\begin{itemize}\itemsep0pt
+  \item Ran the RQ1 qualitative analysis (\texttt{classify\_reused\_skills.py}): the sampling design,
+    the coding scheme and the head/top-1\% classification reported in Section~\ref{sec:results}.
+  \item Ran the RQ2 statistical modelling (\texttt{model\_reuse.py}): the negative binomial models,
+    the profile-likelihood dispersion estimator, the five robustness variants, and the combined
+    feature table (Table~\ref{tab:model}).
+  \item Integrated the eight task branches and set up continuous integration.
+\end{itemize}
+
+\end{document}
