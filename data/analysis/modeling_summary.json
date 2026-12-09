@@ -1,0 +1,90 @@
+{
+  "data_scope": "full",
+  "unique_contents": 1877981,
+  "model_sample": 1480032,
+  "excluded_from_model": 397949,
+  "reference_language": "Python",
+  "languages_modelled": [
+    "C#",
+    "Go",
+    "HTML",
+    "JavaScript",
+    "Python",
+    "Rust",
+    "Shell",
+    "TypeScript",
+    "none"
+  ],
+  "p99_repo_count": 16.0,
+  "readability_subset": 1348336,
+  "model_sample_contents_touching_a_fork": 6,
+  "dispersion": {
+    "outcome": "repo_count - 1",
+    "n_observations": 1480032,
+    "mean": 0.7459041426131326,
+    "variance": 29.717119554193474,
+    "variance_to_mean": 39.84040020220993,
+    "zero_share": 0.8469762815939115,
+    "maximum": 950.0,
+    "poisson_log_likelihood": -3138757.5618943134,
+    "poisson_pearson_chi2_over_df": 20.940816418034657,
+    "negative_binomial_alpha": 12.355772343592708,
+    "negative_binomial_log_likelihood": -1075058.2992415642,
+    "log_likelihood_gain": 2063699.2626527492
+  },
+  "irr_scale": "continuous terms per standard deviation of log1p; binary terms present against absent; language terms against Python",
+  "repository_terms_are_coupled_to_the_outcome": true,
+  "robustness": [
+    {
+      "model": "skill_features_only",
+      "n_observations": 1480032,
+      "alpha": 15.037877605779999,
+      "log_likelihood": -1105608.3395866293
+    },
+    {
+      "model": "excluding_above_p99_reuse",
+      "n_observations": 1465540,
+      "alpha": 8.341354944201758,
+      "log_likelihood": -926728.566140376
+    },
+    {
+      "model": "owner_count_outcome",
+      "n_observations": 1480032,
+      "alpha": 15.751687032250269,
+      "log_likelihood": -939503.2556419747
+    },
+    {
+      "model": "readability_subset",
+      "n_observations": 1348336,
+      "alpha": 11.795853475720364,
+      "log_likelihood": -1007201.5910070157
+    }
+  ],
+  "strongest_skill_terms": [
+    {
+      "term": "has_references",
+      "incidence_rate_ratio": 1.4789296646264458,
+      "irr_lower_95": 1.4560431406195227,
+      "irr_upper_95": 1.5021759259011103
+    },
+    {
+      "term": "log_description_words",
+      "incidence_rate_ratio": 0.7382237731122847,
+      "irr_lower_95": 0.7328662402509367,
+      "irr_upper_95": 0.7436204715904723
+    },
+    {
+      "term": "log_body_chars",
+      "incidence_rate_ratio": 1.3539266724582613,
+      "irr_lower_95": 1.3440020389763512,
+      "irr_upper_95": 1.3639245932915995
+    },
+    {
+      "term": "has_scripts",
+      "incidence_rate_ratio": 0.9847666753020692,
+      "irr_lower_95": 0.9642836221979343,
+      "irr_upper_95": 1.0056848239059186
+    }
+  ],
+  "validation_status": "passed"
+}

@@ -116,6 +116,31 @@ repository count by construction. Repository age uses a fixed reference date
 taken from the data, not the run date. Methods, findings, and limitations are
 in [analysis/repository_analysis.md](analysis/repository_analysis.md).
 
+## RQ2 statistical modelling
+
+Member 4's script combines the three RQ2 feature tables, reports Spearman
+correlations, and fits negative binomial regressions:
+
+```sh
+.venv/bin/python scripts/model_reuse.py
+```
+
+It builds nothing itself. Run `analyze_descriptions.py`, `analyze_structure.py`,
+and `analyze_repositories.py` first; the script names the missing producer and
+stops if a table is absent, and it re-hashes all three afterwards to prove it
+left them untouched.
+
+The outcome is `repo_count - 1`, the extra repositories beyond the first,
+because `repo_count` has no zeros and a count model on it would be
+misspecified. Continuous predictors are `log1p`-transformed and standardized,
+so each coefficient reads as an incidence rate ratio per standard deviation and
+the terms are comparable. The dispersion is found by profile likelihood over a
+golden-section search, since joint maximum likelihood collapses to the Poisson
+boundary on this data. Because repository features are aggregated over the same
+repositories that define the outcome, a skill-features-only model is fitted
+alongside the full one. Results, robustness checks, and limitations are in
+[analysis/modeling_analysis.md](analysis/modeling_analysis.md).
+
 Focused measurement checks can be run with:
 
 ```sh
