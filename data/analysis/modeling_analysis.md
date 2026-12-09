@@ -128,9 +128,11 @@ and a fifth of the reused-only one, so age is much less contaminated than stars.
 That null was run on Spearman rho, not on this model's coefficient, so it is
 grounds for treating `log_median_repo_age_days` as less suspect, not for calling
 it clean; at 1.036 it is a small effect either way, and Member 3 reports that
-its sign changes with the measure. The modal language is a mode rather than a
-median and has no null at all, so its coefficients stay a reason for caution
-rather than a result.
+its sign changes with the measure. Member 3 has since given the modal language
+a null of its own: about half the spread in reuse prevalence across the top ten
+languages is the aggregation, and the null does not reproduce the ordering, so
+the language dummies here are worth more than a flat caution but still describe
+repositories rather than skills.
 
 ### Readability
 
