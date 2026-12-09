@@ -187,16 +187,23 @@ def main():
     # repository counts and the star distribution are unchanged but the link to the content
     # is destroyed. Aggregating a heavy-tailed variable over N rows depends on N by itself;
     # this says how much of the observed star association that alone can produce.
-    c.execute('''CREATE TEMP TABLE numbered AS SELECT content_hash, stars,
+    c.execute('''CREATE TEMP TABLE numbered AS SELECT content_hash, stars, repo_age_days,
         row_number() OVER(ORDER BY content_hash, full_name) AS rn FROM content_repos''')
-    c.execute(f'''CREATE TEMP TABLE permuted AS SELECT stars AS shuffled_stars,
-        row_number() OVER(ORDER BY hash(rn * 1000003 + {SHUFFLE_SEED}), rn) AS rn FROM numbered''')
+    # Stars and age are permuted independently, so neither null inherits the other's structure.
+    c.execute(f'''CREATE TEMP TABLE permuted AS SELECT
+        stars AS shuffled_stars, repo_age_days AS shuffled_repo_age_days,
+        row_number() OVER(ORDER BY hash(rn * 1000003 + {SHUFFLE_SEED}), rn) AS rn,
+        row_number() OVER(ORDER BY hash(rn * 7368787 + {SHUFFLE_SEED}), rn) AS age_rn FROM numbered''')
     require(scalar('SELECT count(*) FROM permuted') == scalar('SELECT count(*) FROM numbered')
-            and scalar('SELECT sum(shuffled_stars) FROM permuted') == scalar('SELECT sum(stars) FROM numbered'),
-            'The star permutation changed the data.')
-    c.execute('''CREATE TEMP TABLE shuffled AS SELECT n.content_hash,
-        median(p.shuffled_stars) AS shuffled_median_stars
-        FROM numbered n JOIN permuted p USING(rn) GROUP BY n.content_hash''')
+            and scalar('SELECT sum(shuffled_stars) FROM permuted') == scalar('SELECT sum(stars) FROM numbered')
+            and scalar('SELECT sum(shuffled_repo_age_days) FROM permuted') == scalar('SELECT sum(repo_age_days) FROM numbered'),
+            'A permutation changed the data.')
+    c.execute('''CREATE TEMP TABLE shuffled AS SELECT content_hash,
+        median(shuffled_stars) AS shuffled_median_stars,
+        median(shuffled_repo_age_days) AS shuffled_median_repo_age_days FROM (
+            SELECT n.content_hash, s.shuffled_stars, a.shuffled_repo_age_days
+            FROM numbered n JOIN permuted s ON n.rn = s.rn
+            JOIN permuted a ON n.rn = a.age_rn) GROUP BY content_hash''')
 
     # Modal language: most repositories, alphabetical tie-break, so reruns agree.
     c.execute('''CREATE TEMP TABLE modal AS SELECT content_hash, language AS modal_language,
@@ -217,7 +224,7 @@ def main():
         median(repo_age_days) AS median_repo_age_days, max(repo_age_days) AS max_repo_age_days
         FROM content_repos GROUP BY content_hash''')
     c.execute('''CREATE TEMP TABLE features AS SELECT a.*, m.modal_language, m.modal_language_repos,
-        n.shuffled_median_stars
+        n.shuffled_median_stars, n.shuffled_median_repo_age_days
         FROM aggregated a LEFT JOIN modal m USING(content_hash)
         JOIN shuffled n USING(content_hash)''')
 
@@ -252,7 +259,7 @@ def main():
     p99 = scalar('SELECT quantile_cont(repo_count, .99) FROM features')
     correlations = []
     for feature in ['median_stars', 'shuffled_median_stars', 'max_stars',
-                    'median_repo_age_days', 'max_repo_age_days']:
+                    'median_repo_age_days', 'shuffled_median_repo_age_days', 'max_repo_age_days']:
         for scope, predicate in SCOPES.items():
             stats = rows(SPEARMAN.format(feature=feature, predicate=predicate.format(p99=p99)))[0]
             require(stats['n_contents'] > 1 and stats['spearman_repo_count'] == stats['spearman_repo_count'],
@@ -322,6 +329,10 @@ def main():
             if r['feature'] == 'median_stars' and r['scope'] == 'reused_only'),
         shuffled_median_stars_spearman_reused_only=next(r['spearman_repo_count'] for r in correlations
             if r['feature'] == 'shuffled_median_stars' and r['scope'] == 'reused_only'),
+        median_age_spearman_reused_only=next(r['spearman_repo_count'] for r in correlations
+            if r['feature'] == 'median_repo_age_days' and r['scope'] == 'reused_only'),
+        shuffled_median_age_spearman_reused_only=next(r['spearman_repo_count'] for r in correlations
+            if r['feature'] == 'shuffled_median_repo_age_days' and r['scope'] == 'reused_only'),
         max_stars_spearman_repo_count=next(r['spearman_repo_count'] for r in correlations
                                            if r['feature'] == 'max_stars' and r['scope'] == 'all_contents'),
         median_age_spearman_repo_count=next(r['spearman_repo_count'] for r in correlations
@@ -340,8 +351,10 @@ def main():
         reuse_counts_match_q1='passed', join_cardinality='passed',
         output_parquet_roundtrip='passed', bin_coverage='passed',
         aggregation='median primary, maximum as sensitivity only; modal language with alphabetical tie-break',
-        star_permutation_null=dict(seed=SHUFFLE_SEED, preserves='repository counts and the star distribution',
-            destroys='the link between a content and the stars of its repositories'),
+        permutation_nulls=dict(seed=SHUFFLE_SEED, features=['stars', 'repo_age_days'],
+            preserves='repository counts and each feature distribution',
+            destroys="the link between a content and its own repositories' values",
+            independent_permutations=True),
         output_features_sha256=file_hash(target), summary=summary, correlations=correlations,
         star_distribution=rows('''SELECT count(*) AS n_contents, median(median_stars) AS median_of_medians,
             quantile_cont(median_stars, .9) AS p90, quantile_cont(median_stars, .99) AS p99,

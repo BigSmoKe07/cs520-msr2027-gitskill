@@ -45,7 +45,8 @@ Age is measured in days from `created_at` to a fixed reference date drawn from
 the data, 2026-07-21 08:49:38, the latest parsable `pushed_at` in the
 repository table. Using a date from the data rather than the run date keeps
 the numbers reproducible. Median age has a weak positive association with
-repository count overall (rho = 0.0800).
+repository count overall (rho = 0.0800), and unlike stars most of it survives
+the permutation null, which gives only 0.0246.
 
 | Median repository age | Contents | Mean repositories | Reused in 2+ repositories |
 | --- | ---: | ---: | ---: |
@@ -96,6 +97,7 @@ including medians, P95, and maxima, are in `repository_languages.csv`.
 | **shuffled_median_stars (null)** | **0.0633** | **−0.2552** | **−0.2547** | **0.0714** | **0.0633** |
 | max_stars | 0.3339 | 0.2948 | 0.2384 | 0.3107 | 0.3339 |
 | median_repo_age_days | 0.0800 | −0.2256 | −0.1696 | 0.0910 | 0.0800 |
+| **shuffled_median_repo_age_days (null)** | **0.0246** | **−0.0460** | **−0.0425** | **0.0259** | **0.0246** |
 | max_repo_age_days | 0.3162 | 0.3242 | 0.3624 | 0.2938 | 0.3162 |
 
 Spearman rho against repository count; `repository_correlations.csv` also has
@@ -103,13 +105,14 @@ the owner-count column and the exact n per cell.
 
 **Every aggregate is coupled to the outcome by construction.** A content in N
 repositories has its features aggregated over those same N repositories, and
-the behaviour of an aggregate depends on N by itself. The null row above makes
-this concrete: stars are permuted across all 3,127,142 content–repository rows
-with a fixed order, so every repository count and the whole star distribution
-survive and only the content's link to its stars is destroyed. Any association
-left is produced by the aggregation alone. Its n differs slightly from the
-observed row because the permutation moves the 515 metadata-less repositories'
-missing stars onto different contents.
+the behaviour of an aggregate depends on N by itself. The two null rows above make
+this concrete: stars and ages are each permuted across all 3,127,142
+content–repository rows with a fixed order, independently of one another, so
+every repository count and each feature's whole distribution survive and only
+the content's link to its own values is destroyed. Any association left is
+produced by the aggregation alone. Their n differs slightly from the observed
+rows because the permutation moves the 515 metadata-less repositories' missing
+values onto different contents.
 
 Median stars flips from +0.0995 over all contents to −0.3929 among reused
 contents and −0.5093 among contents in two or more owner accounts, but the
@@ -119,9 +122,14 @@ the low population median, while single-repository contents keep the full
 heavy tail. The observed value is still clearly below the null in both reused
 scopes, and the gap is widest for multi-owner contents (−0.5093 against
 −0.2547), so some genuine negative association remains. It is about half the
-size the raw number suggests. Median age is an aggregate of the same kind and may
-carry the same artifact, but no null was computed for it, so that is
-untested.
+size the raw number suggests. **Age behaves differently, and mostly survives its null.** Median age flips
+from +0.0800 to −0.2256 among reused contents, but its null moves only from
++0.0246 to −0.0460, so roughly four fifths of the age reversal is genuine. The
+contrast with stars is explained by their distributions: stars span zero to
+383,040 with a median of 1, so a median over more repositories collapses hard
+toward the population median, while repository age is bounded by GitHub's own
+lifetime and 82.5% of contents already sit in the youngest band. Older
+repositories really do hold less-copied skills.
 
 **The maximum aggregates are inflated the same way, more strongly.** Drawing
 more repositories raises the expected maximum of any repository property, so
@@ -151,7 +159,7 @@ material effect on this dataset.
 | Language | Modal language, alphabetical tie-break, `none` kept as a category |
 | Forks | `fork_repo_count` and `nonfork_repo_count` kept separately |
 | Missing metadata | Excluded from aggregates, never read as zero |
-| Artifact check | `shuffled_median_stars`, a seeded permutation null |
+| Artifact check | Seeded permutation nulls for stars and for age |
 
 ## Data processing
 
@@ -171,17 +179,20 @@ material effect on this dataset.
   their reuse counts and get NULL features rather than zeros.
 - Keep every content in the export, singletons included. Scopes are applied
   only when computing statistics.
-- Build `shuffled_median_stars` from a fixed permutation of stars over the
-  content–repository rows (seed 20261209) and require the row count and star
-  total to survive it. It is a diagnostic null, not a feature to model.
+- Build `shuffled_median_stars` and `shuffled_median_repo_age_days` from two
+  independent fixed permutations over the content–repository rows (seed
+  20261209) and require the row count and each feature's total to survive them.
+  They are diagnostic nulls, not features to model.
 
 ## Limitations
 
 - Repository features describe where a content was found, not where it came
   from. The data cannot identify an original repository or author.
 - Aggregates are computed over the same repositories that define the outcome,
-  so part of every association here is mechanical. The permutation null
-  measures how much, for stars.
+  so part of every association here is mechanical. The permutation nulls
+  measure how much: most of the star association, only a fifth of the age one.
+  No null was computed for the modal language, which is a mode rather than a
+  median and would need a different one.
 - The repositories used to build these features are the same repositories that
   define the outcome, so the two are not independent by construction. This is
   clearest in the maximum aggregates.
