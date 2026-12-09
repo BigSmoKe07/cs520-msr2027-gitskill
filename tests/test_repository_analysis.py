@@ -29,6 +29,23 @@ class RepositoryAggregationTests(unittest.TestCase):
         self.assertEqual(picked, {'tie': 'Go', 'clear': 'Rust', 'none_only': 'none'})
         self.assertNotIn('unknown', picked)  # No known language stays NULL, not 'none'.
 
+    def test_a_content_in_two_repositories_with_two_languages_is_flagged_tied(self):
+        # This is why the mode is unusable: there is no majority to find, so the
+        # alphabetical tie-break decides it.
+        self.c.execute('''CREATE TABLE content_repos AS SELECT * FROM (VALUES
+            ('two_languages', 'Rust'), ('two_languages', 'Go'),
+            ('clear', 'Go'), ('clear', 'Rust'), ('clear', 'Rust'),
+            ('single', 'Go')) t(content_hash, language)''')
+        tied = dict(self.c.execute('''WITH counted AS (
+                SELECT content_hash, language, count(*) AS n
+                FROM content_repos WHERE language IS NOT NULL GROUP BY 1, 2),
+            marked AS (
+                SELECT content_hash, n, max(n) OVER(PARTITION BY content_hash) AS top_n
+                FROM counted)
+            SELECT content_hash, count(*) FILTER(WHERE n = top_n) > 1
+            FROM marked GROUP BY content_hash''').fetchall())
+        self.assertEqual(tied, {'two_languages': True, 'clear': False, 'single': False})
+
     def test_the_null_mode_follows_the_same_tie_break_as_the_real_one(self):
         self.c.execute('''CREATE TABLE shuffled_rows AS SELECT * FROM (VALUES
             ('tie', 'Rust'), ('tie', 'Go'),

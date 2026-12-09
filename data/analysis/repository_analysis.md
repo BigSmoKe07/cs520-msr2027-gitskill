@@ -70,41 +70,42 @@ primary language detected" and is kept as its own category, not as missing.
 291 distinct modal languages appear; the ten largest cover 1,744,910 contents
 and the remaining 281 cover 132,397.
 
-The mode carries the same coupling as the medians, and in a sharper form: a
-content in many repositories draws more languages, so the globally common ones
-win its mode more often. The null column takes the mode of languages permuted
-across content–repository rows, keeping every repository count and the whole
-language distribution, so it shows what the aggregation produces on its own.
+**The modal language is not a usable measure, and no comparison below should be
+read as a finding.** A content in two repositories with two different languages
+has no majority at all; both languages hold one repository each, and the
+alphabetical tie-break then decides its mode. That is not a rare corner: it
+decides the mode for 129,022 contents, every one of them reused, which is
+42.16% of all reused contents with a known language. Earlier names win those
+ties, and `C#`, `Go` and `HTML` are among the earliest of the common ones.
 
-| Modal language | Contents | Mean repositories | Reused in 2+ repositories | Permutation null | Excess over null |
+| Modal language | Contents | All contents | One language strictly most common | Untied contents | Permutation null |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| HTML | 173,949 | 1.6288 | 46.12% | 23.09% | +23.03 |
-| C# | 26,546 | 1.6402 | 23.75% | 24.60% | −0.85 |
-| Python | 719,068 | 2.1085 | 16.83% | 20.03% | −3.20 |
-| JavaScript | 154,934 | 1.4707 | 15.47% | 20.46% | −4.99 |
-| Go | 34,655 | 1.2769 | 14.48% | 23.77% | −9.29 |
-| TypeScript | 314,032 | 1.5260 | 10.94% | 7.02% | +3.92 |
-| PowerShell | 14,748 | 1.1654 | 8.62% | 17.38% | −8.76 |
-| Rust | 34,051 | 1.1782 | 7.14% | 7.29% | −0.15 |
-| none | 145,249 | 1.0989 | 5.64% | 2.55% | +3.09 |
-| Shell | 127,678 | 1.1119 | 4.76% | 7.45% | −2.69 |
+| HTML | 173,949 | 46.12% | 12.90% | 107,602 | 23.09% |
+| C# | 26,546 | 23.75% | 16.23% | 24,164 | 24.60% |
+| Python | 719,068 | 16.83% | 13.96% | 695,127 | 20.03% |
+| JavaScript | 154,934 | 15.47% | 7.27% | 141,231 | 20.46% |
+| Go | 34,655 | 14.48% | 4.42% | 31,008 | 23.77% |
+| TypeScript | 314,032 | 10.94% | 9.86% | 310,241 | 7.02% |
+| PowerShell | 14,748 | 8.62% | 4.21% | 14,068 | 17.38% |
+| Rust | 34,051 | 7.14% | 3.88% | 32,898 | 7.29% |
+| none | 145,249 | 5.64% | 5.64% | 145,249 | 2.55% |
+| Shell | 127,678 | 4.76% | 2.16% | 124,290 | 7.45% |
 
-The null reproduces about half the spread, 22.05 points against the observed
-41.36, so half the apparent language effect is the aggregation. It does not
-reproduce the ordering, which is what makes the rest informative. HTML is the
-one language far above its null, at +23.03 points, and the only entry whose
-reuse the aggregation cannot account for. Shell is low on its own terms, below
-its null; Go and PowerShell are the furthest below theirs, so their low
-observed rates understate how little their skills travel. Python sits 3.20
-points under its null: it wins the permuted mode most often because it is the
-most common language overall, so what once looked like a drift toward Python
-runs the other way once the null is in place.
+Restricting to contents with one strictly most common language cuts the spread
+across these ten from 41.36 points to 14.07, and HTML falls from 46.12% to
+12.90%. The earlier claim that HTML repositories reuse skills about ten times
+as often as Shell ones was mostly the tie-break and is withdrawn. The null
+column is no help here, because it takes the mode the same way and inherits the
+same bias, more strongly: 55.49% of its reused contents are tied.
 
-Language is a property of the repository, not of the skill, so even the excess
-most likely separates kinds of repositories, such as documentation or catalogue
-sites, rather than kinds of skills. Full statistics for all 291 languages,
-including medians, P95, maxima, and the null columns, are in
-`repository_languages.csv`.
+The untied column is not a corrected result either. Ties occur only among
+reused contents, so dropping them removes 42.16% of exactly the contents the
+prevalence is about, and the remaining rates are biased down by that alone.
+What the two columns together establish is that this measure cannot separate
+kinds of repository from alphabetical accident, and the fix is a different
+measure, not a different tie-break. Language is in any case a property of the
+repository rather than of the skill. All 291 languages and all three columns are
+in `repository_languages.csv`, as a diagnostic record.
 
 ### Sensitivity: aggregation artifacts and the reversal inside reused contents
 
@@ -218,8 +219,9 @@ material effect on this dataset.
 - Aggregates are computed over the same repositories that define the outcome,
   so part of every association here is mechanical. The permutation nulls
   measure how much: most of the star association, only a fifth of the age one.
-  The modal language has its own null, built the same way; roughly half its
-  spread across the top ten languages is aggregation.
+  The modal language has its own null, built the same way, but the null inherits
+  the tie-break that makes the mode unusable, so neither column supports a
+  language finding.
 - The repositories used to build these features are the same repositories that
   define the outcome, so the two are not independent by construction. This is
   clearest in the maximum aggregates.
@@ -239,7 +241,7 @@ material effect on this dataset.
 | `repository_languages.csv` | Per-language statistics, all 291 |
 | `repository_stars_reuse.png` | Reuse prevalence by median stars |
 | `repository_age_reuse.png` | Reuse prevalence by median repository age |
-| `repository_language_reuse.png` | Reuse prevalence by modal language against its null, top 10 |
+| `repository_language_reuse.png` | Reuse prevalence by modal language, all against untied contents, top 10 |
 | `repository_summary.json` | Headline metrics |
 | `repository_audit.json` | Every validation result and input hash |
 

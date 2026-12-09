@@ -311,16 +311,39 @@ def main():
         prevalence_chart(out / filename, current, xlabel, title, note)
     write_csv(out / 'repository_groups.csv', groups)
 
-    # The null model takes the mode of permuted languages: a content in many repositories
-    # draws the common languages more often, which moves prevalence by itself.
+    # The mode is level between two languages for a large share of reused contents, and
+    # the alphabetical tie-break then decides it. Report that rate, and the untied subset,
+    # beside every language: without them the comparison measures the tie-break.
+    c.execute('''CREATE TEMP TABLE language_ties AS
+        WITH counted AS (
+            SELECT content_hash, language, count(*) AS n
+            FROM content_repos WHERE language IS NOT NULL GROUP BY 1, 2),
+        marked AS (
+            SELECT content_hash, n, max(n) OVER(PARTITION BY content_hash) AS top_n
+            FROM counted)
+        SELECT content_hash, count(*) FILTER(WHERE n = top_n) > 1 AS modal_language_tied
+        FROM marked GROUP BY content_hash''')
+    tied, tied_reused, reused_with_language = rows('''SELECT
+        count(*) FILTER(WHERE t.modal_language_tied) AS tied,
+        count(*) FILTER(WHERE t.modal_language_tied AND f.repo_count >= 2) AS tied_reused,
+        count(*) FILTER(WHERE f.repo_count >= 2) AS reused
+        FROM features f JOIN language_ties t USING(content_hash)''')[0].values()
+    # The null takes the mode the same way, so it inherits the same tie-break.
     languages = rows(f'''WITH observed AS (
             SELECT modal_language AS language, {GROUP_STATS}
             FROM features WHERE modal_language IS NOT NULL GROUP BY modal_language),
+        untied AS (
+            SELECT f.modal_language AS language, count(*) AS untied_contents,
+                avg((f.repo_count >= 2)::INTEGER) AS untied_reuse_prevalence
+            FROM features f JOIN language_ties t USING(content_hash)
+            WHERE f.modal_language IS NOT NULL AND NOT t.modal_language_tied
+            GROUP BY f.modal_language),
         null_model AS (
             SELECT shuffled_modal_language AS language, count(*) AS null_n_contents,
                 avg((repo_count >= 2)::INTEGER) AS null_reuse_prevalence
             FROM features WHERE shuffled_modal_language IS NOT NULL GROUP BY shuffled_modal_language)
-        SELECT * FROM observed FULL OUTER JOIN null_model USING(language)
+        SELECT * FROM observed FULL OUTER JOIN untied USING(language)
+        FULL OUTER JOIN null_model USING(language)
         ORDER BY n_contents DESC NULLS LAST, language''')
     write_csv(out / 'repository_languages.csv', languages)
     require(sum(g['n_contents'] or 0 for g in languages)
@@ -330,13 +353,15 @@ def main():
             'Language groups do not cover every content.')
     named = [g for g in languages if g['n_contents']]
     top = sorted(named[:TOP_LANGUAGES], key=lambda g: g['reuse_prevalence'], reverse=True)
+    spread = lambda column: max(g[column] or 0 for g in top) - min(g[column] or 0 for g in top)
     fig, ax = plt.subplots(figsize=(11, 6.6))
     positions = list(range(len(top)))[::-1]
     heights = [g['reuse_prevalence'] * 100 for g in top]
-    nulls = [(g['null_reuse_prevalence'] or 0) * 100 for g in top]
-    ax.barh([i + .2 for i in positions], heights, height=.4, color='#3974a5', label='observed')
+    nulls = [(g['untied_reuse_prevalence'] or 0) * 100 for g in top]
+    ax.barh([i + .2 for i in positions], heights, height=.4, color='#3974a5',
+            label='all contents, mode decided alphabetically when level')
     ax.barh([i - .2 for i in positions], nulls, height=.4, color='#b9b9b9',
-            label='permutation null (language shuffled across repositories)')
+            label='contents with one strictly most common language')
     ax.set_yticks(positions, [f"{g['language']} (n={g['n_contents']:,})" for g in top], fontsize=9)
     ax.set_xlabel('Contents appearing in 2+ repositories (%)')
     ax.set_title(f'Reuse by modal repository language (top {len(top)} by content count)')
@@ -351,8 +376,10 @@ def main():
     ax.set_xlim(0, max(heights + nulls) * 1.14)
     fig.text(.5, .015, "'none' means GitHub detected no primary language. One observation per unique "
                        'content; the modal language is the most common one across its repositories. '
-                       'The null keeps every repository count and the language distribution.',
-             ha='center', fontsize=9)
+                       f'The alphabetical tie-break decides it for {tied_reused:,} reused contents '
+                       f'({tied_reused / reused_with_language:.1%}), so the two bars disagree and the '
+                       'language comparison is reported as unusable, not as a finding.',
+             ha='center', fontsize=8)
     fig.tight_layout(rect=(0, .045, 1, 1))
     fig.savefig(out / 'repository_language_reuse.png', dpi=180)
     plt.close(fig)
@@ -367,10 +394,13 @@ def main():
         contents_touching_a_fork=scalar('SELECT count(*) FROM features WHERE fork_repo_count > 0'),
         contents_with_no_detected_language=scalar("SELECT count(*) FROM features WHERE modal_language = 'none'"),
         distinct_modal_languages=len(named),
-        top_language_prevalence_spread=max(g['reuse_prevalence'] for g in top)
-            - min(g['reuse_prevalence'] for g in top),
-        top_language_null_prevalence_spread=max(g['null_reuse_prevalence'] or 0 for g in top)
-            - min(g['null_reuse_prevalence'] or 0 for g in top),
+        modal_language_tied_contents=tied,
+        modal_language_tied_reused_contents=tied_reused,
+        modal_language_tied_share_of_reused=tied_reused / reused_with_language,
+        top_language_prevalence_spread=spread('reuse_prevalence'),
+        top_language_untied_prevalence_spread=spread('untied_reuse_prevalence'),
+        top_language_null_prevalence_spread=spread('null_reuse_prevalence'),
+        modal_language_usable=False,
         median_stars_spearman_repo_count=correlations[0]['spearman_repo_count'],
         median_stars_spearman_reused_only=next(r['spearman_repo_count'] for r in correlations
             if r['feature'] == 'median_stars' and r['scope'] == 'reused_only'),

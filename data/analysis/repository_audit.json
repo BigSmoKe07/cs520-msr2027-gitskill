@@ -44,15 +44,20 @@
     "contents_touching_a_fork": 6,
     "contents_with_no_detected_language": 145249,
     "distinct_modal_languages": 291,
+    "modal_language_tied_contents": 129022,
+    "modal_language_tied_reused_contents": 129022,
+    "modal_language_tied_share_of_reused": 0.42161847746523057,
     "top_language_prevalence_spread": 0.4136021002968966,
+    "top_language_untied_prevalence_spread": 0.1406726788193356,
     "top_language_null_prevalence_spread": 0.22051912953079064,
-    "median_stars_spearman_repo_count": 0.09947047986904563,
-    "median_stars_spearman_reused_only": -0.3929280392476947,
-    "shuffled_median_stars_spearman_reused_only": -0.2551740640959973,
-    "median_age_spearman_reused_only": -0.2256388764503014,
-    "shuffled_median_age_spearman_reused_only": -0.04603062525113004,
-    "max_stars_spearman_repo_count": 0.333861537285648,
-    "median_age_spearman_repo_count": 0.08001267034265583,
+    "modal_language_usable": false,
+    "median_stars_spearman_repo_count": 0.09947047986903909,
+    "median_stars_spearman_reused_only": -0.3929280392477017,
+    "shuffled_median_stars_spearman_reused_only": -0.2551740640959969,
+    "median_age_spearman_reused_only": -0.22563887645029887,
+    "shuffled_median_age_spearman_reused_only": -0.046030625251132246,
+    "max_stars_spearman_repo_count": 0.3338615372856554,
+    "median_age_spearman_repo_count": 0.08001267034264513,
     "p99_repo_count": 13.0,
     "feature_table": "data/processed/rq2_repository_features.parquet",
     "validation_status": "passed"
@@ -62,211 +67,211 @@
       "feature": "median_stars",
       "scope": "all_contents",
       "n_contents": 1877307,
-      "spearman_repo_count": 0.09947047986904563,
-      "spearman_owner_count": 0.10740645966240482
+      "spearman_repo_count": 0.09947047986903909,
+      "spearman_owner_count": 0.10740645966240109
     },
     {
       "feature": "median_stars",
       "scope": "reused_only",
       "n_contents": 306016,
-      "spearman_repo_count": -0.3929280392476947,
-      "spearman_owner_count": -0.17631482882994162
+      "spearman_repo_count": -0.3929280392477017,
+      "spearman_owner_count": -0.1763148288299486
     },
     {
       "feature": "median_stars",
       "scope": "multi_owner_only",
       "n_contents": 230355,
-      "spearman_repo_count": -0.5093368982898357,
-      "spearman_owner_count": -0.4940100433889805
+      "spearman_repo_count": -0.5093368982898392,
+      "spearman_owner_count": -0.49401004338898163
     },
     {
       "feature": "median_stars",
       "scope": "excluding_above_p99_reuse",
       "n_contents": 1858901,
-      "spearman_repo_count": 0.12724174379572725,
-      "spearman_owner_count": 0.14018556696681608
+      "spearman_repo_count": 0.12724174379570855,
+      "spearman_owner_count": 0.14018556696679538
     },
     {
       "feature": "median_stars",
       "scope": "no_known_forks",
       "n_contents": 1877301,
-      "spearman_repo_count": 0.0994748900240002,
-      "spearman_owner_count": 0.10741160887026088
+      "spearman_repo_count": 0.09947489002398507,
+      "spearman_owner_count": 0.10741160887024963
     },
     {
       "feature": "shuffled_median_stars",
       "scope": "all_contents",
       "n_contents": 1875156,
-      "spearman_repo_count": 0.06332630199339803,
-      "spearman_owner_count": 0.03914430185743814
+      "spearman_repo_count": 0.06332630199339657,
+      "spearman_owner_count": 0.03914430185743986
     },
     {
       "feature": "shuffled_median_stars",
       "scope": "reused_only",
       "n_contents": 306088,
-      "spearman_repo_count": -0.2551740640959973,
-      "spearman_owner_count": -0.1974843423128015
+      "spearman_repo_count": -0.2551740640959969,
+      "spearman_owner_count": -0.19748434231280249
     },
     {
       "feature": "shuffled_median_stars",
       "scope": "multi_owner_only",
       "n_contents": 230355,
-      "spearman_repo_count": -0.2546503678426738,
-      "spearman_owner_count": -0.23804996471168122
+      "spearman_repo_count": -0.25465036784267414,
+      "spearman_owner_count": -0.23804996471168252
     },
     {
       "feature": "shuffled_median_stars",
       "scope": "excluding_above_p99_reuse",
       "n_contents": 1856750,
-      "spearman_repo_count": 0.07137670809725799,
-      "spearman_owner_count": 0.04741402402637308
+      "spearman_repo_count": 0.07137670809726085,
+      "spearman_owner_count": 0.04741402402638059
     },
     {
       "feature": "shuffled_median_stars",
       "scope": "no_known_forks",
       "n_contents": 1875150,
-      "spearman_repo_count": 0.06332835786275927,
-      "spearman_owner_count": 0.03914638896013145
+      "spearman_repo_count": 0.06332835786275937,
+      "spearman_owner_count": 0.03914638896013134
     },
     {
       "feature": "max_stars",
       "scope": "all_contents",
       "n_contents": 1877307,
-      "spearman_repo_count": 0.333861537285648,
-      "spearman_owner_count": 0.3573849351349589
+      "spearman_repo_count": 0.3338615372856554,
+      "spearman_owner_count": 0.35738493513496183
     },
     {
       "feature": "max_stars",
       "scope": "reused_only",
       "n_contents": 306016,
-      "spearman_repo_count": 0.2947885319431284,
-      "spearman_owner_count": 0.4488692421898913
+      "spearman_repo_count": 0.2947885319431261,
+      "spearman_owner_count": 0.44886924218988844
     },
     {
       "feature": "max_stars",
       "scope": "multi_owner_only",
       "n_contents": 230355,
-      "spearman_repo_count": 0.23844647768778493,
-      "spearman_owner_count": 0.2424603535787673
+      "spearman_repo_count": 0.2384464776877806,
+      "spearman_owner_count": 0.24246035357876355
     },
     {
       "feature": "max_stars",
       "scope": "excluding_above_p99_reuse",
       "n_contents": 1858901,
-      "spearman_repo_count": 0.31067345988895806,
-      "spearman_owner_count": 0.3337156113094881
+      "spearman_repo_count": 0.3106734598889433,
+      "spearman_owner_count": 0.3337156113094672
     },
     {
       "feature": "max_stars",
       "scope": "no_known_forks",
       "n_contents": 1877301,
-      "spearman_repo_count": 0.3338574336134306,
-      "spearman_owner_count": 0.35738094879183796
+      "spearman_repo_count": 0.33385743361343156,
+      "spearman_owner_count": 0.3573809487918476
     },
     {
       "feature": "median_repo_age_days",
       "scope": "all_contents",
       "n_contents": 1877307,
-      "spearman_repo_count": 0.08001267034265583,
-      "spearman_owner_count": 0.04009176933258898
+      "spearman_repo_count": 0.08001267034264513,
+      "spearman_owner_count": 0.04009176933257192
     },
     {
       "feature": "median_repo_age_days",
       "scope": "reused_only",
       "n_contents": 306016,
-      "spearman_repo_count": -0.2256388764503014,
-      "spearman_owner_count": -0.24905929061739143
+      "spearman_repo_count": -0.22563887645029887,
+      "spearman_owner_count": -0.2490592906173892
     },
     {
       "feature": "median_repo_age_days",
       "scope": "multi_owner_only",
       "n_contents": 230355,
-      "spearman_repo_count": -0.169550535839012,
-      "spearman_owner_count": -0.1975820130164311
+      "spearman_repo_count": -0.16955053583901306,
+      "spearman_owner_count": -0.19758201301643044
     },
     {
       "feature": "median_repo_age_days",
       "scope": "excluding_above_p99_reuse",
       "n_contents": 1858901,
-      "spearman_repo_count": 0.09095339292300021,
-      "spearman_owner_count": 0.050733479528024455
+      "spearman_repo_count": 0.09095339292300265,
+      "spearman_owner_count": 0.050733479528025004
     },
     {
       "feature": "median_repo_age_days",
       "scope": "no_known_forks",
       "n_contents": 1877301,
-      "spearman_repo_count": 0.08001481275659547,
-      "spearman_owner_count": 0.040093920579486415
+      "spearman_repo_count": 0.08001481275659784,
+      "spearman_owner_count": 0.04009392057948676
     },
     {
       "feature": "shuffled_median_repo_age_days",
       "scope": "all_contents",
       "n_contents": 1875187,
-      "spearman_repo_count": 0.02462320894490974,
-      "spearman_owner_count": 0.016756678043625964
+      "spearman_repo_count": 0.024623208944917232,
+      "spearman_owner_count": 0.016756678043634236
     },
     {
       "feature": "shuffled_median_repo_age_days",
       "scope": "reused_only",
       "n_contents": 306087,
-      "spearman_repo_count": -0.04603062525113004,
-      "spearman_owner_count": -0.03659240502299752
+      "spearman_repo_count": -0.046030625251132246,
+      "spearman_owner_count": -0.03659240502300175
     },
     {
       "feature": "shuffled_median_repo_age_days",
       "scope": "multi_owner_only",
       "n_contents": 230355,
-      "spearman_repo_count": -0.04246703166021282,
-      "spearman_owner_count": -0.03869164400788251
+      "spearman_repo_count": -0.04246703166021293,
+      "spearman_owner_count": -0.03869164400788276
     },
     {
       "feature": "shuffled_median_repo_age_days",
       "scope": "excluding_above_p99_reuse",
       "n_contents": 1856781,
-      "spearman_repo_count": 0.025943950161120864,
-      "spearman_owner_count": 0.017914788319449877
+      "spearman_repo_count": 0.02594395016112149,
+      "spearman_owner_count": 0.01791478831945009
     },
     {
       "feature": "shuffled_median_repo_age_days",
       "scope": "no_known_forks",
       "n_contents": 1875181,
-      "spearman_repo_count": 0.02462578037630744,
-      "spearman_owner_count": 0.016759438106690876
+      "spearman_repo_count": 0.024625780376310854,
+      "spearman_owner_count": 0.016759438106693694
     },
     {
       "feature": "max_repo_age_days",
       "scope": "all_contents",
       "n_contents": 1877307,
-      "spearman_repo_count": 0.31623561580941006,
-      "spearman_owner_count": 0.2838204722773187
+      "spearman_repo_count": 0.31623561580942366,
+      "spearman_owner_count": 0.28382047227734425
     },
     {
       "feature": "max_repo_age_days",
       "scope": "reused_only",
       "n_contents": 306016,
-      "spearman_repo_count": 0.3241806427952949,
-      "spearman_owner_count": 0.2608531478577825
+      "spearman_repo_count": 0.3241806427952941,
+      "spearman_owner_count": 0.2608531478577822
     },
     {
       "feature": "max_repo_age_days",
       "scope": "multi_owner_only",
       "n_contents": 230355,
-      "spearman_repo_count": 0.36240257883056787,
-      "spearman_owner_count": 0.34304607452476804
+      "spearman_repo_count": 0.36240257883056565,
+      "spearman_owner_count": 0.3430460745247688
     },
     {
       "feature": "max_repo_age_days",
       "scope": "excluding_above_p99_reuse",
       "n_contents": 1858901,
-      "spearman_repo_count": 0.2937365824046875,
-      "spearman_owner_count": 0.2573342617630797
+      "spearman_repo_count": 0.29373658240468775,
+      "spearman_owner_count": 0.25733426176307966
     },
     {
       "feature": "max_repo_age_days",
       "scope": "no_known_forks",
       "n_contents": 1877301,
-      "spearman_repo_count": 0.3162328120721608,
-      "spearman_owner_count": 0.283817473576948
+      "spearman_repo_count": 0.3162328120721609,
+      "spearman_owner_count": 0.28381747357694365
     }
   ],
   "star_distribution": [
@@ -315,6 +320,8 @@
       "max_repo_count": 951,
       "n_reused_contents": 120988,
       "reuse_prevalence": 0.1682566878236829,
+      "untied_contents": 695127,
+      "untied_reuse_prevalence": 0.13961045967139818,
       "null_n_contents": 850167,
       "null_reuse_prevalence": 0.20034887263325912
     },
@@ -327,6 +334,8 @@
       "max_repo_count": 408,
       "n_reused_contents": 34369,
       "reuse_prevalence": 0.10944426045753299,
+      "untied_contents": 310241,
+      "untied_reuse_prevalence": 0.0985620856044172,
       "null_n_contents": 279918,
       "null_reuse_prevalence": 0.07019198479554727
     },
@@ -339,6 +348,8 @@
       "max_repo_count": 31,
       "n_reused_contents": 80225,
       "reuse_prevalence": 0.4611983972313724,
+      "untied_contents": 107602,
+      "untied_reuse_prevalence": 0.12897529785691716,
       "null_n_contents": 159140,
       "null_reuse_prevalence": 0.23089103933643332
     },
@@ -351,6 +362,8 @@
       "max_repo_count": 211,
       "n_reused_contents": 23974,
       "reuse_prevalence": 0.15473685569339202,
+      "untied_contents": 141231,
+      "untied_reuse_prevalence": 0.07272482670235288,
       "null_n_contents": 149993,
       "null_reuse_prevalence": 0.20456287960104805
     },
@@ -363,6 +376,8 @@
       "max_repo_count": 18,
       "n_reused_contents": 8193,
       "reuse_prevalence": 0.056406584554799,
+      "untied_contents": 145249,
+      "untied_reuse_prevalence": 0.056406584554799,
       "null_n_contents": 122216,
       "null_reuse_prevalence": 0.02549584342475617
     },
@@ -375,6 +390,8 @@
       "max_repo_count": 186,
       "n_reused_contents": 6077,
       "reuse_prevalence": 0.04759629693447579,
+      "untied_contents": 124290,
+      "untied_reuse_prevalence": 0.021634886153351032,
       "null_n_contents": 88261,
       "null_reuse_prevalence": 0.07446097370299452
     },
@@ -387,6 +404,8 @@
       "max_repo_count": 42,
       "n_reused_contents": 5018,
       "reuse_prevalence": 0.144798730341942,
+      "untied_contents": 31008,
+      "untied_reuse_prevalence": 0.04421439628482972,
       "null_n_contents": 28906,
       "null_reuse_prevalence": 0.23770151525634817
     },
@@ -399,6 +418,8 @@
       "max_repo_count": 57,
       "n_reused_contents": 2430,
       "reuse_prevalence": 0.07136354292091275,
+      "untied_contents": 32898,
+      "untied_reuse_prevalence": 0.03881694935862363,
       "null_n_contents": 28652,
       "null_reuse_prevalence": 0.07294429708222812
     },
@@ -411,6 +432,8 @@
       "max_repo_count": 41,
       "n_reused_contents": 6304,
       "reuse_prevalence": 0.23747457244029233,
+      "untied_contents": 24164,
+      "untied_reuse_prevalence": 0.16230756497268664,
       "null_n_contents": 27917,
       "null_reuse_prevalence": 0.2460149729555468
     },
@@ -423,6 +446,8 @@
       "max_repo_count": 24,
       "n_reused_contents": 1272,
       "reuse_prevalence": 0.08624898291293735,
+      "untied_contents": 14068,
+      "untied_reuse_prevalence": 0.0420813193062269,
       "null_n_contents": 11407,
       "null_reuse_prevalence": 0.17384062417813623
     },
@@ -435,6 +460,8 @@
       "max_repo_count": 19,
       "n_reused_contents": 1449,
       "reuse_prevalence": 0.1275079197465681,
+      "untied_contents": 10502,
+      "untied_reuse_prevalence": 0.05589411540658922,
       "null_n_contents": 9857,
       "null_reuse_prevalence": 0.20817693010043622
     },
@@ -447,6 +474,8 @@
       "max_repo_count": 70,
       "n_reused_contents": 1163,
       "reuse_prevalence": 0.14290980584910298,
+      "untied_contents": 7602,
+      "untied_reuse_prevalence": 0.0824782951854775,
       "null_n_contents": 8018,
       "null_reuse_prevalence": 0.1813419805437765
     },
@@ -459,6 +488,8 @@
       "max_repo_count": 35,
       "n_reused_contents": 1219,
       "reuse_prevalence": 0.1520898315658141,
+      "untied_contents": 7302,
+      "untied_reuse_prevalence": 0.06929608326485895,
       "null_n_contents": 6703,
       "null_reuse_prevalence": 0.18737878561837984
     },
@@ -471,6 +502,8 @@
       "max_repo_count": 37,
       "n_reused_contents": 1193,
       "reuse_prevalence": 0.15832780358327803,
+      "untied_contents": 6907,
+      "untied_reuse_prevalence": 0.08180107137686406,
       "null_n_contents": 6407,
       "null_reuse_prevalence": 0.24301545184953957
     },
@@ -483,6 +516,8 @@
       "max_repo_count": 83,
       "n_reused_contents": 1545,
       "reuse_prevalence": 0.2123419461242441,
+      "untied_contents": 6385,
+      "untied_reuse_prevalence": 0.1024275646045419,
       "null_n_contents": 9279,
       "null_reuse_prevalence": 0.24528505226856342
     },
@@ -495,6 +530,8 @@
       "max_repo_count": 38,
       "n_reused_contents": 1178,
       "reuse_prevalence": 0.1649859943977591,
+      "untied_contents": 6318,
+      "untied_reuse_prevalence": 0.056346945235834126,
       "null_n_contents": 8656,
       "null_reuse_prevalence": 0.1914279112754159
     },
@@ -507,6 +544,8 @@
       "max_repo_count": 25,
       "n_reused_contents": 512,
       "reuse_prevalence": 0.07310108509423187,
+      "untied_contents": 6683,
+      "untied_reuse_prevalence": 0.028579979051324256,
       "null_n_contents": 5799,
       "null_reuse_prevalence": 0.18210036213140196
     },
@@ -519,6 +558,8 @@
       "max_repo_count": 29,
       "n_reused_contents": 461,
       "reuse_prevalence": 0.07054322876817139,
+      "untied_contents": 6444,
+      "untied_reuse_prevalence": 0.05741775294847921,
       "null_n_contents": 7065,
       "null_reuse_prevalence": 0.0537862703467799
     },
@@ -531,6 +572,8 @@
       "max_repo_count": 28,
       "n_reused_contents": 607,
       "reuse_prevalence": 0.10172616054968996,
+      "untied_contents": 5831,
+      "untied_reuse_prevalence": 0.08077516720974104,
       "null_n_contents": 5472,
       "null_reuse_prevalence": 0.05975877192982456
     },
@@ -543,6 +586,8 @@
       "max_repo_count": 10,
       "n_reused_contents": 493,
       "reuse_prevalence": 0.08437446517200069,
+      "untied_contents": 5822,
+      "untied_reuse_prevalence": 0.08107179663345929,
       "null_n_contents": 6625,
       "null_reuse_prevalence": 0.052679245283018865
     },
@@ -555,6 +600,8 @@
       "max_repo_count": 11,
       "n_reused_contents": 70,
       "reuse_prevalence": 0.015783540022547914,
+      "untied_contents": 4429,
+      "untied_reuse_prevalence": 0.014450214495371415,
       "null_n_contents": 2636,
       "null_reuse_prevalence": 0.07852807283763277
     },
@@ -567,6 +614,8 @@
       "max_repo_count": 21,
       "n_reused_contents": 456,
       "reuse_prevalence": 0.10519031141868512,
+      "untied_contents": 4052,
+      "untied_reuse_prevalence": 0.04269496544916091,
       "null_n_contents": 5032,
       "null_reuse_prevalence": 0.17865659777424484
     },
@@ -579,6 +628,8 @@
       "max_repo_count": 11,
       "n_reused_contents": 201,
       "reuse_prevalence": 0.05083459787556904,
+      "untied_contents": 3783,
+      "untied_reuse_prevalence": 0.007930214115781126,
       "null_n_contents": 3027,
       "null_reuse_prevalence": 0.17905517013544764
     },
@@ -591,6 +642,8 @@
       "max_repo_count": 14,
       "n_reused_contents": 607,
       "reuse_prevalence": 0.1620395088093967,
+      "untied_contents": 3336,
+      "untied_reuse_prevalence": 0.05905275779376499,
       "null_n_contents": 3533,
       "null_reuse_prevalence": 0.24257005377865837
     },
@@ -603,6 +656,8 @@
       "max_repo_count": 59,
       "n_reused_contents": 1165,
       "reuse_prevalence": 0.32779966235227914,
+      "untied_contents": 2489,
+      "untied_reuse_prevalence": 0.040176777822418644,
       "null_n_contents": 6476,
       "null_reuse_prevalence": 0.016522544780728846
     },
@@ -615,6 +670,8 @@
       "max_repo_count": 39,
       "n_reused_contents": 470,
       "reuse_prevalence": 0.13544668587896252,
+      "untied_contents": 3104,
+      "untied_reuse_prevalence": 0.03350515463917526,
       "null_n_contents": 3172,
       "null_reuse_prevalence": 0.2459016393442623
     },
@@ -627,6 +684,8 @@
       "max_repo_count": 20,
       "n_reused_contents": 402,
       "reuse_prevalence": 0.12835249042145594,
+      "untied_contents": 2778,
+      "untied_reuse_prevalence": 0.017278617710583154,
       "null_n_contents": 3979,
       "null_reuse_prevalence": 0.25131942699170645
     },
@@ -639,6 +698,8 @@
       "max_repo_count": 10,
       "n_reused_contents": 356,
       "reuse_prevalence": 0.11392,
+      "untied_contents": 2934,
+      "untied_reuse_prevalence": 0.05623721881390593,
       "null_n_contents": 2620,
       "null_reuse_prevalence": 0.0717557251908397
     },
@@ -651,6 +712,8 @@
       "max_repo_count": 14,
       "n_reused_contents": 514,
       "reuse_prevalence": 0.29506314580941445,
+      "untied_contents": 1386,
+      "untied_reuse_prevalence": 0.113997113997114,
       "null_n_contents": 1686,
       "null_reuse_prevalence": 0.24614472123368922
     },
@@ -663,6 +726,8 @@
       "max_repo_count": 6,
       "n_reused_contents": 87,
       "reuse_prevalence": 0.053836633663366336,
+      "untied_contents": 1544,
+      "untied_reuse_prevalence": 0.009715025906735751,
       "null_n_contents": 1396,
       "null_reuse_prevalence": 0.2170487106017192
     },
@@ -675,6 +740,8 @@
       "max_repo_count": 16,
       "n_reused_contents": 210,
       "reuse_prevalence": 0.1423728813559322,
+      "untied_contents": 1406,
+      "untied_reuse_prevalence": 0.10028449502133713,
       "null_n_contents": 1259,
       "null_reuse_prevalence": 0.04924543288324067
     },
@@ -687,6 +754,8 @@
       "max_repo_count": 18,
       "n_reused_contents": 151,
       "reuse_prevalence": 0.10500695410292073,
+      "untied_contents": 1348,
+      "untied_reuse_prevalence": 0.045252225519287835,
       "null_n_contents": 1124,
       "null_reuse_prevalence": 0.23487544483985764
     },
@@ -699,6 +768,8 @@
       "max_repo_count": 10,
       "n_reused_contents": 101,
       "reuse_prevalence": 0.07520476545048399,
+      "untied_contents": 1278,
+      "untied_reuse_prevalence": 0.028169014084507043,
       "null_n_contents": 1107,
       "null_reuse_prevalence": 0.1897018970189702
     },
@@ -711,6 +782,8 @@
       "max_repo_count": 8,
       "n_reused_contents": 243,
       "reuse_prevalence": 0.19133858267716536,
+      "untied_contents": 1167,
+      "untied_reuse_prevalence": 0.11996572407883462,
       "null_n_contents": 1169,
       "null_reuse_prevalence": 0.24294268605645852
     },
@@ -723,6 +796,8 @@
       "max_repo_count": 24,
       "n_reused_contents": 279,
       "reuse_prevalence": 0.2419774501300954,
+      "untied_contents": 1086,
+      "untied_reuse_prevalence": 0.19521178637200737,
       "null_n_contents": 1133,
       "null_reuse_prevalence": 0.05207413945278023
     },
@@ -735,6 +810,8 @@
       "max_repo_count": 5,
       "n_reused_contents": 12,
       "reuse_prevalence": 0.012396694214876033,
+      "untied_contents": 961,
+      "untied_reuse_prevalence": 0.005202913631633715,
       "null_n_contents": 700,
       "null_reuse_prevalence": 0.02
     },
@@ -747,6 +824,8 @@
       "max_repo_count": 8,
       "n_reused_contents": 33,
       "reuse_prevalence": 0.045706371191135735,
+      "untied_contents": 700,
+      "untied_reuse_prevalence": 0.015714285714285715,
       "null_n_contents": 577,
       "null_reuse_prevalence": 0.2651646447140381
     },
@@ -759,6 +838,8 @@
       "max_repo_count": 5,
       "n_reused_contents": 74,
       "reuse_prevalence": 0.10882352941176471,
+      "untied_contents": 644,
+      "untied_reuse_prevalence": 0.059006211180124224,
       "null_n_contents": 593,
       "null_reuse_prevalence": 0.163575042158516
     },
@@ -771,6 +852,8 @@
       "max_repo_count": 8,
       "n_reused_contents": 27,
       "reuse_prevalence": 0.04258675078864353,
+      "untied_contents": 624,
+      "untied_reuse_prevalence": 0.027243589743589744,
       "null_n_contents": 535,
       "null_reuse_prevalence": 0.17009345794392525
     },
@@ -783,6 +866,8 @@
       "max_repo_count": 47,
       "n_reused_contents": 193,
       "reuse_prevalence": 0.31743421052631576,
+      "untied_contents": 436,
+      "untied_reuse_prevalence": 0.0481651376146789,
       "null_n_contents": 1054,
       "null_reuse_prevalence": 0.25332068311195444
     },
@@ -795,6 +880,8 @@
       "max_repo_count": 6,
       "n_reused_contents": 64,
       "reuse_prevalence": 0.11808118081180811,
+      "untied_contents": 533,
+      "untied_reuse_prevalence": 0.10318949343339587,
       "null_n_contents": 389,
       "null_reuse_prevalence": 0.05912596401028278
     },
@@ -807,6 +894,8 @@
       "max_repo_count": 4,
       "n_reused_contents": 74,
       "reuse_prevalence": 0.13703703703703704,
+      "untied_contents": 490,
+      "untied_reuse_prevalence": 0.04897959183673469,
       "null_n_contents": 395,
       "null_reuse_prevalence": 0.2379746835443038
     },
@@ -819,6 +908,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 28,
       "reuse_prevalence": 0.05194805194805195,
+      "untied_contents": 511,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 362,
       "null_reuse_prevalence": 0.19337016574585636
     },
@@ -831,6 +922,8 @@
       "max_repo_count": 10,
       "n_reused_contents": 42,
       "reuse_prevalence": 0.08284023668639054,
+      "untied_contents": 505,
+      "untied_reuse_prevalence": 0.07920792079207921,
       "null_n_contents": 362,
       "null_reuse_prevalence": 0.016574585635359115
     },
@@ -843,6 +936,8 @@
       "max_repo_count": 11,
       "n_reused_contents": 12,
       "reuse_prevalence": 0.023809523809523808,
+      "untied_contents": 493,
+      "untied_reuse_prevalence": 0.002028397565922921,
       "null_n_contents": 332,
       "null_reuse_prevalence": 0.15963855421686746
     },
@@ -855,6 +950,8 @@
       "max_repo_count": 4,
       "n_reused_contents": 13,
       "reuse_prevalence": 0.026694045174537988,
+      "untied_contents": 477,
+      "untied_reuse_prevalence": 0.006289308176100629,
       "null_n_contents": 306,
       "null_reuse_prevalence": 0.16666666666666666
     },
@@ -867,6 +964,8 @@
       "max_repo_count": 6,
       "n_reused_contents": 49,
       "reuse_prevalence": 0.10652173913043478,
+      "untied_contents": 412,
+      "untied_reuse_prevalence": 0.0024271844660194173,
       "null_n_contents": 334,
       "null_reuse_prevalence": 0.18862275449101795
     },
@@ -879,6 +978,8 @@
       "max_repo_count": 14,
       "n_reused_contents": 46,
       "reuse_prevalence": 0.10087719298245613,
+      "untied_contents": 424,
+      "untied_reuse_prevalence": 0.0330188679245283,
       "null_n_contents": 358,
       "null_reuse_prevalence": 0.29329608938547486
     },
@@ -891,6 +992,8 @@
       "max_repo_count": 4,
       "n_reused_contents": 19,
       "reuse_prevalence": 0.04439252336448598,
+      "untied_contents": 411,
+      "untied_reuse_prevalence": 0.004866180048661801,
       "null_n_contents": 278,
       "null_reuse_prevalence": 0.17625899280575538
     },
@@ -903,6 +1006,8 @@
       "max_repo_count": 5,
       "n_reused_contents": 21,
       "reuse_prevalence": 0.0695364238410596,
+      "untied_contents": 299,
+      "untied_reuse_prevalence": 0.06020066889632107,
       "null_n_contents": 201,
       "null_reuse_prevalence": 0.08955223880597014
     },
@@ -915,6 +1020,8 @@
       "max_repo_count": 4,
       "n_reused_contents": 14,
       "reuse_prevalence": 0.04912280701754386,
+      "untied_contents": 273,
+      "untied_reuse_prevalence": 0.007326007326007326,
       "null_n_contents": 193,
       "null_reuse_prevalence": 0.23316062176165803
     },
@@ -927,6 +1034,8 @@
       "max_repo_count": 5,
       "n_reused_contents": 16,
       "reuse_prevalence": 0.05653710247349823,
+      "untied_contents": 276,
+      "untied_reuse_prevalence": 0.03260869565217391,
       "null_n_contents": 210,
       "null_reuse_prevalence": 0.14285714285714285
     },
@@ -939,6 +1048,8 @@
       "max_repo_count": 23,
       "n_reused_contents": 239,
       "reuse_prevalence": 0.8984962406015038,
+      "untied_contents": 260,
+      "untied_reuse_prevalence": 0.8961538461538462,
       "null_n_contents": 1253,
       "null_reuse_prevalence": 0.18994413407821228
     },
@@ -951,6 +1062,8 @@
       "max_repo_count": 9,
       "n_reused_contents": 29,
       "reuse_prevalence": 0.1141732283464567,
+      "untied_contents": 227,
+      "untied_reuse_prevalence": 0.00881057268722467,
       "null_n_contents": 187,
       "null_reuse_prevalence": 0.17647058823529413
     },
@@ -963,6 +1076,8 @@
       "max_repo_count": 8,
       "n_reused_contents": 39,
       "reuse_prevalence": 0.1566265060240964,
+      "untied_contents": 211,
+      "untied_reuse_prevalence": 0.004739336492890996,
       "null_n_contents": 230,
       "null_reuse_prevalence": 0.2826086956521739
     },
@@ -975,6 +1090,8 @@
       "max_repo_count": 4,
       "n_reused_contents": 41,
       "reuse_prevalence": 0.18141592920353983,
+      "untied_contents": 210,
+      "untied_reuse_prevalence": 0.11904761904761904,
       "null_n_contents": 195,
       "null_reuse_prevalence": 0.19487179487179487
     },
@@ -987,6 +1104,8 @@
       "max_repo_count": 6,
       "n_reused_contents": 43,
       "reuse_prevalence": 0.19282511210762332,
+      "untied_contents": 188,
+      "untied_reuse_prevalence": 0.0425531914893617,
       "null_n_contents": 210,
       "null_reuse_prevalence": 0.2761904761904762
     },
@@ -999,6 +1118,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 81,
       "reuse_prevalence": 0.36486486486486486,
+      "untied_contents": 146,
+      "untied_reuse_prevalence": 0.03424657534246575,
       "null_n_contents": 151,
       "null_reuse_prevalence": 0.2251655629139073
     },
@@ -1011,6 +1132,8 @@
       "max_repo_count": 5,
       "n_reused_contents": 132,
       "reuse_prevalence": 0.5945945945945946,
+      "untied_contents": 99,
+      "untied_reuse_prevalence": 0.09090909090909091,
       "null_n_contents": 173,
       "null_reuse_prevalence": 0.1676300578034682
     },
@@ -1023,6 +1146,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 3,
       "reuse_prevalence": 0.013761467889908258,
+      "untied_contents": 216,
+      "untied_reuse_prevalence": 0.004629629629629629,
       "null_n_contents": 169,
       "null_reuse_prevalence": 0.03550295857988166
     },
@@ -1035,6 +1160,8 @@
       "max_repo_count": 5,
       "n_reused_contents": 17,
       "reuse_prevalence": 0.08133971291866028,
+      "untied_contents": 209,
+      "untied_reuse_prevalence": 0.08133971291866028,
       "null_n_contents": 170,
       "null_reuse_prevalence": 0.14705882352941177
     },
@@ -1047,6 +1174,8 @@
       "max_repo_count": 4,
       "n_reused_contents": 2,
       "reuse_prevalence": 0.009615384615384616,
+      "untied_contents": 206,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 133,
       "null_reuse_prevalence": 0.06766917293233082
     },
@@ -1059,6 +1188,8 @@
       "max_repo_count": 11,
       "n_reused_contents": 10,
       "reuse_prevalence": 0.05181347150259067,
+      "untied_contents": 192,
+      "untied_reuse_prevalence": 0.046875,
       "null_n_contents": 118,
       "null_reuse_prevalence": 0.0
     },
@@ -1071,6 +1202,8 @@
       "max_repo_count": 7,
       "n_reused_contents": 13,
       "reuse_prevalence": 0.06951871657754011,
+      "untied_contents": 177,
+      "untied_reuse_prevalence": 0.01694915254237288,
       "null_n_contents": 223,
       "null_reuse_prevalence": 0.09417040358744394
     },
@@ -1083,6 +1216,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 17,
       "reuse_prevalence": 0.0913978494623656,
+      "untied_contents": 178,
+      "untied_reuse_prevalence": 0.05056179775280899,
       "null_n_contents": 126,
       "null_reuse_prevalence": 0.21428571428571427
     },
@@ -1095,6 +1230,8 @@
       "max_repo_count": 6,
       "n_reused_contents": 7,
       "reuse_prevalence": 0.03825136612021858,
+      "untied_contents": 178,
+      "untied_reuse_prevalence": 0.011235955056179775,
       "null_n_contents": 191,
       "null_reuse_prevalence": 0.14136125654450263
     },
@@ -1107,6 +1244,8 @@
       "max_repo_count": 5,
       "n_reused_contents": 8,
       "reuse_prevalence": 0.045454545454545456,
+      "untied_contents": 176,
+      "untied_reuse_prevalence": 0.045454545454545456,
       "null_n_contents": 125,
       "null_reuse_prevalence": 0.176
     },
@@ -1119,6 +1258,8 @@
       "max_repo_count": 4,
       "n_reused_contents": 6,
       "reuse_prevalence": 0.03529411764705882,
+      "untied_contents": 168,
+      "untied_reuse_prevalence": 0.023809523809523808,
       "null_n_contents": 99,
       "null_reuse_prevalence": 0.030303030303030304
     },
@@ -1131,6 +1272,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 10,
       "reuse_prevalence": 0.06060606060606061,
+      "untied_contents": 158,
+      "untied_reuse_prevalence": 0.0189873417721519,
       "null_n_contents": 102,
       "null_reuse_prevalence": 0.0392156862745098
     },
@@ -1143,6 +1286,8 @@
       "max_repo_count": 6,
       "n_reused_contents": 17,
       "reuse_prevalence": 0.10429447852760736,
+      "untied_contents": 155,
+      "untied_reuse_prevalence": 0.05806451612903226,
       "null_n_contents": 112,
       "null_reuse_prevalence": 0.24107142857142858
     },
@@ -1155,6 +1300,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 5,
       "reuse_prevalence": 0.030864197530864196,
+      "untied_contents": 157,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 94,
       "null_reuse_prevalence": 0.1702127659574468
     },
@@ -1167,6 +1314,8 @@
       "max_repo_count": 6,
       "n_reused_contents": 26,
       "reuse_prevalence": 0.16149068322981366,
+      "untied_contents": 147,
+      "untied_reuse_prevalence": 0.08163265306122448,
       "null_n_contents": 212,
       "null_reuse_prevalence": 0.25471698113207547
     },
@@ -1179,6 +1328,8 @@
       "max_repo_count": 9,
       "n_reused_contents": 45,
       "reuse_prevalence": 0.3103448275862069,
+      "untied_contents": 118,
+      "untied_reuse_prevalence": 0.15254237288135594,
       "null_n_contents": 113,
       "null_reuse_prevalence": 0.23893805309734514
     },
@@ -1191,6 +1342,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 132,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 99,
       "null_reuse_prevalence": 0.2727272727272727
     },
@@ -1203,6 +1356,8 @@
       "max_repo_count": 5,
       "n_reused_contents": 8,
       "reuse_prevalence": 0.06349206349206349,
+      "untied_contents": 118,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 92,
       "null_reuse_prevalence": 0.21739130434782608
     },
@@ -1215,6 +1370,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 126,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 104,
       "null_reuse_prevalence": 0.019230769230769232
     },
@@ -1227,6 +1384,8 @@
       "max_repo_count": 6,
       "n_reused_contents": 19,
       "reuse_prevalence": 0.15966386554621848,
+      "untied_contents": 106,
+      "untied_reuse_prevalence": 0.05660377358490566,
       "null_n_contents": 122,
       "null_reuse_prevalence": 0.1885245901639344
     },
@@ -1239,6 +1398,8 @@
       "max_repo_count": 7,
       "n_reused_contents": 31,
       "reuse_prevalence": 0.26495726495726496,
+      "untied_contents": 97,
+      "untied_reuse_prevalence": 0.1134020618556701,
       "null_n_contents": 96,
       "null_reuse_prevalence": 0.3125
     },
@@ -1251,6 +1412,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 15,
       "reuse_prevalence": 0.13392857142857142,
+      "untied_contents": 97,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 77,
       "null_reuse_prevalence": 0.2857142857142857
     },
@@ -1263,6 +1426,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 112,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 65,
       "null_reuse_prevalence": 0.0
     },
@@ -1275,6 +1440,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.008928571428571428,
+      "untied_contents": 112,
+      "untied_reuse_prevalence": 0.008928571428571428,
       "null_n_contents": 61,
       "null_reuse_prevalence": 0.0
     },
@@ -1287,6 +1454,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 48,
       "reuse_prevalence": 0.44036697247706424,
+      "untied_contents": 61,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 89,
       "null_reuse_prevalence": 0.21348314606741572
     },
@@ -1299,6 +1468,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.009433962264150943,
+      "untied_contents": 106,
+      "untied_reuse_prevalence": 0.009433962264150943,
       "null_n_contents": 84,
       "null_reuse_prevalence": 0.17857142857142858
     },
@@ -1311,6 +1482,8 @@
       "max_repo_count": 5,
       "n_reused_contents": 3,
       "reuse_prevalence": 0.03125,
+      "untied_contents": 94,
+      "untied_reuse_prevalence": 0.010638297872340425,
       "null_n_contents": 58,
       "null_reuse_prevalence": 0.27586206896551724
     },
@@ -1323,6 +1496,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 93,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 52,
       "null_reuse_prevalence": 0.19230769230769232
     },
@@ -1335,6 +1510,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 4,
       "reuse_prevalence": 0.0449438202247191,
+      "untied_contents": 86,
+      "untied_reuse_prevalence": 0.011627906976744186,
       "null_n_contents": 54,
       "null_reuse_prevalence": 0.14814814814814814
     },
@@ -1347,6 +1524,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 2,
       "reuse_prevalence": 0.022988505747126436,
+      "untied_contents": 86,
+      "untied_reuse_prevalence": 0.011627906976744186,
       "null_n_contents": 80,
       "null_reuse_prevalence": 0.2
     },
@@ -1359,6 +1538,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 86,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 49,
       "null_reuse_prevalence": 0.02040816326530612
     },
@@ -1371,6 +1552,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.012048192771084338,
+      "untied_contents": 82,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 49,
       "null_reuse_prevalence": 0.20408163265306123
     },
@@ -1383,6 +1566,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 7,
       "reuse_prevalence": 0.09090909090909091,
+      "untied_contents": 70,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 55,
       "null_reuse_prevalence": 0.18181818181818182
     },
@@ -1395,6 +1580,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 56,
       "reuse_prevalence": 0.7466666666666667,
+      "untied_contents": 19,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 58,
       "null_reuse_prevalence": 0.29310344827586204
     },
@@ -1407,6 +1594,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 63,
       "reuse_prevalence": 0.84,
+      "untied_contents": 12,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 46,
       "null_reuse_prevalence": 0.2608695652173913
     },
@@ -1419,6 +1608,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 74,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 36,
       "null_reuse_prevalence": 0.027777777777777776
     },
@@ -1431,6 +1622,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 4,
       "reuse_prevalence": 0.05555555555555555,
+      "untied_contents": 68,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 49,
       "null_reuse_prevalence": 0.24489795918367346
     },
@@ -1443,6 +1636,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 3,
       "reuse_prevalence": 0.04285714285714286,
+      "untied_contents": 69,
+      "untied_reuse_prevalence": 0.028985507246376812,
       "null_n_contents": 54,
       "null_reuse_prevalence": 0.2777777777777778
     },
@@ -1455,6 +1650,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 16,
       "reuse_prevalence": 0.2318840579710145,
+      "untied_contents": 53,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 53,
       "null_reuse_prevalence": 0.33962264150943394
     },
@@ -1467,6 +1664,8 @@
       "max_repo_count": 4,
       "n_reused_contents": 5,
       "reuse_prevalence": 0.07352941176470588,
+      "untied_contents": 64,
+      "untied_reuse_prevalence": 0.015625,
       "null_n_contents": 53,
       "null_reuse_prevalence": 0.16981132075471697
     },
@@ -1479,6 +1678,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 2,
       "reuse_prevalence": 0.029411764705882353,
+      "untied_contents": 66,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 26,
       "null_reuse_prevalence": 0.11538461538461539
     },
@@ -1491,6 +1692,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 44,
       "reuse_prevalence": 0.6875,
+      "untied_contents": 20,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 42,
       "null_reuse_prevalence": 0.23809523809523808
     },
@@ -1503,6 +1706,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.015625,
+      "untied_contents": 63,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 78,
       "null_reuse_prevalence": 0.3333333333333333
     },
@@ -1515,6 +1720,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.01639344262295082,
+      "untied_contents": 60,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 39,
       "null_reuse_prevalence": 0.07692307692307693
     },
@@ -1527,6 +1734,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 3,
       "reuse_prevalence": 0.0625,
+      "untied_contents": 46,
+      "untied_reuse_prevalence": 0.021739130434782608,
       "null_n_contents": 48,
       "null_reuse_prevalence": 0.25
     },
@@ -1539,6 +1748,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 2,
       "reuse_prevalence": 0.043478260869565216,
+      "untied_contents": 44,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 45,
       "null_reuse_prevalence": 0.044444444444444446
     },
@@ -1551,6 +1762,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 45,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 28,
       "null_reuse_prevalence": 0.21428571428571427
     },
@@ -1563,6 +1776,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 2,
       "reuse_prevalence": 0.046511627906976744,
+      "untied_contents": 43,
+      "untied_reuse_prevalence": 0.046511627906976744,
       "null_n_contents": 36,
       "null_reuse_prevalence": 0.2222222222222222
     },
@@ -1575,6 +1790,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 13,
       "reuse_prevalence": 0.3023255813953488,
+      "untied_contents": 32,
+      "untied_reuse_prevalence": 0.0625,
       "null_n_contents": 30,
       "null_reuse_prevalence": 0.13333333333333333
     },
@@ -1587,6 +1804,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 42,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 42,
       "null_reuse_prevalence": 0.023809523809523808
     },
@@ -1599,6 +1818,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 41,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 23,
       "null_reuse_prevalence": 0.0
     },
@@ -1611,6 +1832,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.025,
+      "untied_contents": 39,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 27,
       "null_reuse_prevalence": 0.37037037037037035
     },
@@ -1623,6 +1846,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 39,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 26,
       "null_reuse_prevalence": 0.15384615384615385
     },
@@ -1635,6 +1860,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 36,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 21,
       "null_reuse_prevalence": 0.14285714285714285
     },
@@ -1647,6 +1874,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 20,
       "reuse_prevalence": 0.5882352941176471,
+      "untied_contents": 23,
+      "untied_reuse_prevalence": 0.391304347826087,
       "null_n_contents": 31,
       "null_reuse_prevalence": 0.25806451612903225
     },
@@ -1659,6 +1888,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 34,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 23,
       "null_reuse_prevalence": 0.13043478260869565
     },
@@ -1671,6 +1902,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 34,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 45,
       "null_reuse_prevalence": 0.15555555555555556
     },
@@ -1683,6 +1916,8 @@
       "max_repo_count": 8,
       "n_reused_contents": 7,
       "reuse_prevalence": 0.23333333333333334,
+      "untied_contents": 27,
+      "untied_reuse_prevalence": 0.14814814814814814,
       "null_n_contents": 55,
       "null_reuse_prevalence": 0.16363636363636364
     },
@@ -1695,6 +1930,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 6,
       "reuse_prevalence": 0.2,
+      "untied_contents": 24,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 24,
       "null_reuse_prevalence": 0.20833333333333334
     },
@@ -1707,6 +1944,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.03333333333333333,
+      "untied_contents": 29,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 13,
       "null_reuse_prevalence": 0.0
     },
@@ -1719,6 +1958,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 29,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 24,
       "null_reuse_prevalence": 0.3333333333333333
     },
@@ -1731,6 +1972,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.034482758620689655,
+      "untied_contents": 29,
+      "untied_reuse_prevalence": 0.034482758620689655,
       "null_n_contents": 15,
       "null_reuse_prevalence": 0.0
     },
@@ -1743,6 +1986,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 28,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 17,
       "null_reuse_prevalence": 0.17647058823529413
     },
@@ -1755,6 +2000,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 28,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 23,
       "null_reuse_prevalence": 0.13043478260869565
     },
@@ -1767,6 +2014,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 28,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 17,
       "null_reuse_prevalence": 0.058823529411764705
     },
@@ -1779,6 +2028,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 28,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 12,
       "null_reuse_prevalence": 0.08333333333333333
     },
@@ -1791,6 +2042,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.037037037037037035,
+      "untied_contents": 26,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 20,
       "null_reuse_prevalence": 0.15
     },
@@ -1803,6 +2056,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.04,
+      "untied_contents": 24,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 24,
       "null_reuse_prevalence": 0.375
     },
@@ -1815,6 +2070,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 24,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 14,
       "null_reuse_prevalence": 0.14285714285714285
     },
@@ -1827,6 +2084,8 @@
       "max_repo_count": 4,
       "n_reused_contents": 13,
       "reuse_prevalence": 0.5416666666666666,
+      "untied_contents": 23,
+      "untied_reuse_prevalence": 0.5217391304347826,
       "null_n_contents": 31,
       "null_reuse_prevalence": 0.12903225806451613
     },
@@ -1839,6 +2098,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 23,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 15,
       "null_reuse_prevalence": 0.06666666666666667
     },
@@ -1851,6 +2112,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 2,
       "reuse_prevalence": 0.09090909090909091,
+      "untied_contents": 21,
+      "untied_reuse_prevalence": 0.047619047619047616,
       "null_n_contents": 16,
       "null_reuse_prevalence": 0.4375
     },
@@ -1863,6 +2126,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 2,
       "reuse_prevalence": 0.09090909090909091,
+      "untied_contents": 20,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 19,
       "null_reuse_prevalence": 0.3684210526315789
     },
@@ -1875,6 +2140,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 22,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 13,
       "null_reuse_prevalence": 0.23076923076923078
     },
@@ -1887,6 +2154,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 22,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 9,
       "null_reuse_prevalence": 0.0
     },
@@ -1899,6 +2168,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 3,
       "reuse_prevalence": 0.14285714285714285,
+      "untied_contents": 18,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 13,
       "null_reuse_prevalence": 0.07692307692307693
     },
@@ -1911,6 +2182,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 21,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 11,
       "null_reuse_prevalence": 0.09090909090909091
     },
@@ -1923,6 +2196,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.047619047619047616,
+      "untied_contents": 21,
+      "untied_reuse_prevalence": 0.047619047619047616,
       "null_n_contents": 11,
       "null_reuse_prevalence": 0.0
     },
@@ -1935,6 +2210,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 21,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 313,
       "null_reuse_prevalence": 0.08626198083067092
     },
@@ -1947,6 +2224,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 20,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 12,
       "null_reuse_prevalence": 0.3333333333333333
     },
@@ -1959,6 +2238,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.05,
+      "untied_contents": 20,
+      "untied_reuse_prevalence": 0.05,
       "null_n_contents": 16,
       "null_reuse_prevalence": 0.1875
     },
@@ -1971,6 +2252,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 20,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 12,
       "null_reuse_prevalence": 0.16666666666666666
     },
@@ -1983,6 +2266,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 20,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 9,
       "null_reuse_prevalence": 0.0
     },
@@ -1995,6 +2280,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 19,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 13,
       "null_reuse_prevalence": 0.38461538461538464
     },
@@ -2007,6 +2294,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 18,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 13,
       "null_reuse_prevalence": 0.0
     },
@@ -2019,6 +2308,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 18,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 15,
       "null_reuse_prevalence": 0.06666666666666667
     },
@@ -2031,6 +2322,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 18,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 9,
       "null_reuse_prevalence": 0.0
     },
@@ -2043,6 +2336,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 4,
       "reuse_prevalence": 0.23529411764705882,
+      "untied_contents": 13,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 19,
       "null_reuse_prevalence": 0.2631578947368421
     },
@@ -2055,6 +2350,8 @@
       "max_repo_count": 4,
       "n_reused_contents": 7,
       "reuse_prevalence": 0.4117647058823529,
+      "untied_contents": 17,
+      "untied_reuse_prevalence": 0.4117647058823529,
       "null_n_contents": 19,
       "null_reuse_prevalence": 0.10526315789473684
     },
@@ -2067,6 +2364,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 16,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 14,
       "null_reuse_prevalence": 0.42857142857142855
     },
@@ -2079,6 +2378,8 @@
       "max_repo_count": 7,
       "n_reused_contents": 4,
       "reuse_prevalence": 0.25,
+      "untied_contents": 12,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 18,
       "null_reuse_prevalence": 0.1111111111111111
     },
@@ -2091,6 +2392,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 16,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 9,
       "null_reuse_prevalence": 0.0
     },
@@ -2103,6 +2406,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 15,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 10,
       "null_reuse_prevalence": 0.2
     },
@@ -2115,6 +2420,8 @@
       "max_repo_count": 4,
       "n_reused_contents": 4,
       "reuse_prevalence": 0.26666666666666666,
+      "untied_contents": 11,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 17,
       "null_reuse_prevalence": 0.058823529411764705
     },
@@ -2127,6 +2434,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 15,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 13,
       "null_reuse_prevalence": 0.07692307692307693
     },
@@ -2139,6 +2448,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 15,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 11,
       "null_reuse_prevalence": 0.09090909090909091
     },
@@ -2151,6 +2462,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 15,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 10,
       "null_reuse_prevalence": 0.2
     },
@@ -2163,6 +2476,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 14,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 5,
       "null_reuse_prevalence": 0.4
     },
@@ -2175,6 +2490,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 14,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 12,
       "null_reuse_prevalence": 0.4166666666666667
     },
@@ -2187,6 +2504,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 14,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 8,
       "null_reuse_prevalence": 0.125
     },
@@ -2199,6 +2518,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 5,
       "reuse_prevalence": 0.35714285714285715,
+      "untied_contents": 9,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 11,
       "null_reuse_prevalence": 0.09090909090909091
     },
@@ -2211,6 +2532,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 14,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 9,
       "null_reuse_prevalence": 0.0
     },
@@ -2223,6 +2546,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 14,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 7,
       "null_reuse_prevalence": 0.14285714285714285
     },
@@ -2235,6 +2560,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 14,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 12,
       "null_reuse_prevalence": 0.0
     },
@@ -2247,6 +2574,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 14,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 31,
       "null_reuse_prevalence": 0.03225806451612903
     },
@@ -2259,6 +2588,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 13,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 8,
       "null_reuse_prevalence": 0.0
     },
@@ -2271,6 +2602,8 @@
       "max_repo_count": 5,
       "n_reused_contents": 8,
       "reuse_prevalence": 0.6153846153846154,
+      "untied_contents": 5,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 11,
       "null_reuse_prevalence": 0.09090909090909091
     },
@@ -2283,6 +2616,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 5,
       "reuse_prevalence": 0.38461538461538464,
+      "untied_contents": 8,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 10,
       "null_reuse_prevalence": 0.0
     },
@@ -2295,6 +2630,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 13,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 7,
       "null_reuse_prevalence": 0.0
     },
@@ -2307,6 +2644,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 2,
       "reuse_prevalence": 0.15384615384615385,
+      "untied_contents": 11,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 7,
       "null_reuse_prevalence": 0.2857142857142857
     },
@@ -2319,6 +2658,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 13,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 50,
       "null_reuse_prevalence": 0.06
     },
@@ -2331,6 +2672,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 12,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 9,
       "null_reuse_prevalence": 0.2222222222222222
     },
@@ -2343,6 +2686,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 8,
       "reuse_prevalence": 0.7272727272727273,
+      "untied_contents": 10,
+      "untied_reuse_prevalence": 0.7,
       "null_n_contents": 10,
       "null_reuse_prevalence": 0.0
     },
@@ -2355,6 +2700,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 11,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 8,
       "null_reuse_prevalence": 0.25
     },
@@ -2367,6 +2714,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 5,
       "reuse_prevalence": 0.45454545454545453,
+      "untied_contents": 6,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 18,
       "null_reuse_prevalence": 0.2222222222222222
     },
@@ -2379,6 +2728,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 11,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 7,
       "null_reuse_prevalence": 0.14285714285714285
     },
@@ -2391,6 +2742,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.1,
+      "untied_contents": 9,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 9,
       "null_reuse_prevalence": 0.2222222222222222
     },
@@ -2403,6 +2756,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 10,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 5,
       "null_reuse_prevalence": 0.4
     },
@@ -2415,6 +2770,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 2,
       "reuse_prevalence": 0.2,
+      "untied_contents": 8,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 3,
       "null_reuse_prevalence": 0.3333333333333333
     },
@@ -2427,6 +2784,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 3,
       "reuse_prevalence": 0.3,
+      "untied_contents": 10,
+      "untied_reuse_prevalence": 0.3,
       "null_n_contents": 11,
       "null_reuse_prevalence": 0.2727272727272727
     },
@@ -2439,6 +2798,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 10,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 7,
       "null_reuse_prevalence": 0.0
     },
@@ -2451,6 +2812,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 10,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 6,
       "null_reuse_prevalence": 0.16666666666666666
     },
@@ -2463,6 +2826,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 10,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 12,
       "null_reuse_prevalence": 0.25
     },
@@ -2475,6 +2840,8 @@
       "max_repo_count": 4,
       "n_reused_contents": 4,
       "reuse_prevalence": 0.4444444444444444,
+      "untied_contents": 9,
+      "untied_reuse_prevalence": 0.4444444444444444,
       "null_n_contents": 9,
       "null_reuse_prevalence": 0.3333333333333333
     },
@@ -2487,6 +2854,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.1111111111111111,
+      "untied_contents": 8,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 13,
       "null_reuse_prevalence": 0.15384615384615385
     },
@@ -2499,6 +2868,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 9,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 4,
       "null_reuse_prevalence": 0.5
     },
@@ -2511,6 +2882,8 @@
       "max_repo_count": 5,
       "n_reused_contents": 6,
       "reuse_prevalence": 0.6666666666666666,
+      "untied_contents": 9,
+      "untied_reuse_prevalence": 0.6666666666666666,
       "null_n_contents": 10,
       "null_reuse_prevalence": 0.3
     },
@@ -2523,6 +2896,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 9,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 4,
       "null_reuse_prevalence": 0.25
     },
@@ -2535,6 +2910,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 2,
       "reuse_prevalence": 0.25,
+      "untied_contents": 7,
+      "untied_reuse_prevalence": 0.14285714285714285,
       "null_n_contents": 5,
       "null_reuse_prevalence": 0.4
     },
@@ -2547,6 +2924,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 8,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 4,
       "null_reuse_prevalence": 0.0
     },
@@ -2559,6 +2938,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 8,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 6,
       "null_reuse_prevalence": 0.3333333333333333
     },
@@ -2571,6 +2952,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 8,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 3,
       "null_reuse_prevalence": 0.0
     },
@@ -2583,6 +2966,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 8,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 3,
       "null_reuse_prevalence": 0.0
     },
@@ -2595,6 +2980,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 8,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 4,
       "null_reuse_prevalence": 0.25
     },
@@ -2607,6 +2994,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 5,
       "reuse_prevalence": 0.625,
+      "untied_contents": 8,
+      "untied_reuse_prevalence": 0.625,
       "null_n_contents": 9,
       "null_reuse_prevalence": 0.1111111111111111
     },
@@ -2619,6 +3008,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 8,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 4,
       "null_reuse_prevalence": 0.0
     },
@@ -2631,6 +3022,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 8,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 21,
       "null_reuse_prevalence": 0.0
     },
@@ -2643,6 +3036,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 7,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 7,
       "null_reuse_prevalence": 0.2857142857142857
     },
@@ -2655,6 +3050,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 7,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 5,
       "null_reuse_prevalence": 0.2
     },
@@ -2667,6 +3064,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 7,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 13,
       "null_reuse_prevalence": 0.07692307692307693
     },
@@ -2679,6 +3078,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 7,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -2691,6 +3092,8 @@
       "max_repo_count": 3,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.14285714285714285,
+      "untied_contents": 7,
+      "untied_reuse_prevalence": 0.14285714285714285,
       "null_n_contents": 3,
       "null_reuse_prevalence": 0.0
     },
@@ -2703,6 +3106,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.16666666666666666,
+      "untied_contents": 5,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 4,
       "null_reuse_prevalence": 0.75
     },
@@ -2715,6 +3120,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 6,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 4,
       "null_reuse_prevalence": 0.25
     },
@@ -2727,6 +3134,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 6,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 3,
       "null_reuse_prevalence": 0.3333333333333333
     },
@@ -2739,6 +3148,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.16666666666666666,
+      "untied_contents": 5,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 4,
       "null_reuse_prevalence": 0.0
     },
@@ -2751,6 +3162,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 6,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 4,
       "null_reuse_prevalence": 0.5
     },
@@ -2763,6 +3176,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 6,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 3,
       "null_reuse_prevalence": 0.3333333333333333
     },
@@ -2775,6 +3190,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 2,
       "reuse_prevalence": 0.3333333333333333,
+      "untied_contents": 4,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -2787,6 +3204,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 6,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -2799,6 +3218,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.16666666666666666,
+      "untied_contents": 6,
+      "untied_reuse_prevalence": 0.16666666666666666,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -2811,6 +3232,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 5,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 4,
       "null_reuse_prevalence": 0.5
     },
@@ -2823,6 +3246,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.2,
+      "untied_contents": 4,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 4,
       "null_reuse_prevalence": 0.5
     },
@@ -2835,6 +3260,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 5,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 5,
       "null_reuse_prevalence": 0.2
     },
@@ -2847,6 +3274,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 2,
       "reuse_prevalence": 0.4,
+      "untied_contents": 3,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 6,
       "null_reuse_prevalence": 0.0
     },
@@ -2859,6 +3288,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 5,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 5,
       "null_reuse_prevalence": 0.2
     },
@@ -2871,6 +3302,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 5,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 4,
       "null_reuse_prevalence": 0.25
     },
@@ -2883,6 +3316,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 5,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 3,
       "null_reuse_prevalence": 0.0
     },
@@ -2895,6 +3330,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 5,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 3,
       "null_reuse_prevalence": 0.0
     },
@@ -2907,6 +3344,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 5,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 3,
       "null_reuse_prevalence": 0.3333333333333333
     },
@@ -2919,6 +3358,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 5,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -2931,6 +3372,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 5,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 4,
       "null_reuse_prevalence": 0.0
     },
@@ -2943,6 +3386,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 4,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 4,
       "null_reuse_prevalence": 0.25
     },
@@ -2955,6 +3400,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 4,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -2967,6 +3414,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 4,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 3,
       "null_reuse_prevalence": 0.3333333333333333
     },
@@ -2979,6 +3428,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 4,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 4,
       "null_reuse_prevalence": 0.0
     },
@@ -2991,6 +3442,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 4,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -3003,6 +3456,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 4,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 1.0
     },
@@ -3015,6 +3470,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 4,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -3027,6 +3484,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 4,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 12,
       "null_reuse_prevalence": 0.08333333333333333
     },
@@ -3039,6 +3498,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 4,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 8,
       "null_reuse_prevalence": 0.0
     },
@@ -3051,6 +3512,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 4,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -3063,6 +3526,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 4,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3075,6 +3540,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 3,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 8,
       "null_reuse_prevalence": 0.5
     },
@@ -3087,6 +3554,8 @@
       "max_repo_count": 5,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.3333333333333333,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 3,
       "null_reuse_prevalence": 0.3333333333333333
     },
@@ -3099,6 +3568,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.3333333333333333,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 3,
       "null_reuse_prevalence": 0.3333333333333333
     },
@@ -3111,6 +3582,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 3,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3123,6 +3596,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 3,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -3135,6 +3610,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 3,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 5,
       "null_reuse_prevalence": 0.0
     },
@@ -3147,6 +3624,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 3,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3159,6 +3638,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 3,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3171,6 +3652,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 3,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -3183,6 +3666,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 3,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 5,
       "null_reuse_prevalence": 0.0
     },
@@ -3195,6 +3680,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.3333333333333333,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -3207,6 +3694,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 3,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -3219,6 +3708,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 3,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 7,
       "null_reuse_prevalence": 0.0
     },
@@ -3231,6 +3722,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 2,
       "reuse_prevalence": 1.0,
+      "untied_contents": null,
+      "untied_reuse_prevalence": null,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3243,6 +3736,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -3255,6 +3750,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 0.5,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 5,
       "null_reuse_prevalence": 0.4
     },
@@ -3267,6 +3764,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3279,6 +3778,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 1.0
     },
@@ -3291,6 +3792,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3303,6 +3806,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3315,6 +3820,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3327,6 +3834,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 1.0
     },
@@ -3339,6 +3848,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -3351,6 +3862,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -3363,6 +3876,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3375,6 +3890,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 1.0
     },
@@ -3387,6 +3904,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3399,6 +3918,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -3411,6 +3932,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 6,
       "null_reuse_prevalence": 0.0
     },
@@ -3423,6 +3946,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -3435,6 +3960,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 1.0
     },
@@ -3447,6 +3974,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 2,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -3459,6 +3988,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3471,6 +4002,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3483,6 +4016,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3495,6 +4030,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3507,6 +4044,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -3519,6 +4058,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3531,6 +4072,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3543,6 +4086,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3555,6 +4100,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3567,6 +4114,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3579,6 +4128,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3591,6 +4142,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3603,6 +4156,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3615,6 +4170,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3627,6 +4184,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3639,6 +4198,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3651,6 +4212,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3663,6 +4226,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 1.0
     },
@@ -3675,6 +4240,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3687,6 +4254,8 @@
       "max_repo_count": 2,
       "n_reused_contents": 1,
       "reuse_prevalence": 1.0,
+      "untied_contents": null,
+      "untied_reuse_prevalence": null,
       "null_n_contents": 2,
       "null_reuse_prevalence": 0.0
     },
@@ -3699,6 +4268,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3711,6 +4282,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3723,6 +4296,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 1.0
     },
@@ -3735,6 +4310,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3747,6 +4324,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3759,6 +4338,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": null,
       "null_reuse_prevalence": null
     },
@@ -3771,6 +4352,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 3,
       "null_reuse_prevalence": 0.0
     },
@@ -3783,6 +4366,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3795,6 +4380,8 @@
       "max_repo_count": 1,
       "n_reused_contents": 0,
       "reuse_prevalence": 0.0,
+      "untied_contents": 1,
+      "untied_reuse_prevalence": 0.0,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3807,6 +4394,8 @@
       "max_repo_count": null,
       "n_reused_contents": null,
       "reuse_prevalence": null,
+      "untied_contents": null,
+      "untied_reuse_prevalence": null,
       "null_n_contents": 5,
       "null_reuse_prevalence": 0.4
     },
@@ -3819,6 +4408,8 @@
       "max_repo_count": null,
       "n_reused_contents": null,
       "reuse_prevalence": null,
+      "untied_contents": null,
+      "untied_reuse_prevalence": null,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     },
@@ -3831,6 +4422,8 @@
       "max_repo_count": null,
       "n_reused_contents": null,
       "reuse_prevalence": null,
+      "untied_contents": null,
+      "untied_reuse_prevalence": null,
       "null_n_contents": 1,
       "null_reuse_prevalence": 0.0
     }
