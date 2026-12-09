@@ -35,24 +35,26 @@ every figure is a lower bound.
 
 Reuse is real but uncommon, and what there is concentrates hard: the top 1% of
 contents carry more than half of all cross-repository copies. Hand-coding the
-most-copied skills shows what they are — official examples (47.4% of the head's
-occurrences), community collections (37.8%), and vendor guidance (13.0%). Very
-little is an individual project's own work travelling.
+50 most-copied contents, each in 250 to 951 repositories, shows what they are:
+official examples carry 47.4% of that head's occurrences, community collections
+37.8%, and vendor guidance 13.0%. None of the 50 is one project's own work, and
+in a sample of the wider top 1% such skills account for 3.8% of occurrences.
 
 ### RQ2: which properties go with reuse?
 
 Fitting a negative binomial model to extra repositories over 1,480,032
-contents, using only skill-level properties:
+contents. Ranges span the five models fitted, which differ in whether
+repository terms are included, whether the most-reused 1% is trimmed, and
+whether the outcome counts repositories or owner accounts:
 
-| Property | Incidence rate ratio | Reading |
+| Skill property | Incidence rate ratio | Reading |
 | --- | ---: | --- |
 | Bundled reference files | 1.30–1.48 | Clearly more reuse |
 | Skill body size | 1.17–1.35 per SD | More reuse |
 | Description length | 0.74–0.89 per SD | Shorter descriptions, more reuse |
-| Bundled scripts | 0.95–0.99 | No association that survives |
+| Bundled scripts | 0.81–0.99 | Sign stable, but nothing survives once the repository terms are dropped |
 
-Ranges span the five models fitted. The data is overdispersed about forty to
-one, so a Poisson model is not usable.
+The data is overdispersed about forty to one, so a Poisson model is not usable.
 
 **Repository properties are reported separately, because they are coupled to
 the outcome.** A content in N repositories has its repository features
@@ -60,10 +62,14 @@ aggregated over those same N repositories, so part of the association is
 mechanical. Permutation nulls say how much. For stars it is most of it: shuffling
 stars across content–repository rows, which keeps every repository count and the
 whole star distribution, still reproduces about two thirds of the observed
-association. For repository age it is only about a fifth, so age survives as a
-real effect — older repositories hold less-copied skills, and the oldest band is
-reused at 1.39% against 16.67% for the youngest. Primary language has no null
-and stays a caveat: skills in HTML repositories are reused at 46.1%, against
+association. For repository age it is far smaller, about a third of the association over
+all contents and a fifth among reused ones, so age is mostly not an aggregation
+artifact. Its sign, though, depends on the measure: positive by rank over all
+contents (+0.080), negative by rank among reused contents (−0.226), marginally
+positive in the adjusted model (IRR 1.036), while the oldest repositories have
+the lowest chance of any reuse at all, 1.39% against 16.67% for the youngest.
+Report the measure with the number. Primary language has no null and stays a
+caveat: skills in HTML repositories are reused at 46.1%, against
 4.8% in Shell ones, which most likely separates kinds of repository rather than
 kinds of skill.
 
