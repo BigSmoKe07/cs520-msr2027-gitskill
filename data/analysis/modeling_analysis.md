@@ -46,10 +46,13 @@ fitted to it would be misspecified; the shifted count has a real zero for the
 
 The data is overdispersed by roughly forty to one, so the negative binomial is
 required rather than preferred. Alpha is found by profile likelihood over a
-golden-section search on log alpha: joint maximum likelihood from default
-start values collapses to the Poisson boundary (alpha approximately 5e-9) and
-fails to invert its Hessian, and the Cameron-Trivedi moment estimator returns
-about 40, far from the likelihood maximum near 12.
+golden-section search on log alpha. Two cheaper estimators were tried first and
+rejected during development: joint maximum likelihood from default start values
+collapsed to the Poisson boundary (alpha near 5e-9) and failed to invert its
+Hessian, and the Cameron-Trivedi moment estimator returned about 40, far from
+the likelihood maximum near 12. The committed script fits neither, so those two
+numbers are a record of why the profile search is used, not reproducible
+output.
 
 **The negative binomial is much better but still not enough.** By decile of
 the fitted value, it closes most of the gap the Poisson leaves, yet it still
@@ -68,10 +71,16 @@ present against absent.
 
 | Term | IRR | 95% CI | Reading |
 | --- | ---: | --- | --- |
-| `has_references` | 1.479 | 1.456–1.502 | Bundled reference files go with 48% more extra copies |
+| `has_references` | 1.479 | 1.456–1.502 | Bundled reference files go with more extra copies |
 | `log_body_chars` | 1.354 | 1.344–1.364 | Longer skill bodies go with more copies |
 | `log_description_words` | 0.738 | 0.733–0.744 | Shorter descriptions go with more copies |
 | `has_scripts` | 0.985 | 0.964–1.006 | No association; the interval spans 1 (p = 0.15) |
+
+This model was fitted on the untrimmed sample with repository count as the
+outcome only, so these are its largest values rather than a range. Across all
+five models the stable ranges are 1.30–1.48 for `has_references`, 1.17–1.35 for
+`log_body_chars`, and 0.74–0.89 for `log_description_words`. Quote the ranges,
+not the single largest figure.
 
 The direction on descriptions answers Member 1's question: shorter descriptions
 are associated with more reuse, and the adjusted association is far larger than
@@ -79,11 +88,12 @@ the raw Spearman of −0.0202 suggests.
 
 **Scripts and reference files behave differently, and only references hold up.**
 In the full model `has_scripts` is 0.806, which would read as scripts
-suppressing reuse. Drop the repository terms and it moves to 0.985 with an
-interval covering 1. That coefficient is produced by the repository controls,
-not by the scripts, so the honest statement is that bundled scripts show no
-independent association with reuse. Bundled reference files do, in every model
-fitted.
+suppressing reuse. Drop the repository terms and it moves to 0.985, with an
+interval covering 1 and p = 0.15. It stays below 1 in all five models, so the
+sign never flips; what the skill-only model shows is that the distance from 1
+depends on the repository controls. The honest statement is that bundled
+scripts have no association that survives without those terms. Bundled
+reference files keep a clear one in every model fitted.
 
 ### The full model
 
@@ -112,8 +122,9 @@ has standard errors, z, and p for every term in every model.
 `log_median_stars` at 0.643 is the largest coefficient in the full model, but it
 should not be headlined. Member 3's permutation null shows that aggregating a
 heavy-tailed variable over N repositories produces much of the star
-association on its own, and the same coupling applies to age and to the modal
-language, which drifts toward Python as the repository count grows.
+association on its own. Median age and the modal language are aggregates of the
+same kind and may be coupled to the outcome in the same way, but neither was
+tested with a null, so that is a reason for caution rather than a result.
 
 ### Readability
 
@@ -136,10 +147,10 @@ Incidence rate ratios for the skill terms across every model fitted:
 | Owner count as outcome | 1,480,032 | 15.752 | 0.779 | 1.264 | 0.811 | 1.327 |
 | Readability subset | 1,348,336 | 11.796 | 0.766 | 1.226 | 0.848 | 1.355 |
 
-Signs are stable everywhere except `has_scripts`, which is the term that the
-skill-only model shows was never independently supported. Trimming the most
-reused 1% attenuates every effect, as expected when the tail carries most of
-the variation, but reverses nothing. Replacing repository count with owner
+No sign changes in any model, `has_scripts` included; only its distance from 1
+moves, and only in the skill-only model does its interval cover 1. Trimming the
+most reused 1% attenuates every effect, as expected when the tail carries most
+of the variation, but reverses nothing. Replacing repository count with owner
 count, which is the stricter reuse definition in the project overview, changes
 almost nothing, so the results are not an artifact of one owner spreading a
 skill across their own repositories.
@@ -160,10 +171,18 @@ Spearman rho against repository count, average ranks for ties;
 `modeling_correlations.csv` also has the owner-count column. Every
 skill-level correlation is near zero, and the two largest values belong to the
 aggregates most coupled to the outcome. Taken alone these would suggest that
-nothing is associated with reuse. The regression contradicts that: once the
-features are considered together, the skill-level terms carry IRRs between
-0.74 and 1.48. Rank correlation of raw values is simply a weak instrument for
-a heavily skewed count.
+nothing is associated with reuse.
+
+The regression does not contradict that; it measures something else. An IRR is
+a ratio of mean extra repositories, which the heavy tail dominates, while
+Spearman compares ranks, where 84.7% of contents are tied at zero extra
+repositories and the tail is compressed into a handful of ranks. The unadjusted
+group means show the two agree once the scale matches: contents with reference
+files average 0.9167 extra repositories against 0.6785 without, a ratio of
+1.35, close to the 1.479 of the skill-only model. The adjustment is not what
+makes the difference. Reporting both is still worthwhile, because they answer
+different questions: Spearman asks whether a feature orders contents, the IRR
+asks how much it multiplies the expected count.
 
 ### Unadjusted group means
 
