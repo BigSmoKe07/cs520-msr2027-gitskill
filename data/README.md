@@ -98,3 +98,23 @@ Focused measurement checks can be run with:
 ```sh
 .venv/bin/python -m unittest discover -s tests -v
 ```
+
+## RQ2 skill structure analysis
+
+Member 2's `scripts/analyze_structure.py` requires all 31 raw artifacts shards,
+the existing `analysis/reuse_by_content.csv`, and
+`processed/rq1_skill_repository_owners.parquet`. The last file is checked for
+changes, not used to recalculate Q1. Install `requirements.txt`, then run:
+
+```sh
+.venv/bin/python scripts/analyze_structure.py
+```
+
+The full content-level handoff is `processed/rq2_structure_features.parquet`
+(ignored by Git). Small `analysis/structure_*` tables, figures, summary and audit
+records accompany [analysis/structure_analysis.md](analysis/structure_analysis.md),
+which includes input acquisition and reproduction steps, a typed feature
+dictionary with NULL counts, join instructions, results and final-report text.
+Main resource comparisons exclude missing flags and truncated compositions;
+missing flags are never treated as absence. Including truncated compositions
+reverses the scripts prevalence contrast, so report the sensitivity results.
