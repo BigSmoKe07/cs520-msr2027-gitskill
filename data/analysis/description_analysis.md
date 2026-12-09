@@ -15,16 +15,17 @@ repository characteristics, and reports a clear negative association where the
 rank coefficients below show almost none: one standard deviation more
 description length goes with 0.74 to 0.89 times the repository count across
 five models. The two results measure different things rather than disagreeing.
-In that model sample 84.7% of contents sit at zero extra repositories, so the
-ranks are mostly ties and a monotone ordering barely exists, while an incidence
-rate ratio tracks a mean the long tail dominates. The group means below are not
-monotone either: mean repositories rise from 1.4583 under five words to 1.8350
-at 20 to 40, then fall to 1.1868 above 320. A rank coefficient over the whole
-range nets those two directions out to nearly nothing, while a log-linear rate
-ratio follows the falling part, which holds most of the data. Read the
-coefficients below as the strength of an ordering over all contents, and
-Member 4's as the size of an effect on the expected number of copies:
-[modeling_analysis.md](modeling_analysis.md).
+Two facts sit behind the gap. In that model sample 84.7% of contents are in a
+single repository, so the ranks are mostly ties and a monotone ordering barely
+exists, while an incidence rate ratio tracks a mean the long tail dominates.
+And the group means below are not monotone: mean repositories rise from 1.4583
+under five words to 1.8350 at 20 to 40, then fall to 1.1868 above 320, with
+34.4% of described contents above 40 words. Member 4's term is also conditional
+on body size and bundled files, which the rank coefficients here are not, and no
+count model was fitted on description length alone, so which of these drives the
+difference is not established. Read the coefficients below as the strength of an
+ordering over all contents, and Member 4's as a conditional effect on the
+expected number of copies: [modeling_analysis.md](modeling_analysis.md).
 
 ## Results
 
