@@ -128,6 +128,9 @@ The largest step is the modelling, at roughly half an hour.
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
+Those checks are fixture-based and need no raw data, so GitHub Actions runs them
+on every push and pull request ([.github/workflows/tests.yml](.github/workflows/tests.yml)).
+
 Raw data and the feature Parquet files stay out of Git; every committed CSV,
 chart, summary, and audit record is reproducible from the commands above. Reruns
 of DuckDB's parallel `corr()` differ in the last few decimal digits, which is
