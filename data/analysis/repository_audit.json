@@ -1,0 +1,3333 @@
+{
+  "status": "passed",
+  "source_manifest": "data/download_manifest.json",
+  "manifest_sha256": "f7990012d3e915c6cc7337748aa80ba5b285472f0da66093a2249d2a60474505",
+  "verified_repository_bytes": 19653117,
+  "preserved_q1_input_sha256": {
+    "data/processed/rq1_skill_repository_owners.parquet": "f201f7b939e438ded8583a41accabd1d6c1737b49d00e853487a9968f883a709",
+    "data/analysis/reuse_by_content.csv": "cd606ed0b37f69a272648ad7d2fee8ecd47027c8cc470a10c9e3ab0ecfd4f346"
+  },
+  "reference_date": "2026-07-21 08:49:38",
+  "reference_date_source": "max parsable pushed_at across all repositories",
+  "unparsable_created_at": 0,
+  "unparsable_pushed_at": 0,
+  "repository_name_uniqueness": "passed",
+  "bidirectional_content_coverage": "passed",
+  "reuse_counts_match_q1": "passed",
+  "join_cardinality": "passed",
+  "output_parquet_roundtrip": "passed",
+  "bin_coverage": "passed",
+  "aggregation": "median primary, maximum as sensitivity only; modal language with alphabetical tie-break",
+  "star_permutation_null": {
+    "seed": 20261209,
+    "preserves": "repository counts and the star distribution",
+    "destroys": "the link between a content and the stars of its repositories"
+  },
+  "output_features_sha256": "f8662efeb340ce217cf405a93d1507c38921e644f6e0555055f25713bfcc0cbd",
+  "summary": {
+    "data_scope": "full",
+    "repositories": 282200,
+    "content_repository_pairs": 3127142,
+    "unique_contents": 1877981,
+    "reference_date": "2026-07-21 08:49:38",
+    "repositories_without_metadata": 515,
+    "fork_repositories": 3,
+    "contents_missing_all_metadata": 674,
+    "contents_missing_language": 674,
+    "contents_with_incomplete_metadata": 4881,
+    "contents_touching_a_fork": 6,
+    "contents_with_no_detected_language": 145249,
+    "distinct_modal_languages": 291,
+    "median_stars_spearman_repo_count": 0.09947047986904094,
+    "median_stars_spearman_reused_only": -0.39292803924769504,
+    "shuffled_median_stars_spearman_reused_only": -0.2551740640959956,
+    "max_stars_spearman_repo_count": 0.33386153728564094,
+    "median_age_spearman_repo_count": 0.0800126703426508,
+    "p99_repo_count": 13.0,
+    "feature_table": "data/processed/rq2_repository_features.parquet",
+    "validation_status": "passed"
+  },
+  "correlations": [
+    {
+      "feature": "median_stars",
+      "scope": "all_contents",
+      "n_contents": 1877307,
+      "spearman_repo_count": 0.09947047986904094,
+      "spearman_owner_count": 0.1074064596624059
+    },
+    {
+      "feature": "median_stars",
+      "scope": "reused_only",
+      "n_contents": 306016,
+      "spearman_repo_count": -0.39292803924769504,
+      "spearman_owner_count": -0.17631482882994
+    },
+    {
+      "feature": "median_stars",
+      "scope": "multi_owner_only",
+      "n_contents": 230355,
+      "spearman_repo_count": -0.5093368982898383,
+      "spearman_owner_count": -0.49401004338898535
+    },
+    {
+      "feature": "median_stars",
+      "scope": "excluding_above_p99_reuse",
+      "n_contents": 1858901,
+      "spearman_repo_count": 0.12724174379571812,
+      "spearman_owner_count": 0.1401855669668095
+    },
+    {
+      "feature": "median_stars",
+      "scope": "no_known_forks",
+      "n_contents": 1877301,
+      "spearman_repo_count": 0.09947489002398884,
+      "spearman_owner_count": 0.10741160887025535
+    },
+    {
+      "feature": "shuffled_median_stars",
+      "scope": "all_contents",
+      "n_contents": 1875156,
+      "spearman_repo_count": 0.06332630199339144,
+      "spearman_owner_count": 0.03914430185743363
+    },
+    {
+      "feature": "shuffled_median_stars",
+      "scope": "reused_only",
+      "n_contents": 306088,
+      "spearman_repo_count": -0.2551740640959956,
+      "spearman_owner_count": -0.19748434231280243
+    },
+    {
+      "feature": "shuffled_median_stars",
+      "scope": "multi_owner_only",
+      "n_contents": 230355,
+      "spearman_repo_count": -0.254650367842677,
+      "spearman_owner_count": -0.23804996471168244
+    },
+    {
+      "feature": "shuffled_median_stars",
+      "scope": "excluding_above_p99_reuse",
+      "n_contents": 1856750,
+      "spearman_repo_count": 0.07137670809725177,
+      "spearman_owner_count": 0.04741402402636414
+    },
+    {
+      "feature": "shuffled_median_stars",
+      "scope": "no_known_forks",
+      "n_contents": 1875150,
+      "spearman_repo_count": 0.0633283578627561,
+      "spearman_owner_count": 0.03914638896012731
+    },
+    {
+      "feature": "max_stars",
+      "scope": "all_contents",
+      "n_contents": 1877307,
+      "spearman_repo_count": 0.33386153728564094,
+      "spearman_owner_count": 0.35738493513494457
+    },
+    {
+      "feature": "max_stars",
+      "scope": "reused_only",
+      "n_contents": 306016,
+      "spearman_repo_count": 0.2947885319431282,
+      "spearman_owner_count": 0.44886924218989016
+    },
+    {
+      "feature": "max_stars",
+      "scope": "multi_owner_only",
+      "n_contents": 230355,
+      "spearman_repo_count": 0.2384464776877806,
+      "spearman_owner_count": 0.242460353578762
+    },
+    {
+      "feature": "max_stars",
+      "scope": "excluding_above_p99_reuse",
+      "n_contents": 1858901,
+      "spearman_repo_count": 0.3106734598889513,
+      "spearman_owner_count": 0.33371561130948135
+    },
+    {
+      "feature": "max_stars",
+      "scope": "no_known_forks",
+      "n_contents": 1877301,
+      "spearman_repo_count": 0.33385743361341774,
+      "spearman_owner_count": 0.35738094879182386
+    },
+    {
+      "feature": "median_repo_age_days",
+      "scope": "all_contents",
+      "n_contents": 1877307,
+      "spearman_repo_count": 0.0800126703426508,
+      "spearman_owner_count": 0.040091769332582565
+    },
+    {
+      "feature": "median_repo_age_days",
+      "scope": "reused_only",
+      "n_contents": 306016,
+      "spearman_repo_count": -0.22563887645030004,
+      "spearman_owner_count": -0.2490592906173899
+    },
+    {
+      "feature": "median_repo_age_days",
+      "scope": "multi_owner_only",
+      "n_contents": 230355,
+      "spearman_repo_count": -0.16955053583901222,
+      "spearman_owner_count": -0.1975820130164309
+    },
+    {
+      "feature": "median_repo_age_days",
+      "scope": "excluding_above_p99_reuse",
+      "n_contents": 1858901,
+      "spearman_repo_count": 0.09095339292299537,
+      "spearman_owner_count": 0.05073347952801801
+    },
+    {
+      "feature": "median_repo_age_days",
+      "scope": "no_known_forks",
+      "n_contents": 1877301,
+      "spearman_repo_count": 0.08001481275659271,
+      "spearman_owner_count": 0.040093920579481135
+    },
+    {
+      "feature": "max_repo_age_days",
+      "scope": "all_contents",
+      "n_contents": 1877307,
+      "spearman_repo_count": 0.3162356158094328,
+      "spearman_owner_count": 0.283820472277352
+    },
+    {
+      "feature": "max_repo_age_days",
+      "scope": "reused_only",
+      "n_contents": 306016,
+      "spearman_repo_count": 0.3241806427952972,
+      "spearman_owner_count": 0.26085314785778196
+    },
+    {
+      "feature": "max_repo_age_days",
+      "scope": "multi_owner_only",
+      "n_contents": 230355,
+      "spearman_repo_count": 0.3624025788305664,
+      "spearman_owner_count": 0.34304607452477043
+    },
+    {
+      "feature": "max_repo_age_days",
+      "scope": "excluding_above_p99_reuse",
+      "n_contents": 1858901,
+      "spearman_repo_count": 0.29373658240468786,
+      "spearman_owner_count": 0.2573342617630802
+    },
+    {
+      "feature": "max_repo_age_days",
+      "scope": "no_known_forks",
+      "n_contents": 1877301,
+      "spearman_repo_count": 0.3162328120721505,
+      "spearman_owner_count": 0.283817473576934
+    }
+  ],
+  "star_distribution": [
+    {
+      "n_contents": 1877981,
+      "median_of_medians": 1.0,
+      "p90": 43.0,
+      "p99": 1332.0,
+      "max": 383040.0
+    }
+  ],
+  "metadata_coverage": [
+    {
+      "complete_metadata": false,
+      "n_contents": 4881
+    },
+    {
+      "complete_metadata": true,
+      "n_contents": 1873100
+    }
+  ],
+  "fork_coverage": [
+    {
+      "touches_a_fork": false,
+      "fork_status_partly_unknown": false,
+      "n_contents": 1873094
+    },
+    {
+      "touches_a_fork": false,
+      "fork_status_partly_unknown": true,
+      "n_contents": 4881
+    },
+    {
+      "touches_a_fork": true,
+      "fork_status_partly_unknown": false,
+      "n_contents": 6
+    }
+  ],
+  "languages": [
+    {
+      "language": "Python",
+      "n_contents": 719068,
+      "mean_repo_count": 2.1085168579327687,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 5.0,
+      "max_repo_count": 951,
+      "n_reused_contents": 120988,
+      "reuse_prevalence": 0.1682566878236829
+    },
+    {
+      "language": "TypeScript",
+      "n_contents": 314032,
+      "mean_repo_count": 1.5259750598665105,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 408,
+      "n_reused_contents": 34369,
+      "reuse_prevalence": 0.10944426045753299
+    },
+    {
+      "language": "HTML",
+      "n_contents": 173949,
+      "mean_repo_count": 1.6288222410016728,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 31,
+      "n_reused_contents": 80225,
+      "reuse_prevalence": 0.4611983972313724
+    },
+    {
+      "language": "JavaScript",
+      "n_contents": 154934,
+      "mean_repo_count": 1.470658473930835,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 211,
+      "n_reused_contents": 23974,
+      "reuse_prevalence": 0.15473685569339202
+    },
+    {
+      "language": "none",
+      "n_contents": 145249,
+      "mean_repo_count": 1.0989266707516059,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 18,
+      "n_reused_contents": 8193,
+      "reuse_prevalence": 0.056406584554799
+    },
+    {
+      "language": "Shell",
+      "n_contents": 127678,
+      "mean_repo_count": 1.1118516894061623,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 186,
+      "n_reused_contents": 6077,
+      "reuse_prevalence": 0.04759629693447579
+    },
+    {
+      "language": "Go",
+      "n_contents": 34655,
+      "mean_repo_count": 1.2768720242389267,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 42,
+      "n_reused_contents": 5018,
+      "reuse_prevalence": 0.144798730341942
+    },
+    {
+      "language": "Rust",
+      "n_contents": 34051,
+      "mean_repo_count": 1.1782326510234649,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 57,
+      "n_reused_contents": 2430,
+      "reuse_prevalence": 0.07136354292091275
+    },
+    {
+      "language": "C#",
+      "n_contents": 26546,
+      "mean_repo_count": 1.6401717772922475,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 4.0,
+      "max_repo_count": 41,
+      "n_reused_contents": 6304,
+      "reuse_prevalence": 0.23747457244029233
+    },
+    {
+      "language": "PowerShell",
+      "n_contents": 14748,
+      "mean_repo_count": 1.1654461621914836,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 24,
+      "n_reused_contents": 1272,
+      "reuse_prevalence": 0.08624898291293735
+    },
+    {
+      "language": "Java",
+      "n_contents": 11364,
+      "mean_repo_count": 1.232224568813798,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 19,
+      "n_reused_contents": 1449,
+      "reuse_prevalence": 0.1275079197465681
+    },
+    {
+      "language": "PHP",
+      "n_contents": 8138,
+      "mean_repo_count": 1.4765298599164414,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 70,
+      "n_reused_contents": 1163,
+      "reuse_prevalence": 0.14290980584910298
+    },
+    {
+      "language": "Kotlin",
+      "n_contents": 8015,
+      "mean_repo_count": 1.4276980661260137,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 35,
+      "n_reused_contents": 1219,
+      "reuse_prevalence": 0.1520898315658141
+    },
+    {
+      "language": "C++",
+      "n_contents": 7535,
+      "mean_repo_count": 1.2467153284671533,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 37,
+      "n_reused_contents": 1193,
+      "reuse_prevalence": 0.15832780358327803
+    },
+    {
+      "language": "Dart",
+      "n_contents": 7276,
+      "mean_repo_count": 1.7062946673996702,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 5.0,
+      "max_repo_count": 83,
+      "n_reused_contents": 1545,
+      "reuse_prevalence": 0.2123419461242441
+    },
+    {
+      "language": "Jupyter Notebook",
+      "n_contents": 7140,
+      "mean_repo_count": 1.3208683473389355,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 38,
+      "n_reused_contents": 1178,
+      "reuse_prevalence": 0.1649859943977591
+    },
+    {
+      "language": "Lua",
+      "n_contents": 7004,
+      "mean_repo_count": 1.1376356367789835,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 25,
+      "n_reused_contents": 512,
+      "reuse_prevalence": 0.07310108509423187
+    },
+    {
+      "language": "TeX",
+      "n_contents": 6535,
+      "mean_repo_count": 1.2358071920428462,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 29,
+      "n_reused_contents": 461,
+      "reuse_prevalence": 0.07054322876817139
+    },
+    {
+      "language": "Swift",
+      "n_contents": 5967,
+      "mean_repo_count": 1.435897435897436,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 28,
+      "n_reused_contents": 607,
+      "reuse_prevalence": 0.10172616054968996
+    },
+    {
+      "language": "Stata",
+      "n_contents": 5843,
+      "mean_repo_count": 1.226938216669519,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 4.0,
+      "max_repo_count": 10,
+      "n_reused_contents": 493,
+      "reuse_prevalence": 0.08437446517200069
+    },
+    {
+      "language": "R",
+      "n_contents": 4435,
+      "mean_repo_count": 1.0489289740698986,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 11,
+      "n_reused_contents": 70,
+      "reuse_prevalence": 0.015783540022547914
+    },
+    {
+      "language": "MDX",
+      "n_contents": 4335,
+      "mean_repo_count": 1.1490196078431372,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 21,
+      "n_reused_contents": 456,
+      "reuse_prevalence": 0.10519031141868512
+    },
+    {
+      "language": "Nix",
+      "n_contents": 3954,
+      "mean_repo_count": 1.0791603439554882,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 11,
+      "n_reused_contents": 201,
+      "reuse_prevalence": 0.05083459787556904
+    },
+    {
+      "language": "C",
+      "n_contents": 3746,
+      "mean_repo_count": 1.3005872931126534,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 14,
+      "n_reused_contents": 607,
+      "reuse_prevalence": 0.1620395088093967
+    },
+    {
+      "language": "Vue",
+      "n_contents": 3554,
+      "mean_repo_count": 1.4589195272931907,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 59,
+      "n_reused_contents": 1165,
+      "reuse_prevalence": 0.32779966235227914
+    },
+    {
+      "language": "Astro",
+      "n_contents": 3470,
+      "mean_repo_count": 1.2798270893371757,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 39,
+      "n_reused_contents": 470,
+      "reuse_prevalence": 0.13544668587896252
+    },
+    {
+      "language": "CSS",
+      "n_contents": 3132,
+      "mean_repo_count": 1.2199872286079183,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 20,
+      "n_reused_contents": 402,
+      "reuse_prevalence": 0.12835249042145594
+    },
+    {
+      "language": "Ruby",
+      "n_contents": 3125,
+      "mean_repo_count": 1.23168,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 10,
+      "n_reused_contents": 356,
+      "reuse_prevalence": 0.11392
+    },
+    {
+      "language": "GDScript",
+      "n_contents": 1742,
+      "mean_repo_count": 1.4598163030998852,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 14,
+      "n_reused_contents": 514,
+      "reuse_prevalence": 0.29506314580941445
+    },
+    {
+      "language": "Go Template",
+      "n_contents": 1616,
+      "mean_repo_count": 1.0662128712871286,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 6,
+      "n_reused_contents": 87,
+      "reuse_prevalence": 0.053836633663366336
+    },
+    {
+      "language": "Solidity",
+      "n_contents": 1475,
+      "mean_repo_count": 1.2840677966101695,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 16,
+      "n_reused_contents": 210,
+      "reuse_prevalence": 0.1423728813559322
+    },
+    {
+      "language": "Elixir",
+      "n_contents": 1438,
+      "mean_repo_count": 1.2315716272600834,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 18,
+      "n_reused_contents": 151,
+      "reuse_prevalence": 0.10500695410292073
+    },
+    {
+      "language": "Makefile",
+      "n_contents": 1343,
+      "mean_repo_count": 1.1042442293373045,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 10,
+      "n_reused_contents": 101,
+      "reuse_prevalence": 0.07520476545048399
+    },
+    {
+      "language": "HCL",
+      "n_contents": 1270,
+      "mean_repo_count": 1.3362204724409448,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 8,
+      "n_reused_contents": 243,
+      "reuse_prevalence": 0.19133858267716536
+    },
+    {
+      "language": "Svelte",
+      "n_contents": 1153,
+      "mean_repo_count": 1.4848222029488292,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 24,
+      "n_reused_contents": 279,
+      "reuse_prevalence": 0.2419774501300954
+    },
+    {
+      "language": "Vim Script",
+      "n_contents": 968,
+      "mean_repo_count": 1.0175619834710743,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 5,
+      "n_reused_contents": 12,
+      "reuse_prevalence": 0.012396694214876033
+    },
+    {
+      "language": "Emacs Lisp",
+      "n_contents": 722,
+      "mean_repo_count": 1.0734072022160666,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 8,
+      "n_reused_contents": 33,
+      "reuse_prevalence": 0.045706371191135735
+    },
+    {
+      "language": "Markdown",
+      "n_contents": 680,
+      "mean_repo_count": 1.2029411764705882,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 5,
+      "n_reused_contents": 74,
+      "reuse_prevalence": 0.10882352941176471
+    },
+    {
+      "language": "PLpgSQL",
+      "n_contents": 634,
+      "mean_repo_count": 1.053627760252366,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 8,
+      "n_reused_contents": 27,
+      "reuse_prevalence": 0.04258675078864353
+    },
+    {
+      "language": "Blade",
+      "n_contents": 608,
+      "mean_repo_count": 2.1578947368421053,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 4.0,
+      "max_repo_count": 47,
+      "n_reused_contents": 193,
+      "reuse_prevalence": 0.31743421052631576
+    },
+    {
+      "language": "SCSS",
+      "n_contents": 542,
+      "mean_repo_count": 1.2712177121771218,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 6,
+      "n_reused_contents": 64,
+      "reuse_prevalence": 0.11808118081180811
+    },
+    {
+      "language": "Dockerfile",
+      "n_contents": 540,
+      "mean_repo_count": 1.1907407407407407,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 4,
+      "n_reused_contents": 74,
+      "reuse_prevalence": 0.13703703703703704
+    },
+    {
+      "language": "Jinja",
+      "n_contents": 539,
+      "mean_repo_count": 1.0556586270871986,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 28,
+      "reuse_prevalence": 0.05194805194805195
+    },
+    {
+      "language": "Zig",
+      "n_contents": 507,
+      "mean_repo_count": 1.155818540433925,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 10,
+      "n_reused_contents": 42,
+      "reuse_prevalence": 0.08284023668639054
+    },
+    {
+      "language": "Nushell",
+      "n_contents": 504,
+      "mean_repo_count": 1.1428571428571428,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 11,
+      "n_reused_contents": 12,
+      "reuse_prevalence": 0.023809523809523808
+    },
+    {
+      "language": "Pascal",
+      "n_contents": 487,
+      "mean_repo_count": 1.0390143737166324,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 4,
+      "n_reused_contents": 13,
+      "reuse_prevalence": 0.026694045174537988
+    },
+    {
+      "language": "Mermaid",
+      "n_contents": 460,
+      "mean_repo_count": 1.1152173913043477,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 6,
+      "n_reused_contents": 49,
+      "reuse_prevalence": 0.10652173913043478
+    },
+    {
+      "language": "Clojure",
+      "n_contents": 456,
+      "mean_repo_count": 1.2521929824561404,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 14,
+      "n_reused_contents": 46,
+      "reuse_prevalence": 0.10087719298245613
+    },
+    {
+      "language": "Lean",
+      "n_contents": 428,
+      "mean_repo_count": 1.074766355140187,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 4,
+      "n_reused_contents": 19,
+      "reuse_prevalence": 0.04439252336448598
+    },
+    {
+      "language": "Scala",
+      "n_contents": 302,
+      "mean_repo_count": 1.1523178807947019,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 5,
+      "n_reused_contents": 21,
+      "reuse_prevalence": 0.0695364238410596
+    },
+    {
+      "language": "F#",
+      "n_contents": 285,
+      "mean_repo_count": 1.1017543859649124,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 4,
+      "n_reused_contents": 14,
+      "reuse_prevalence": 0.04912280701754386
+    },
+    {
+      "language": "Just",
+      "n_contents": 283,
+      "mean_repo_count": 1.1236749116607774,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 5,
+      "n_reused_contents": 16,
+      "reuse_prevalence": 0.05653710247349823
+    },
+    {
+      "language": "PDDL",
+      "n_contents": 266,
+      "mean_repo_count": 10.75187969924812,
+      "median_repo_count": 14.0,
+      "p95_repo_count": 19.0,
+      "max_repo_count": 23,
+      "n_reused_contents": 239,
+      "reuse_prevalence": 0.8984962406015038
+    },
+    {
+      "language": "Haskell",
+      "n_contents": 254,
+      "mean_repo_count": 1.1811023622047243,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 9,
+      "n_reused_contents": 29,
+      "reuse_prevalence": 0.1141732283464567
+    },
+    {
+      "language": "Batchfile",
+      "n_contents": 249,
+      "mean_repo_count": 1.2248995983935742,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 8,
+      "n_reused_contents": 39,
+      "reuse_prevalence": 0.1566265060240964
+    },
+    {
+      "language": "Apex",
+      "n_contents": 226,
+      "mean_repo_count": 1.2256637168141593,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 4,
+      "n_reused_contents": 41,
+      "reuse_prevalence": 0.18141592920353983
+    },
+    {
+      "language": "Bicep",
+      "n_contents": 223,
+      "mean_repo_count": 1.2914798206278026,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 6,
+      "n_reused_contents": 43,
+      "reuse_prevalence": 0.19282511210762332
+    },
+    {
+      "language": "1C Enterprise",
+      "n_contents": 222,
+      "mean_repo_count": 1.4009009009009008,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 81,
+      "reuse_prevalence": 0.36486486486486486
+    },
+    {
+      "language": "MATLAB",
+      "n_contents": 222,
+      "mean_repo_count": 1.6756756756756757,
+      "median_repo_count": 2.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 5,
+      "n_reused_contents": 132,
+      "reuse_prevalence": 0.5945945945945946
+    },
+    {
+      "language": "TSQL",
+      "n_contents": 218,
+      "mean_repo_count": 1.018348623853211,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 3,
+      "reuse_prevalence": 0.013761467889908258
+    },
+    {
+      "language": "Perl",
+      "n_contents": 209,
+      "mean_repo_count": 1.1818181818181819,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 5,
+      "n_reused_contents": 17,
+      "reuse_prevalence": 0.08133971291866028
+    },
+    {
+      "language": "Rich Text Format",
+      "n_contents": 208,
+      "mean_repo_count": 1.0192307692307692,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 4,
+      "n_reused_contents": 2,
+      "reuse_prevalence": 0.009615384615384616
+    },
+    {
+      "language": "Typst",
+      "n_contents": 193,
+      "mean_repo_count": 1.1709844559585492,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.3999999999999773,
+      "max_repo_count": 11,
+      "n_reused_contents": 10,
+      "reuse_prevalence": 0.05181347150259067
+    },
+    {
+      "language": "QML",
+      "n_contents": 187,
+      "mean_repo_count": 1.106951871657754,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 7,
+      "n_reused_contents": 13,
+      "reuse_prevalence": 0.06951871657754011
+    },
+    {
+      "language": "Julia",
+      "n_contents": 186,
+      "mean_repo_count": 1.1129032258064515,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 17,
+      "reuse_prevalence": 0.0913978494623656
+    },
+    {
+      "language": "Liquid",
+      "n_contents": 183,
+      "mean_repo_count": 1.0819672131147542,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 6,
+      "n_reused_contents": 7,
+      "reuse_prevalence": 0.03825136612021858
+    },
+    {
+      "language": "OCaml",
+      "n_contents": 176,
+      "mean_repo_count": 1.0852272727272727,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 5,
+      "n_reused_contents": 8,
+      "reuse_prevalence": 0.045454545454545456
+    },
+    {
+      "language": "Verilog",
+      "n_contents": 170,
+      "mean_repo_count": 1.0647058823529412,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 4,
+      "n_reused_contents": 6,
+      "reuse_prevalence": 0.03529411764705882
+    },
+    {
+      "language": "SystemVerilog",
+      "n_contents": 165,
+      "mean_repo_count": 1.0787878787878789,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 10,
+      "reuse_prevalence": 0.06060606060606061
+    },
+    {
+      "language": "MoonBit",
+      "n_contents": 163,
+      "mean_repo_count": 1.196319018404908,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 6,
+      "n_reused_contents": 17,
+      "reuse_prevalence": 0.10429447852760736
+    },
+    {
+      "language": "Nunjucks",
+      "n_contents": 162,
+      "mean_repo_count": 1.0308641975308641,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 5,
+      "reuse_prevalence": 0.030864197530864196
+    },
+    {
+      "language": "GLSL",
+      "n_contents": 161,
+      "mean_repo_count": 1.4223602484472049,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 4.0,
+      "max_repo_count": 6,
+      "n_reused_contents": 26,
+      "reuse_prevalence": 0.16149068322981366
+    },
+    {
+      "language": "Gherkin",
+      "n_contents": 145,
+      "mean_repo_count": 1.5586206896551724,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 9,
+      "n_reused_contents": 45,
+      "reuse_prevalence": 0.3103448275862069
+    },
+    {
+      "language": "Fortran",
+      "n_contents": 132,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Groovy",
+      "n_contents": 126,
+      "mean_repo_count": 1.119047619047619,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 5,
+      "n_reused_contents": 8,
+      "reuse_prevalence": 0.06349206349206349
+    },
+    {
+      "language": "Wolfram Language",
+      "n_contents": 126,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Handlebars",
+      "n_contents": 119,
+      "mean_repo_count": 1.403361344537815,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 4.099999999999994,
+      "max_repo_count": 6,
+      "n_reused_contents": 19,
+      "reuse_prevalence": 0.15966386554621848
+    },
+    {
+      "language": "AL",
+      "n_contents": 117,
+      "mean_repo_count": 1.7521367521367521,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 4.0,
+      "max_repo_count": 7,
+      "n_reused_contents": 31,
+      "reuse_prevalence": 0.26495726495726496
+    },
+    {
+      "language": "Assembly",
+      "n_contents": 112,
+      "mean_repo_count": 1.1428571428571428,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 15,
+      "reuse_prevalence": 0.13392857142857142
+    },
+    {
+      "language": "TypeSpec",
+      "n_contents": 112,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "YAML",
+      "n_contents": 112,
+      "mean_repo_count": 1.0178571428571428,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.008928571428571428
+    },
+    {
+      "language": "AutoHotkey",
+      "n_contents": 109,
+      "mean_repo_count": 1.4495412844036697,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 48,
+      "reuse_prevalence": 0.44036697247706424
+    },
+    {
+      "language": "Objective-C",
+      "n_contents": 106,
+      "mean_repo_count": 1.009433962264151,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.009433962264150943
+    },
+    {
+      "language": "Nim",
+      "n_contents": 96,
+      "mean_repo_count": 1.0625,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 5,
+      "n_reused_contents": 3,
+      "reuse_prevalence": 0.03125
+    },
+    {
+      "language": "Monkey C",
+      "n_contents": 93,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Luau",
+      "n_contents": 89,
+      "mean_repo_count": 1.0449438202247192,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 4,
+      "reuse_prevalence": 0.0449438202247191
+    },
+    {
+      "language": "Gleam",
+      "n_contents": 87,
+      "mean_repo_count": 1.0344827586206897,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 2,
+      "reuse_prevalence": 0.022988505747126436
+    },
+    {
+      "language": "Smarty",
+      "n_contents": 86,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Cypher",
+      "n_contents": 83,
+      "mean_repo_count": 1.0120481927710843,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.012048192771084338
+    },
+    {
+      "language": "Cuda",
+      "n_contents": 77,
+      "mean_repo_count": 1.103896103896104,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 7,
+      "reuse_prevalence": 0.09090909090909091
+    },
+    {
+      "language": "AGS Script",
+      "n_contents": 75,
+      "mean_repo_count": 1.8,
+      "median_repo_count": 2.0,
+      "p95_repo_count": 2.299999999999997,
+      "max_repo_count": 3,
+      "n_reused_contents": 56,
+      "reuse_prevalence": 0.7466666666666667
+    },
+    {
+      "language": "Cairo",
+      "n_contents": 75,
+      "mean_repo_count": 1.88,
+      "median_repo_count": 2.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 63,
+      "reuse_prevalence": 0.84
+    },
+    {
+      "language": "Starlark",
+      "n_contents": 74,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Elm",
+      "n_contents": 72,
+      "mean_repo_count": 1.0555555555555556,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.4500000000000028,
+      "max_repo_count": 2,
+      "n_reused_contents": 4,
+      "reuse_prevalence": 0.05555555555555555
+    },
+    {
+      "language": "Common Lisp",
+      "n_contents": 70,
+      "mean_repo_count": 1.042857142857143,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 3,
+      "reuse_prevalence": 0.04285714285714286
+    },
+    {
+      "language": "Awk",
+      "n_contents": 69,
+      "mean_repo_count": 1.391304347826087,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 16,
+      "reuse_prevalence": 0.2318840579710145
+    },
+    {
+      "language": "MQL5",
+      "n_contents": 68,
+      "mean_repo_count": 1.1029411764705883,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 4,
+      "n_reused_contents": 5,
+      "reuse_prevalence": 0.07352941176470588
+    },
+    {
+      "language": "Tcl",
+      "n_contents": 68,
+      "mean_repo_count": 1.0294117647058822,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 2,
+      "reuse_prevalence": 0.029411764705882353
+    },
+    {
+      "language": "ColdFusion",
+      "n_contents": 64,
+      "mean_repo_count": 1.984375,
+      "median_repo_count": 2.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 44,
+      "reuse_prevalence": 0.6875
+    },
+    {
+      "language": "EJS",
+      "n_contents": 64,
+      "mean_repo_count": 1.015625,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.015625
+    },
+    {
+      "language": "Scheme",
+      "n_contents": 61,
+      "mean_repo_count": 1.0163934426229508,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.01639344262295082
+    },
+    {
+      "language": "CMake",
+      "n_contents": 48,
+      "mean_repo_count": 1.0625,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.6499999999999986,
+      "max_repo_count": 2,
+      "n_reused_contents": 3,
+      "reuse_prevalence": 0.0625
+    },
+    {
+      "language": "Roff",
+      "n_contents": 46,
+      "mean_repo_count": 1.0434782608695652,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 2,
+      "reuse_prevalence": 0.043478260869565216
+    },
+    {
+      "language": "MLIR",
+      "n_contents": 45,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Crystal",
+      "n_contents": 43,
+      "mean_repo_count": 1.0465116279069768,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 2,
+      "reuse_prevalence": 0.046511627906976744
+    },
+    {
+      "language": "Motoko",
+      "n_contents": 43,
+      "mean_repo_count": 1.302325581395349,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 13,
+      "reuse_prevalence": 0.3023255813953488
+    },
+    {
+      "language": "XSLT",
+      "n_contents": 42,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Vim Snippet",
+      "n_contents": 41,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "DIGITAL Command Language",
+      "n_contents": 40,
+      "mean_repo_count": 1.025,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.025
+    },
+    {
+      "language": "Nextflow",
+      "n_contents": 39,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Open Policy Agent",
+      "n_contents": 36,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "ABAP",
+      "n_contents": 34,
+      "mean_repo_count": 1.8529411764705883,
+      "median_repo_count": 2.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 20,
+      "reuse_prevalence": 0.5882352941176471
+    },
+    {
+      "language": "JetBrains MPS",
+      "n_contents": 34,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Move",
+      "n_contents": 34,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Cangjie",
+      "n_contents": 30,
+      "mean_repo_count": 2.5,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 8.0,
+      "max_repo_count": 8,
+      "n_reused_contents": 7,
+      "reuse_prevalence": 0.23333333333333334
+    },
+    {
+      "language": "Odin",
+      "n_contents": 30,
+      "mean_repo_count": 1.2,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 6,
+      "reuse_prevalence": 0.2
+    },
+    {
+      "language": "RobotFramework",
+      "n_contents": 30,
+      "mean_repo_count": 1.0333333333333334,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.03333333333333333
+    },
+    {
+      "language": "Fennel",
+      "n_contents": 29,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "VBA",
+      "n_contents": 29,
+      "mean_repo_count": 1.0344827586206897,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.034482758620689655
+    },
+    {
+      "language": "BrighterScript",
+      "n_contents": 28,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "FreeMarker",
+      "n_contents": 28,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "OpenSCAD",
+      "n_contents": 28,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "TLA",
+      "n_contents": 28,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "BibTeX Style",
+      "n_contents": 27,
+      "mean_repo_count": 1.037037037037037,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.037037037037037035
+    },
+    {
+      "language": "Erlang",
+      "n_contents": 25,
+      "mean_repo_count": 1.04,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.04
+    },
+    {
+      "language": "PureScript",
+      "n_contents": 24,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "ReScript",
+      "n_contents": 24,
+      "mean_repo_count": 2.2083333333333335,
+      "median_repo_count": 2.0,
+      "p95_repo_count": 4.0,
+      "max_repo_count": 4,
+      "n_reused_contents": 13,
+      "reuse_prevalence": 0.5416666666666666
+    },
+    {
+      "language": "M",
+      "n_contents": 23,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "ASL",
+      "n_contents": 22,
+      "mean_repo_count": 1.1363636363636365,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.9499999999999993,
+      "max_repo_count": 3,
+      "n_reused_contents": 2,
+      "reuse_prevalence": 0.09090909090909091
+    },
+    {
+      "language": "COBOL",
+      "n_contents": 22,
+      "mean_repo_count": 1.1363636363636365,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.9499999999999993,
+      "max_repo_count": 3,
+      "n_reused_contents": 2,
+      "reuse_prevalence": 0.09090909090909091
+    },
+    {
+      "language": "PureBasic",
+      "n_contents": 22,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "jq",
+      "n_contents": 22,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Idris",
+      "n_contents": 21,
+      "mean_repo_count": 1.1428571428571428,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 3,
+      "reuse_prevalence": 0.14285714285714285
+    },
+    {
+      "language": "Max",
+      "n_contents": 21,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Rocq Prover",
+      "n_contents": 21,
+      "mean_repo_count": 1.0476190476190477,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.047619047619047616
+    },
+    {
+      "language": "ShaderLab",
+      "n_contents": 21,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "AppleScript",
+      "n_contents": 20,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "E",
+      "n_contents": 20,
+      "mean_repo_count": 1.05,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0500000000000007,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.05
+    },
+    {
+      "language": "Pawn",
+      "n_contents": 20,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Teal",
+      "n_contents": 20,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "D2",
+      "n_contents": 19,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Twig",
+      "n_contents": 18,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Visual Basic .NET",
+      "n_contents": 18,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "q",
+      "n_contents": 18,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "G-code",
+      "n_contents": 17,
+      "mean_repo_count": 1.2941176470588236,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.1999999999999993,
+      "max_repo_count": 3,
+      "n_reused_contents": 4,
+      "reuse_prevalence": 0.23529411764705882
+    },
+    {
+      "language": "Haxe",
+      "n_contents": 17,
+      "mean_repo_count": 2.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 4.0,
+      "max_repo_count": 4,
+      "n_reused_contents": 7,
+      "reuse_prevalence": 0.4117647058823529
+    },
+    {
+      "language": "KCL",
+      "n_contents": 16,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Mojo",
+      "n_contents": 16,
+      "mean_repo_count": 2.1875,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 7.0,
+      "max_repo_count": 7,
+      "n_reused_contents": 4,
+      "reuse_prevalence": 0.25
+    },
+    {
+      "language": "SMT",
+      "n_contents": 16,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "AngelScript",
+      "n_contents": 15,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "LLVM",
+      "n_contents": 15,
+      "mean_repo_count": 1.6,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.299999999999999,
+      "max_repo_count": 4,
+      "n_reused_contents": 4,
+      "reuse_prevalence": 0.26666666666666666
+    },
+    {
+      "language": "Objective-J",
+      "n_contents": 15,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "QuickBASIC",
+      "n_contents": 15,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Smalltalk",
+      "n_contents": 15,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Ada",
+      "n_contents": 14,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Brightscript",
+      "n_contents": 14,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "D",
+      "n_contents": 14,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "F*",
+      "n_contents": 14,
+      "mean_repo_count": 1.5714285714285714,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 5,
+      "reuse_prevalence": 0.35714285714285715
+    },
+    {
+      "language": "Raku",
+      "n_contents": 14,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Slint",
+      "n_contents": 14,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "SuperCollider",
+      "n_contents": 14,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "VHDL",
+      "n_contents": 14,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "AMPL",
+      "n_contents": 13,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Bru",
+      "n_contents": 13,
+      "mean_repo_count": 2.769230769230769,
+      "median_repo_count": 4.0,
+      "p95_repo_count": 4.399999999999999,
+      "max_repo_count": 5,
+      "n_reused_contents": 8,
+      "reuse_prevalence": 0.6153846153846154
+    },
+    {
+      "language": "Game Maker Language",
+      "n_contents": 13,
+      "mean_repo_count": 1.5384615384615385,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 5,
+      "reuse_prevalence": 0.38461538461538464
+    },
+    {
+      "language": "Jsonnet",
+      "n_contents": 13,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Pike",
+      "n_contents": 13,
+      "mean_repo_count": 1.1538461538461537,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 2,
+      "reuse_prevalence": 0.15384615384615385
+    },
+    {
+      "language": "Standard ML",
+      "n_contents": 13,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "LiveScript",
+      "n_contents": 12,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Cooklang",
+      "n_contents": 11,
+      "mean_repo_count": 2.272727272727273,
+      "median_repo_count": 3.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 3,
+      "n_reused_contents": 8,
+      "reuse_prevalence": 0.7272727272727273
+    },
+    {
+      "language": "Less",
+      "n_contents": 11,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Lex",
+      "n_contents": 11,
+      "mean_repo_count": 1.4545454545454546,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 5,
+      "reuse_prevalence": 0.45454545454545453
+    },
+    {
+      "language": "Ren'Py",
+      "n_contents": 11,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Bikeshed",
+      "n_contents": 10,
+      "mean_repo_count": 1.1,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.549999999999999,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.1
+    },
+    {
+      "language": "Bluespec",
+      "n_contents": 10,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "CQL",
+      "n_contents": 10,
+      "mean_repo_count": 1.2,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 2,
+      "reuse_prevalence": 0.2
+    },
+    {
+      "language": "Flix",
+      "n_contents": 10,
+      "mean_repo_count": 1.3,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 3,
+      "reuse_prevalence": 0.3
+    },
+    {
+      "language": "HLSL",
+      "n_contents": 10,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Mustache",
+      "n_contents": 10,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "RouterOS Script",
+      "n_contents": 10,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Ballerina",
+      "n_contents": 9,
+      "mean_repo_count": 2.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.5999999999999996,
+      "max_repo_count": 4,
+      "n_reused_contents": 4,
+      "reuse_prevalence": 0.4444444444444444
+    },
+    {
+      "language": "Hack",
+      "n_contents": 9,
+      "mean_repo_count": 1.1111111111111112,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.5999999999999996,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.1111111111111111
+    },
+    {
+      "language": "KerboScript",
+      "n_contents": 9,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "ObjectScript",
+      "n_contents": 9,
+      "mean_repo_count": 3.6666666666666665,
+      "median_repo_count": 5.0,
+      "p95_repo_count": 5.0,
+      "max_repo_count": 5,
+      "n_reused_contents": 6,
+      "reuse_prevalence": 0.6666666666666666
+    },
+    {
+      "language": "Papyrus",
+      "n_contents": 9,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Forth",
+      "n_contents": 8,
+      "mean_repo_count": 1.25,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 2,
+      "reuse_prevalence": 0.25
+    },
+    {
+      "language": "Meson",
+      "n_contents": 8,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "NSIS",
+      "n_contents": 8,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "PLSQL",
+      "n_contents": 8,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "PostScript",
+      "n_contents": 8,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Racket",
+      "n_contents": 8,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "SWIG",
+      "n_contents": 8,
+      "mean_repo_count": 1.625,
+      "median_repo_count": 2.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 5,
+      "reuse_prevalence": 0.625
+    },
+    {
+      "language": "Vento",
+      "n_contents": 8,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "xBase",
+      "n_contents": 8,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Circom",
+      "n_contents": 7,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Fluent",
+      "n_contents": 7,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Jai",
+      "n_contents": 7,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Pkl",
+      "n_contents": 7,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "RPGLE",
+      "n_contents": 7,
+      "mean_repo_count": 1.2857142857142858,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.3999999999999986,
+      "max_repo_count": 3,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.14285714285714285
+    },
+    {
+      "language": "ActionScript",
+      "n_contents": 6,
+      "mean_repo_count": 1.1666666666666667,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.75,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.16666666666666666
+    },
+    {
+      "language": "Alloy",
+      "n_contents": 6,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "CWeb",
+      "n_contents": 6,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Earthly",
+      "n_contents": 6,
+      "mean_repo_count": 1.1666666666666667,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.75,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.16666666666666666
+    },
+    {
+      "language": "IGOR Pro",
+      "n_contents": 6,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Prolog",
+      "n_contents": 6,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Quint",
+      "n_contents": 6,
+      "mean_repo_count": 1.3333333333333333,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 2,
+      "reuse_prevalence": 0.3333333333333333
+    },
+    {
+      "language": "Vyper",
+      "n_contents": 6,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "mcfunction",
+      "n_contents": 6,
+      "mean_repo_count": 1.1666666666666667,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.75,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.16666666666666666
+    },
+    {
+      "language": "BAML",
+      "n_contents": 5,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Chapel",
+      "n_contents": 5,
+      "mean_repo_count": 1.2,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.7999999999999998,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.2
+    },
+    {
+      "language": "Eiffel",
+      "n_contents": 5,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "HolyC",
+      "n_contents": 5,
+      "mean_repo_count": 1.4,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 2,
+      "reuse_prevalence": 0.4
+    },
+    {
+      "language": "OverPy",
+      "n_contents": 5,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Pony",
+      "n_contents": 5,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "V",
+      "n_contents": 5,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Visual Basic 6.0",
+      "n_contents": 5,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "WebAssembly",
+      "n_contents": 5,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "YARA",
+      "n_contents": 5,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "templ",
+      "n_contents": 5,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "BlitzBasic",
+      "n_contents": 4,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "CUE",
+      "n_contents": 4,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Jac",
+      "n_contents": 4,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Nickel",
+      "n_contents": 4,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "REXX",
+      "n_contents": 4,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Rez",
+      "n_contents": 4,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "SourcePawn",
+      "n_contents": 4,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Stylus",
+      "n_contents": 4,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "VBScript",
+      "n_contents": 4,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "WDL",
+      "n_contents": 4,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "ZIL",
+      "n_contents": 4,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "ASP.NET",
+      "n_contents": 3,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "C3",
+      "n_contents": 3,
+      "mean_repo_count": 2.3333333333333335,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 4.6,
+      "max_repo_count": 5,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.3333333333333333
+    },
+    {
+      "language": "CoffeeScript",
+      "n_contents": 3,
+      "mean_repo_count": 1.3333333333333333,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.9,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.3333333333333333
+    },
+    {
+      "language": "Janet",
+      "n_contents": 3,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "OpenQASM",
+      "n_contents": 3,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Pug",
+      "n_contents": 3,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Ring",
+      "n_contents": 3,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Slash",
+      "n_contents": 3,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Vala",
+      "n_contents": 3,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "XS",
+      "n_contents": 3,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "hoon",
+      "n_contents": 3,
+      "mean_repo_count": 1.3333333333333333,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.9,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.3333333333333333
+    },
+    {
+      "language": "mdsvex",
+      "n_contents": 3,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "nesC",
+      "n_contents": 3,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "4D",
+      "n_contents": 2,
+      "mean_repo_count": 2.0,
+      "median_repo_count": 2.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 2,
+      "reuse_prevalence": 1.0
+    },
+    {
+      "language": "API Blueprint",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Antlers",
+      "n_contents": 2,
+      "mean_repo_count": 1.5,
+      "median_repo_count": 1.5,
+      "p95_repo_count": 1.95,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 0.5
+    },
+    {
+      "language": "AutoIt",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "BitBake",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "ChucK",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Clean",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Dhall",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "GAP",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "JSON",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Objective-C++",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Processing",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Red",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Riot",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Sass",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Smali",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Squirrel",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "SurrealQL",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "YASnippet",
+      "n_contents": 2,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Csound Document",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "DataWeave",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Faust",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Haml",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "IL Assembly",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Inno Setup",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Isabelle",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Kaitai Struct",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Langium",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Lasso",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "LilyPond",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Logos",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "LookML",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "M4",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "MQL4",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "MoonScript",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "NWScript",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "NewLisp",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "OpenEdge ABL",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Power Query",
+      "n_contents": 1,
+      "mean_repo_count": 2.0,
+      "median_repo_count": 2.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 2,
+      "n_reused_contents": 1,
+      "reuse_prevalence": 1.0
+    },
+    {
+      "language": "RUNOFF",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "SVG",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "StringTemplate",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Sway",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Text",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Thrift",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "Tree-sitter Query",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "ZenScript",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    },
+    {
+      "language": "reStructuredText",
+      "n_contents": 1,
+      "mean_repo_count": 1.0,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 1,
+      "n_reused_contents": 0,
+      "reuse_prevalence": 0.0
+    }
+  ],
+  "groups": [
+    {
+      "feature": "median_stars",
+      "bin": "0\u2013<1",
+      "lower_inclusive": 0,
+      "upper_exclusive": 1,
+      "n_contents": 749755,
+      "mean_repo_count": 2.071217931190856,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 4.0,
+      "max_repo_count": 951,
+      "n_reused_contents": 97922,
+      "reuse_prevalence": 0.13060533107481778
+    },
+    {
+      "feature": "median_stars",
+      "bin": "1\u2013<10",
+      "lower_inclusive": 1,
+      "upper_exclusive": 10,
+      "n_contents": 666449,
+      "mean_repo_count": 1.4593374736851583,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 124,
+      "n_reused_contents": 114380,
+      "reuse_prevalence": 0.1716260359007216
+    },
+    {
+      "feature": "median_stars",
+      "bin": "10\u2013<100",
+      "lower_inclusive": 10,
+      "upper_exclusive": 100,
+      "n_contents": 333352,
+      "mean_repo_count": 1.312480501091939,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 3.0,
+      "max_repo_count": 27,
+      "n_reused_contents": 61053,
+      "reuse_prevalence": 0.18314874367035447
+    },
+    {
+      "feature": "median_stars",
+      "bin": "100\u2013<1,000",
+      "lower_inclusive": 100,
+      "upper_exclusive": 1000,
+      "n_contents": 78917,
+      "mean_repo_count": 1.3734176413193608,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 12,
+      "n_reused_contents": 26674,
+      "reuse_prevalence": 0.3380006842632132
+    },
+    {
+      "feature": "median_stars",
+      "bin": "1,000\u2013<10,000",
+      "lower_inclusive": 1000,
+      "upper_exclusive": 10000,
+      "n_contents": 45854,
+      "mean_repo_count": 1.1134252191738998,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 5,
+      "n_reused_contents": 5111,
+      "reuse_prevalence": 0.11146246783268635
+    },
+    {
+      "feature": "median_stars",
+      "bin": "10,000+",
+      "lower_inclusive": 10000,
+      "upper_exclusive": null,
+      "n_contents": 2980,
+      "mean_repo_count": 1.3,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 4,
+      "n_reused_contents": 876,
+      "reuse_prevalence": 0.29395973154362415
+    },
+    {
+      "feature": "median_repo_age_days",
+      "bin": "0\u2013<180d",
+      "lower_inclusive": 0,
+      "upper_exclusive": 180,
+      "n_contents": 1550076,
+      "mean_repo_count": 1.7553861875159669,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 4.0,
+      "max_repo_count": 951,
+      "n_reused_contents": 258401,
+      "reuse_prevalence": 0.1667021487978654
+    },
+    {
+      "feature": "median_repo_age_days",
+      "bin": "180\u2013<365d",
+      "lower_inclusive": 180,
+      "upper_exclusive": 365,
+      "n_contents": 196015,
+      "mean_repo_count": 1.3172308241716195,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 661,
+      "n_reused_contents": 36797,
+      "reuse_prevalence": 0.18772542917633855
+    },
+    {
+      "feature": "median_repo_age_days",
+      "bin": "365\u2013<730d",
+      "lower_inclusive": 365,
+      "upper_exclusive": 730,
+      "n_contents": 51617,
+      "mean_repo_count": 1.1351105256020304,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 54,
+      "n_reused_contents": 4469,
+      "reuse_prevalence": 0.0865800027122847
+    },
+    {
+      "feature": "median_repo_age_days",
+      "bin": "730\u2013<1,460d",
+      "lower_inclusive": 730,
+      "upper_exclusive": 1460,
+      "n_contents": 33991,
+      "mean_repo_count": 1.1661616310199758,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 25,
+      "n_reused_contents": 3857,
+      "reuse_prevalence": 0.11347121296813863
+    },
+    {
+      "feature": "median_repo_age_days",
+      "bin": "1,460\u2013<2,920d",
+      "lower_inclusive": 1460,
+      "upper_exclusive": 2920,
+      "n_contents": 28005,
+      "mean_repo_count": 1.1065524013569006,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 2.0,
+      "max_repo_count": 18,
+      "n_reused_contents": 2248,
+      "reuse_prevalence": 0.08027138011069451
+    },
+    {
+      "feature": "median_repo_age_days",
+      "bin": "2,920d+",
+      "lower_inclusive": 2920,
+      "upper_exclusive": null,
+      "n_contents": 17603,
+      "mean_repo_count": 1.0177242515480316,
+      "median_repo_count": 1.0,
+      "p95_repo_count": 1.0,
+      "max_repo_count": 6,
+      "n_reused_contents": 244,
+      "reuse_prevalence": 0.013861273646537522
+    }
+  ]
+}

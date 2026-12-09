@@ -93,6 +93,29 @@ The script writes two charts, grouped statistics, correlations, a summary, and
 a 20-row feature preview to `analysis/`. Methods, findings, and presentation
 notes are in [analysis/description_analysis.md](analysis/description_analysis.md).
 
+## RQ2 repository characteristics
+
+Member 3's script joins the RQ1 table to repository metadata and aggregates
+stars, primary language, and repository age across every repository holding a
+content:
+
+```sh
+.venv/bin/python scripts/analyze_repositories.py
+```
+
+The complete feature table is
+`processed/rq2_repository_features.parquet`, one row per `content_hash` with
+the same content coverage as RQ1. The script writes three charts, star and age
+bin statistics, per-language statistics, correlations, a summary, an audit, and
+a 20-row preview to `analysis/`.
+
+Because a reused content sits in many repositories and the data cannot say
+which one created it, median stars and median age are the primary aggregates
+and the maxima are reported only as a sensitivity check: a maximum rises with
+repository count by construction. Repository age uses a fixed reference date
+taken from the data, not the run date. Methods, findings, and limitations are
+in [analysis/repository_analysis.md](analysis/repository_analysis.md).
+
 Focused measurement checks can be run with:
 
 ```sh
