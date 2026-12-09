@@ -17,9 +17,9 @@ content–repository pairs, 1,877,981 unique contents.
 
 Median stars across a content's repositories has a weak positive association
 with repository count (Spearman rho = 0.0995, average ranks for ties). Most of
-that is an artifact: permuting stars across repositories, which keeps every
-repository count and the whole star distribution but destroys the link to the
-content, still gives rho = 0.0633. The binned relationship is also not
+that is an artifact: permuting stars across the content–repository rows, which
+keeps every repository count and the whole star distribution but destroys each
+content's link to its own repositories' stars, still gives rho = 0.0633. The binned relationship is also not
 monotonic, so popularity should not be described as uniformly raising reuse.
 
 | Median stars | Contents | Mean repositories | Reused in 2+ repositories |
@@ -31,10 +31,10 @@ monotonic, so popularity should not be described as uniformly raising reuse.
 | 1,000–<10,000 | 45,854 | 1.1134 | 11.15% |
 | 10,000+ | 2,980 | 1.3000 | 29.40% |
 
-Prevalence peaks in the 100–<1,000 band and falls sharply above it, while the
-zero-star band holds both the lowest prevalence and the highest mean
-repository count (2.0712) and the single most-copied content (951
-repositories). Prevalence and mean count answer different questions about a
+Prevalence peaks in the 100–<1,000 band at 33.80% and falls sharply above it;
+the lowest prevalence, 11.15%, is in the 1,000–<10,000 band. The zero-star
+band pairs a low 13.06% prevalence with the highest mean repository count
+(2.0712) and the single most-copied content, at 951 repositories. Prevalence and mean count answer different questions about a
 skewed distribution and must not be conflated. Median stars over all contents
 is 1, the 90th percentile is 43, and the 99th is 1,332, so the three
 right-hand bands are small and their percentages move easily.
@@ -66,7 +66,7 @@ than copied material.
 The modal language is the one held by the most of a content's repositories,
 with an alphabetical tie-break so reruns agree. `none` is GitHub's own "no
 primary language detected" and is kept as its own category, not as missing.
-291 distinct modal languages appear; the ten largest cover 1,745,584 contents
+291 distinct modal languages appear; the ten largest cover 1,744,910 contents
 and the remaining 281 cover 132,397.
 
 | Modal language | Contents | Mean repositories | Reused in 2+ repositories |
@@ -119,8 +119,9 @@ the low population median, while single-repository contents keep the full
 heavy tail. The observed value is still clearly below the null in both reused
 scopes, and the gap is widest for multi-owner contents (−0.5093 against
 −0.2547), so some genuine negative association remains. It is about half the
-size the raw number suggests. Median age almost certainly carries the same
-artifact; no null was computed for it.
+size the raw number suggests. Median age is an aggregate of the same kind and may
+carry the same artifact, but no null was computed for it, so that is
+untested.
 
 **The maximum aggregates are inflated the same way, more strongly.** Drawing
 more repositories raises the expected maximum of any repository property, so
