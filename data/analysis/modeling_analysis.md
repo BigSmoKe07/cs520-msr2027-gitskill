@@ -240,6 +240,7 @@ re-hashes the three input tables afterwards and fails if any changed.
 
 | File | Contents |
 | --- | --- |
+| `modeling_combined_preview.csv` | First 20 rows of the combined feature table |
 | `modeling_coefficients.csv` | Every term of every model, with IRR, CI, z, p |
 | `modeling_correlations.csv` | Spearman rho per feature and scope |
 | `modeling_categorical.csv` | Unadjusted group statistics |
@@ -249,6 +250,12 @@ re-hashes the three input tables afterwards and fails if any changed.
 | `modeling_overdispersion.png` | Variance against mean, observed, Poisson, negative binomial |
 | `modeling_summary.json` | Headline metrics and robustness summary |
 | `modeling_audit.json` | Every validation result, input hash, and scaling constant |
+
+The join itself is kept as `data/processed/rq2_combined_features.parquet`
+(ignored by Git, hash recorded in `modeling_audit.json`): one row per content
+with all three members' features and an `in_model_sample` flag marking the
+1,480,032 rows fitted here. Anyone extending this analysis can read that table
+instead of repeating the three-way join.
 
 ## Reproduce
 

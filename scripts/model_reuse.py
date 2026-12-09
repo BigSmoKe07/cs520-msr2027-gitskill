@@ -228,6 +228,23 @@ def main():
         count(*) FILTER(WHERE median_stars IS NULL) AS no_repository_metadata,
         count(*) FILTER(WHERE modal_language IS NULL) AS no_language,
         count(*) FILTER(WHERE NOT ({MAIN_SAMPLE})) AS excluded_total FROM combined''')
+    # The joined table all three members' features land in, so it can be reused
+    # without repeating the join. `in_model_sample` marks the rows fitted below.
+    combined_path = processed / 'rq2_combined_features.parquet'
+    in_sample = scalar(f'SELECT count(*) FROM combined WHERE {MAIN_SAMPLE}')
+    c.sql(f'''SELECT *, ({MAIN_SAMPLE}) AS in_model_sample
+        FROM combined ORDER BY content_hash''').write_parquet(str(combined_path), compression='zstd')
+    c.read_parquet(str(combined_path)).create_view('saved_combined')
+    require(scalar('SELECT count(*) FROM saved_combined') == n
+            and scalar('SELECT count(*) FROM saved_combined WHERE in_model_sample') == in_sample
+            and scalar('''SELECT count(*) FROM (
+                SELECT content_hash FROM saved_combined EXCEPT SELECT content_hash FROM combined)''') == 0,
+            'Combined table round-trip mismatch.')
+    c.sql('SELECT * FROM saved_combined ORDER BY content_hash LIMIT 20').write_csv(
+        str(out / 'modeling_combined_preview.csv'), header=True)
+    combined_output = dict(path=str(combined_path.relative_to(ROOT)),
+                           sha256=file_hash(combined_path), rows=n, in_model_sample=in_sample)
+
     frame = c.execute(f'''SELECT repo_count - 1 AS repo_extra, owner_count - 1 AS owner_extra,
         repo_count, {", ".join(CONTINUOUS + BINARY)}, flesch_reading_ease, modal_language
         FROM combined WHERE {MAIN_SAMPLE} ORDER BY content_hash''').df()
@@ -403,6 +420,7 @@ def main():
     preserved = {name: file_hash(ROOT / name) for name in inputs}
     require(preserved == inputs, 'A feature table changed during this run.')
     audit = dict(status='passed', input_feature_tables=preserved,
+        output_combined_table=combined_output,
         row_counts=counts, join_cardinality='passed', reuse_counts_agree='passed',
         design_matrix_full_rank='passed', poisson_converged=True,
         negative_binomial_converged=True,

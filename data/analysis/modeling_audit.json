@@ -3,7 +3,13 @@
   "input_feature_tables": {
     "data/processed/rq2_description_features.parquet": "e8f93e4896f591335001b8104e424a8043b89bd210b7950ab2844c3e78cda494",
     "data/processed/rq2_structure_features.parquet": "93bf749611e599a9fbcfc76f58a611cc57a7f581af904bce456cae3e147f33e5",
-    "data/processed/rq2_repository_features.parquet": "9819d9cc31f7507d9174b220b9432cfb51a70212eb01f7801eda9f944e867676"
+    "data/processed/rq2_repository_features.parquet": "dee340a3ace3bf58269f26a534671171dc1fa78a8ec94da66672f3fba7468eb0"
+  },
+  "output_combined_table": {
+    "path": "data/processed/rq2_combined_features.parquet",
+    "sha256": "7b3c7184ed36b268d153fcc3df068be9d70de102a33eeea5089f1c92db814c13",
+    "rows": 1877981,
+    "in_model_sample": 1480032
   },
   "row_counts": {
     "description": 1877981,
@@ -124,99 +130,99 @@
       "feature": "description_words",
       "scope": "all_available",
       "n_contents": 1648761,
-      "spearman_repo_count": -0.01854934120422415,
-      "spearman_owner_count": -0.009384353725269742
+      "spearman_repo_count": -0.018549341204227836,
+      "spearman_owner_count": -0.0093843537252711
     },
     {
       "feature": "description_words",
       "scope": "model_sample",
       "n_contents": 1480032,
-      "spearman_repo_count": -0.020223443239311623,
-      "spearman_owner_count": -0.012022351258273972
+      "spearman_repo_count": -0.02022344323931617,
+      "spearman_owner_count": -0.01202235125828123
     },
     {
       "feature": "description_chars",
       "scope": "all_available",
       "n_contents": 1648761,
-      "spearman_repo_count": -0.006906405870200485,
-      "spearman_owner_count": 0.0023327619301115442
+      "spearman_repo_count": -0.006906405870203395,
+      "spearman_owner_count": 0.0023327619301084152
     },
     {
       "feature": "description_chars",
       "scope": "model_sample",
       "n_contents": 1480032,
-      "spearman_repo_count": -0.005975989424608076,
-      "spearman_owner_count": 0.002130123925999149
+      "spearman_repo_count": -0.0059759894246077935,
+      "spearman_owner_count": 0.0021301239259993005
     },
     {
       "feature": "flesch_reading_ease",
       "scope": "all_available",
       "n_contents": 1502717,
-      "spearman_repo_count": -0.06262978009354758,
-      "spearman_owner_count": -0.06184926242985438
+      "spearman_repo_count": -0.06262978009354912,
+      "spearman_owner_count": -0.06184926242985336
     },
     {
       "feature": "flesch_reading_ease",
       "scope": "model_sample",
       "n_contents": 1348336,
-      "spearman_repo_count": -0.06893116656422121,
-      "spearman_owner_count": -0.06738595700950019
+      "spearman_repo_count": -0.06893116656422114,
+      "spearman_owner_count": -0.06738595700949945
     },
     {
       "feature": "body_chars",
       "scope": "all_available",
       "n_contents": 1877981,
-      "spearman_repo_count": 0.045809475438980375,
-      "spearman_owner_count": 0.07504627905314669
+      "spearman_repo_count": 0.04580947543898402,
+      "spearman_owner_count": 0.07504627905314738
     },
     {
       "feature": "body_chars",
       "scope": "model_sample",
       "n_contents": 1480032,
-      "spearman_repo_count": 0.07129283340180777,
-      "spearman_owner_count": 0.07871310854740916
+      "spearman_repo_count": 0.07129283340180065,
+      "spearman_owner_count": 0.07871310854740102
     },
     {
       "feature": "median_stars",
       "scope": "all_available",
       "n_contents": 1877307,
-      "spearman_repo_count": 0.09947047986903897,
-      "spearman_owner_count": 0.10740645966239479
+      "spearman_repo_count": 0.0994704798690651,
+      "spearman_owner_count": 0.1074064596624319
     },
     {
       "feature": "median_stars",
       "scope": "model_sample",
       "n_contents": 1480032,
-      "spearman_repo_count": 0.08224537700684308,
-      "spearman_owner_count": 0.11668071617941687
+      "spearman_repo_count": 0.08224537700683522,
+      "spearman_owner_count": 0.11668071617940841
     },
     {
       "feature": "max_stars",
       "scope": "all_available",
       "n_contents": 1877307,
-      "spearman_repo_count": 0.3338615372856423,
-      "spearman_owner_count": 0.3573849351349365
+      "spearman_repo_count": 0.33386153728564466,
+      "spearman_owner_count": 0.35738493513494746
     },
     {
       "feature": "max_stars",
       "scope": "model_sample",
       "n_contents": 1480032,
-      "spearman_repo_count": 0.33947726442392123,
-      "spearman_owner_count": 0.38169495988012114
+      "spearman_repo_count": 0.3394772644239212,
+      "spearman_owner_count": 0.3816949598801238
     },
     {
       "feature": "median_repo_age_days",
       "scope": "all_available",
       "n_contents": 1877307,
-      "spearman_repo_count": 0.08001267034266159,
-      "spearman_owner_count": 0.04009176933259314
+      "spearman_repo_count": 0.08001267034265429,
+      "spearman_owner_count": 0.04009176933258431
     },
     {
       "feature": "median_repo_age_days",
       "scope": "model_sample",
       "n_contents": 1480032,
-      "spearman_repo_count": 0.0430665608101098,
-      "spearman_owner_count": 0.047573038905492825
+      "spearman_repo_count": 0.043066560810106416,
+      "spearman_owner_count": 0.04757303890548989
     }
   ],
   "categorical": [

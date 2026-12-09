@@ -153,6 +153,12 @@ repositories that define the outcome, a skill-features-only model is fitted
 alongside the full one. Results, robustness checks, and limitations are in
 [analysis/modeling_analysis.md](analysis/modeling_analysis.md).
 
+The script also writes the joined table it fits,
+`processed/rq2_combined_features.parquet` (ignored by Git), with every
+description, structure, and repository feature on one row per content and an
+`in_model_sample` flag. Use it instead of repeating the three-way join; its
+hash is recorded in `analysis/modeling_audit.json`.
+
 Focused measurement checks can be run with:
 
 ```sh
