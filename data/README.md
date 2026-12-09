@@ -7,7 +7,6 @@ Run commands from the project root. [processed/README.md](processed/README.md)
 shows the `.venv` setup.
 
 ## Raw tables
-
 RQ1 needs two tables, 6,468,877,464 bytes (6.47 GB) in all, kept out of Git:
 
 ```text
@@ -30,7 +29,6 @@ file fails the check.
 [schema_report.json](schema_report.json) has the full schemas and counts.
 
 ## RQ1 table
-
 `scripts/build_reuse_table.py` writes `processed/rq1_skill_repository_owners.parquet`
 (kept out of Git): one row per distinct content–repository pair, with string
 columns `content_hash`, `repository_id`, and `owner_id`. Every occurrence counts,
@@ -49,7 +47,6 @@ duckdb.read_parquet('data/processed/rq1_skill_repository_owners.parquet').limit(
 ```
 
 ## Reuse prevalence
-
 `scripts/analyze_reuse_prevalence.py` reads the RQ1 table, or else the legacy
 `processed/skill_repositories.parquet` or `cleaned/skill_repositories.csv`, and
 writes to `analysis/`:
@@ -72,12 +69,10 @@ resources are missed. Repository counts do not identify authors. The input
 keeps forks and files with invalid front matter.
 
 ## Concentration and qualitative analysis
-
 See [analysis/concentration.md](analysis/concentration.md) and
 [analysis/qualitative_analysis.md](analysis/qualitative_analysis.md).
 
 ## RQ2 description analysis
-
 Member 1's script extracts description word and character counts and estimated
 Flesch Reading Ease, then compares them with repository and owner reuse counts:
 
@@ -93,8 +88,26 @@ The script writes two charts, grouped statistics, correlations, a summary, and
 a 20-row feature preview to `analysis/`. Methods, findings, and presentation
 notes are in [analysis/description_analysis.md](analysis/description_analysis.md).
 
-## RQ2 repository characteristics
+## RQ2 skill structure analysis
+Member 2's `scripts/analyze_structure.py` requires all 31 raw artifacts shards,
+the existing `analysis/reuse_by_content.csv`, and
+`processed/rq1_skill_repository_owners.parquet`. The last file is checked for
+changes, not used to recalculate Q1. Install `requirements.txt`, then run:
 
+```sh
+.venv/bin/python scripts/analyze_structure.py
+```
+
+The full content-level handoff is `processed/rq2_structure_features.parquet`
+(ignored by Git). Small `analysis/structure_*` tables, figures, summary and audit
+records accompany [analysis/structure_analysis.md](analysis/structure_analysis.md),
+which includes input acquisition and reproduction steps, a typed feature
+dictionary with NULL counts, join instructions, results and final-report text.
+Main resource comparisons exclude missing flags and truncated compositions;
+missing flags are never treated as absence. Including truncated compositions
+reverses the scripts prevalence contrast, so report the sensitivity results.
+
+## RQ2 repository characteristics
 Member 3's script joins the RQ1 table to repository metadata and aggregates
 stars, primary language, and repository age across every repository holding a
 content:
@@ -117,7 +130,6 @@ taken from the data, not the run date. Methods, findings, and limitations are
 in [analysis/repository_analysis.md](analysis/repository_analysis.md).
 
 ## RQ2 statistical modelling
-
 Member 4's script combines the three RQ2 feature tables, reports Spearman
 correlations, and fits negative binomial regressions:
 
@@ -146,23 +158,3 @@ Focused measurement checks can be run with:
 ```sh
 .venv/bin/python -m unittest discover -s tests -v
 ```
-
-## RQ2 skill structure analysis
-
-Member 2's `scripts/analyze_structure.py` requires all 31 raw artifacts shards,
-the existing `analysis/reuse_by_content.csv`, and
-`processed/rq1_skill_repository_owners.parquet`. The last file is checked for
-changes, not used to recalculate Q1. Install `requirements.txt`, then run:
-
-```sh
-.venv/bin/python scripts/analyze_structure.py
-```
-
-The full content-level handoff is `processed/rq2_structure_features.parquet`
-(ignored by Git). Small `analysis/structure_*` tables, figures, summary and audit
-records accompany [analysis/structure_analysis.md](analysis/structure_analysis.md),
-which includes input acquisition and reproduction steps, a typed feature
-dictionary with NULL counts, join instructions, results and final-report text.
-Main resource comparisons exclude missing flags and truncated compositions;
-missing flags are never treated as absence. Including truncated compositions
-reverses the scripts prevalence contrast, so report the sensitivity results.
