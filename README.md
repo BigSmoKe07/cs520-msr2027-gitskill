@@ -54,13 +54,18 @@ contents, using only skill-level properties:
 Ranges span the five models fitted. The data is overdispersed about forty to
 one, so a Poisson model is not usable.
 
-**Repository properties are not reported as findings.** A content in N
-repositories has its repository features aggregated over those same N
-repositories, so the association is partly mechanical. Permuting stars across
-content–repository rows, which keeps every repository count and the whole star
-distribution, still reproduces about two thirds of the observed star
-association. Stars, repository age, and primary language are reported with that
-caveat rather than ranked against the skill-level terms.
+**Repository properties are reported separately, because they are coupled to
+the outcome.** A content in N repositories has its repository features
+aggregated over those same N repositories, so part of the association is
+mechanical. Permutation nulls say how much. For stars it is most of it: shuffling
+stars across content–repository rows, which keeps every repository count and the
+whole star distribution, still reproduces about two thirds of the observed
+association. For repository age it is only about a fifth, so age survives as a
+real effect — older repositories hold less-copied skills, and the oldest band is
+reused at 1.39% against 16.67% for the youngest. Primary language has no null
+and stays a caveat: skills in HTML repositories are reused at 46.1%, against
+4.8% in Shell ones, which most likely separates kinds of repository rather than
+kinds of skill.
 
 Full methods, sensitivity analyses, and limitations are in each member's
 analysis document.
