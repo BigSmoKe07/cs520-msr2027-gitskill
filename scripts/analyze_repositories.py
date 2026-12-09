@@ -328,6 +328,18 @@ def main():
         count(*) FILTER(WHERE t.modal_language_tied AND f.repo_count >= 2) AS tied_reused,
         count(*) FILTER(WHERE f.repo_count >= 2) AS reused
         FROM features f JOIN language_ties t USING(content_hash)''')[0].values()
+    tied_share = tied_reused / reused_with_language
+    # The null is tied even more often, so it cannot correct the bias it shares.
+    null_tied_share = rows('''WITH counted AS (
+            SELECT content_hash, shuffled_language, count(*) AS n
+            FROM shuffled_rows WHERE shuffled_language IS NOT NULL GROUP BY 1, 2),
+        marked AS (
+            SELECT content_hash, n, max(n) OVER(PARTITION BY content_hash) AS top_n FROM counted),
+        tops AS (
+            SELECT content_hash, count(*) FILTER(WHERE n = top_n) > 1 AS tied
+            FROM marked GROUP BY content_hash)
+        SELECT avg((t.tied)::INTEGER) FILTER(WHERE f.repo_count >= 2) AS null_tied_share
+        FROM tops t JOIN features f USING(content_hash)''')[0]['null_tied_share']
     # The null takes the mode the same way, so it inherits the same tie-break.
     languages = rows(f'''WITH observed AS (
             SELECT modal_language AS language, {GROUP_STATS}
@@ -367,20 +379,20 @@ def main():
     ax.set_title(f'Reuse by modal repository language (top {len(top)} by content count)')
     ax.grid(axis='x', alpha=.2)
     ax.set_axisbelow(True)
-    ax.legend(loc='lower right', fontsize=9)
+    ax.legend(loc='lower right', fontsize=8, framealpha=.9)
     for i, height, null in zip(positions, heights, nulls):
         ax.annotate(f'{height:.1f}%', (height, i + .2), xytext=(4, 0),
                     textcoords='offset points', va='center', fontsize=9)
         ax.annotate(f'{null:.1f}%', (null, i - .2), xytext=(4, 0),
                     textcoords='offset points', va='center', fontsize=8, color='#555555')
     ax.set_xlim(0, max(heights + nulls) * 1.14)
-    fig.text(.5, .015, "'none' means GitHub detected no primary language. One observation per unique "
-                       'content; the modal language is the most common one across its repositories. '
-                       f'The alphabetical tie-break decides it for {tied_reused:,} reused contents '
-                       f'({tied_reused / reused_with_language:.1%}), so the two bars disagree and the '
-                       'language comparison is reported as unusable, not as a finding.',
-             ha='center', fontsize=8)
-    fig.tight_layout(rect=(0, .045, 1, 1))
+    fig.text(.5, .02, '\n'.join([
+        "'none' means GitHub detected no primary language. One observation per unique content.",
+        'The modal language is the most common one across a content\'s repositories, and is decided',
+        f'alphabetically when two are level, as it is for {tied_reused:,} reused contents ({tied_share:.1%}).',
+        'These bars are a diagnostic of that bias, not a finding about languages.']),
+             ha='center', va='bottom', fontsize=8, linespacing=1.5)
+    fig.tight_layout(rect=(0, .145, 1, 1))
     fig.savefig(out / 'repository_language_reuse.png', dpi=180)
     plt.close(fig)
 
@@ -396,7 +408,8 @@ def main():
         distinct_modal_languages=len(named),
         modal_language_tied_contents=tied,
         modal_language_tied_reused_contents=tied_reused,
-        modal_language_tied_share_of_reused=tied_reused / reused_with_language,
+        modal_language_tied_share_of_reused=tied_share,
+        modal_language_null_tied_share_of_reused=null_tied_share,
         top_language_prevalence_spread=spread('reuse_prevalence'),
         top_language_untied_prevalence_spread=spread('untied_reuse_prevalence'),
         top_language_null_prevalence_spread=spread('null_reuse_prevalence'),

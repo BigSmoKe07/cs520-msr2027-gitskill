@@ -94,9 +94,12 @@ ties, and `C#`, `Go` and `HTML` are among the earliest of the common ones.
 Restricting to contents with one strictly most common language cuts the spread
 across these ten from 41.36 points to 14.07, and HTML falls from 46.12% to
 12.90%. The earlier claim that HTML repositories reuse skills about ten times
-as often as Shell ones was mostly the tie-break and is withdrawn. The null
-column is no help here, because it takes the mode the same way and inherits the
-same bias, more strongly: 55.49% of its reused contents are tied.
+as often as Shell ones is withdrawn: the contrast depends on the tie-break,
+which is the measure's own artifact. It does not vanish, since HTML still leads
+Shell about six to one on untied contents, but these two columns disagree too
+much for either to carry a number. The null column is no help, because it takes
+the mode the same way and inherits the same bias more strongly: 55.37% of its
+reused contents are tied.
 
 The untied column is not a corrected result either. Ties occur only among
 reused contents, so dropping them removes 42.16% of exactly the contents the
