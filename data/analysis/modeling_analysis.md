@@ -123,11 +123,14 @@ has standard errors, z, and p for every term in every model.
 should not be headlined. Member 3's permutation null shows that aggregating a
 heavy-tailed variable over N repositories produces much of the star
 association on its own. Median age was given the same null and behaves
-differently: only about a fifth of its association is mechanical, so
-`log_median_repo_age_days` at 1.036 is largely interpretable, though it is a
-small effect either way. The modal language is a mode rather than a median and
-has no null, so its coefficients stay a reason for caution rather than a
-result.
+differently: it accounts for about a third of the all-contents rank association
+and a fifth of the reused-only one, so age is much less contaminated than stars.
+That null was run on Spearman rho, not on this model's coefficient, so it is
+grounds for treating `log_median_repo_age_days` as less suspect, not for calling
+it clean; at 1.036 it is a small effect either way, and Member 3 reports that
+its sign changes with the measure. The modal language is a mode rather than a
+median and has no null at all, so its coefficients stay a reason for caution
+rather than a result.
 
 ### Readability
 
