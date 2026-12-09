@@ -68,13 +68,17 @@ artifact. Its sign, though, depends on the measure: positive by rank over all
 contents (+0.080), negative by rank among reused contents (−0.226), marginally
 positive in the adjusted model (IRR 1.036), while the oldest repositories have
 the lowest chance of any reuse at all, 1.39% against 16.67% for the youngest.
-Report the measure with the number. Primary language gets the same treatment,
-and the null reproduces about half the spread across the top ten languages
-(22.1 points against 41.4) without reproducing the order. HTML is the one
-language far above its own null, at 46.1% against 23.1%; Shell's 4.8% is below
-its null of 7.5%, so it is genuinely low. Language is a property of the
-repository rather than of the skill, so even the part the null cannot explain
-most likely separates kinds of repository.
+Report the measure with the number.
+
+**Primary language is reported as unusable, not as a finding.** A content in two
+repositories with different languages has no majority, and an alphabetical
+tie-break decides its mode; that settles 42.2% of all reused contents. Among
+contents with one strictly most common language the spread across the top ten
+falls from 41.4 points to 14.1, and HTML from 46.1% to 12.9%, so the
+HTML-against-Shell contrast was mostly the tie-break. The permutation null
+inherits the same bias and cannot separate the two. Measuring this properly
+needs a different definition of a skill's language, which this analysis does not
+have.
 
 Full methods, sensitivity analyses, and limitations are in each member's
 analysis document.
