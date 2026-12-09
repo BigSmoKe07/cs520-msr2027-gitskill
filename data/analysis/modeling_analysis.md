@@ -115,9 +115,15 @@ reference files keep a clear one in every model fitted.
 | `language_none` | 0.131 | 0.127–0.134 |
 | `language_Shell` | 0.097 | 0.094–0.100 |
 
-Languages are against Python, the largest category. Every other language has a
-lower expected count; Shell is a tenth of Python's. `modeling_coefficients.csv`
-has standard errors, z, and p for every term in every model.
+Languages are against Python, the largest category, and every other language
+carries a lower expected count. Read none of them as an effect of a language:
+Member 3 reports that an alphabetical tie-break decides the modal language for
+42.16% of reused contents, and a tie can only arise in a reused content, so
+these dummies are assigned partly by the outcome they are regressed on. They
+are left in because dropping a term that correlates with the others would move
+the rest; the model to read for the skill-level terms is the skill-only one,
+which has no language term at all. `modeling_coefficients.csv` has standard
+errors, z, and p for every term in every model.
 
 `log_median_stars` at 0.643 is the largest coefficient in the full model, but it
 should not be headlined. Member 3's permutation null shows that aggregating a
@@ -131,9 +137,9 @@ it clean; at 1.036 it is a small effect either way, and Member 3 reports that
 its sign changes with the measure. The modal language is worse than coupled:
 Member 3 reports that an alphabetical tie-break decides it for 42.16% of reused
 contents, because a content in two repositories with two languages has no
-majority. The language terms in these models are therefore controls that keep
-the other coefficients comparable, and none of them should be read as an effect
-of a language.
+majority, and only a reused content can tie. The language terms are therefore
+tied to the outcome and carry no interpretation; the skill-only model, which
+omits them, is the one to read.
 
 ### Readability
 

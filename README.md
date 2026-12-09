@@ -74,11 +74,12 @@ Report the measure with the number.
 repositories with different languages has no majority, and an alphabetical
 tie-break decides its mode; that settles 42.2% of all reused contents. Among
 contents with one strictly most common language the spread across the top ten
-falls from 41.4 points to 14.1, and HTML from 46.1% to 12.9%, so the
-HTML-against-Shell contrast was mostly the tie-break. The permutation null
-inherits the same bias and cannot separate the two. Measuring this properly
-needs a different definition of a skill's language, which this analysis does not
-have.
+falls from 41.4 points to 14.1 and HTML from 46.1% to 12.9%, so the
+HTML-against-Shell contrast depends on the tie-break rather than standing apart
+from it. HTML still leads Shell about six to one on those contents, but the two
+columns disagree too much for either to carry a number, and the permutation null
+inherits the same bias. Measuring this properly needs a different definition of
+a skill's language, which this analysis does not have.
 
 Full methods, sensitivity analyses, and limitations are in each member's
 analysis document.
