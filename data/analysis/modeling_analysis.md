@@ -122,9 +122,12 @@ has standard errors, z, and p for every term in every model.
 `log_median_stars` at 0.643 is the largest coefficient in the full model, but it
 should not be headlined. Member 3's permutation null shows that aggregating a
 heavy-tailed variable over N repositories produces much of the star
-association on its own. Median age and the modal language are aggregates of the
-same kind and may be coupled to the outcome in the same way, but neither was
-tested with a null, so that is a reason for caution rather than a result.
+association on its own. Median age was given the same null and behaves
+differently: only about a fifth of its association is mechanical, so
+`log_median_repo_age_days` at 1.036 is largely interpretable, though it is a
+small effect either way. The modal language is a mode rather than a median and
+has no null, so its coefficients stay a reason for caution rather than a
+result.
 
 ### Readability
 
