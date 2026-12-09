@@ -1,0 +1,188 @@
+# RQ2: Repository characteristics and reuse
+
+Research question: are skills originating from popular, older, or particular
+types of repositories more widely reused?
+
+A reused content appears in many repositories, and nothing in the data says
+which repository created it. Every repository feature here is therefore an
+aggregate over all repositories holding the content, never a property of one
+assumed source.
+
+## Findings
+
+Full checksum-verified snapshot: 282,200 repositories, 3,127,142 distinct
+content–repository pairs, 1,877,981 unique contents.
+
+### Experiment 1: repository popularity
+
+Median stars across a content's repositories has a weak positive association
+with repository count (Spearman rho = 0.0995, average ranks for ties). The
+binned relationship is not monotonic, so popularity should not be described as
+uniformly raising reuse.
+
+| Median stars | Contents | Mean repositories | Reused in 2+ repositories |
+| --- | ---: | ---: | ---: |
+| 0–<1 | 749,755 | 2.0712 | 13.06% |
+| 1–<10 | 666,449 | 1.4593 | 17.16% |
+| 10–<100 | 333,352 | 1.3125 | 18.31% |
+| 100–<1,000 | 78,917 | 1.3734 | 33.80% |
+| 1,000–<10,000 | 45,854 | 1.1134 | 11.15% |
+| 10,000+ | 2,980 | 1.3000 | 29.40% |
+
+Prevalence peaks in the 100–<1,000 band and falls sharply above it, while the
+zero-star band holds both the lowest prevalence and the highest mean
+repository count (2.0712) and the single most-copied content (951
+repositories). Prevalence and mean count answer different questions about a
+skewed distribution and must not be conflated. Median stars over all contents
+is 1, the 90th percentile is 43, and the 99th is 1,332, so the three
+right-hand bands are small and their percentages move easily.
+
+### Experiment 2: repository age
+
+Age is measured in days from `created_at` to a fixed reference date drawn from
+the data, 2026-07-21 08:49:38, the latest parsable `pushed_at` in the
+repository table. Using a date from the data rather than the run date keeps
+the numbers reproducible. Median age has a weak positive association with
+repository count overall (rho = 0.0800).
+
+| Median repository age | Contents | Mean repositories | Reused in 2+ repositories |
+| --- | ---: | ---: | ---: |
+| 0–<180 days | 1,550,076 | 1.7554 | 16.67% |
+| 180–<365 days | 196,015 | 1.3172 | 18.77% |
+| 365–<730 days | 51,617 | 1.1351 | 8.66% |
+| 730–<1,460 days | 33,991 | 1.1662 | 11.35% |
+| 1,460–<2,920 days | 28,005 | 1.1066 | 8.03% |
+| 2,920+ days | 17,603 | 1.0177 | 1.39% |
+
+Reuse is concentrated in young repositories: 82.5% of contents sit in the
+youngest band, and the oldest band is reused in 1.39% of cases. Skills are a
+recent artifact type, so old repositories mostly hold one-off additions rather
+than copied material.
+
+### Experiment 3: primary language
+
+The modal language is the one held by the most of a content's repositories,
+with an alphabetical tie-break so reruns agree. `none` is GitHub's own "no
+primary language detected" and is kept as its own category, not as missing.
+291 distinct modal languages appear; the ten largest cover 1,745,584 contents
+and the remaining 281 cover 132,397.
+
+| Modal language | Contents | Mean repositories | Reused in 2+ repositories |
+| --- | ---: | ---: | ---: |
+| HTML | 173,949 | 1.6288 | 46.12% |
+| C# | 26,546 | 1.6402 | 23.75% |
+| Python | 719,068 | 2.1085 | 16.83% |
+| JavaScript | 154,934 | 1.4707 | 15.47% |
+| Go | 34,655 | 1.2769 | 14.48% |
+| TypeScript | 314,032 | 1.5260 | 10.94% |
+| PowerShell | 14,748 | 1.1654 | 8.62% |
+| Rust | 34,051 | 1.1782 | 7.14% |
+| none | 145,249 | 1.0989 | 5.64% |
+| Shell | 127,678 | 1.1119 | 4.76% |
+
+HTML repositories stand out at 46.12%, roughly ten times the Shell rate.
+Language is a property of the repository, not of the skill, so this most
+likely separates kinds of repositories, such as documentation or catalogue
+sites, rather than kinds of skills. Full statistics for all 291 languages,
+including medians, P95, and maxima, are in `repository_languages.csv`.
+
+### Sensitivity: the reversal inside reused contents
+
+| Feature | All contents | Reused only | Multi-owner only | Excluding above P99 reuse | No known forks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| median_stars | 0.0995 | −0.3929 | −0.5093 | 0.1272 | 0.0995 |
+| max_stars | 0.3339 | 0.2948 | 0.2384 | 0.3107 | 0.3339 |
+| median_repo_age_days | 0.0800 | −0.2256 | −0.1696 | 0.0910 | 0.0800 |
+| max_repo_age_days | 0.3162 | 0.3242 | 0.3624 | 0.2938 | 0.3162 |
+
+Spearman rho against repository count; `repository_correlations.csv` also has
+the owner-count column and the exact n per cell.
+
+Median stars flips from +0.0995 over all contents to −0.3929 among reused
+contents and −0.5093 among contents in two or more owner accounts. The sign
+depends entirely on the sample. Being in a starred repository at all goes with
+being copied, but among contents that are already copied, the heavily copied
+ones sit in **less** popular repositories: widely copied material spreads into
+many small repositories, which drags the median down. Median age behaves the
+same way, +0.0800 against −0.2256. Any single number for "stars and reuse" is
+therefore misleading without its sample, and Member 4's model should carry
+this reversal.
+
+**The maximum aggregates are inflated by construction.** Drawing more
+repositories raises the expected maximum of any repository property, so
+`max_stars` (+0.3339) and `max_repo_age_days` (+0.3162) correlate with
+repository count partly because repository count is their sample size. They
+are reported as a sensitivity check only, never as the headline, and should
+not be read as evidence that popular or old repositories drive reuse.
+
+Forks are effectively absent: 3 of 282,200 repositories are forks, touching
+6 contents, so the `no_known_forks` scope changes nothing beyond the fifth
+decimal. The fork robustness check promised in the project overview has no
+material effect on this dataset.
+
+## Aggregation method
+
+| Decision | Choice |
+| --- | --- |
+| Unit of analysis | One row per `content_hash` |
+| Repository set | Every repository holding the content, from the Q1 table |
+| Popularity | `median_stars` primary; `max_stars`, `min_stars` as sensitivity |
+| Age | `median_repo_age_days` primary; `max_repo_age_days` as sensitivity |
+| Reference date | Fixed `max(pushed_at)` from the data, recorded in the audit |
+| Language | Modal language, alphabetical tie-break, `none` kept as a category |
+| Forks | `fork_repo_count` and `nonfork_repo_count` kept separately |
+| Missing metadata | Excluded from aggregates, never read as zero |
+
+## Data processing
+
+- Verify the repository source size and SHA-256 against
+  `data/download_manifest.json` before reading it.
+- Join `data/processed/rq1_skill_repository_owners.parquet` to the repository
+  table on `repository_id = full_name`; require an unchanged row count and no
+  unmatched occurrence.
+- Recompute `repo_count` and `owner_count` and require them to equal Q1's
+  `reuse_by_content.csv` row for row. The run also re-hashes both Q1 inputs
+  afterwards and fails if either changed.
+- `created_at` and `pushed_at` are stored as text upstream; parse with
+  `try_cast` and fail on any value that will not parse. None do.
+- `metadata_fetched` is 1 for every repository, so it does not mark coverage.
+  515 repositories instead carry NULL for every metadata field. They touch
+  4,881 contents, of which 674 have no metadata at all. Those contents keep
+  their reuse counts and get NULL features rather than zeros.
+- Keep every content in the export, singletons included. Scopes are applied
+  only when computing statistics.
+
+## Limitations
+
+- Repository features describe where a content was found, not where it came
+  from. The data cannot identify an original repository or author.
+- The repositories used to build these features are the same repositories that
+  define the outcome, so the two are not independent by construction. This is
+  clearest in the maximum aggregates.
+- Only byte-identical copies are detected; edited copies are invisible.
+- Language is repository-level, not skill-level.
+- These are descriptive, unadjusted associations, not causal effects. Member 4
+  examines them jointly.
+
+## Outputs
+
+| File | Contents |
+| --- | --- |
+| `data/processed/rq2_repository_features.parquet` | Feature table, one row per content (outside Git) |
+| `repository_features_preview.csv` | First 20 rows of that table |
+| `repository_correlations.csv` | Spearman rho per feature and scope |
+| `repository_groups.csv` | Star and age bin statistics |
+| `repository_languages.csv` | Per-language statistics, all 291 |
+| `repository_stars_reuse.png` | Reuse prevalence by median stars |
+| `repository_age_reuse.png` | Reuse prevalence by median repository age |
+| `repository_language_reuse.png` | Reuse prevalence by modal language, top 10 |
+| `repository_summary.json` | Headline metrics |
+| `repository_audit.json` | Every validation result and input hash |
+
+## Reproduce
+
+```sh
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/analyze_repositories.py
+.venv/bin/python -m unittest discover -s tests -v
+```

@@ -1,0 +1,21 @@
+{
+  "data_scope": "full",
+  "repositories": 282200,
+  "content_repository_pairs": 3127142,
+  "unique_contents": 1877981,
+  "reference_date": "2026-07-21 08:49:38",
+  "repositories_without_metadata": 515,
+  "fork_repositories": 3,
+  "contents_missing_all_metadata": 674,
+  "contents_missing_language": 674,
+  "contents_with_incomplete_metadata": 4881,
+  "contents_touching_a_fork": 6,
+  "contents_with_no_detected_language": 145249,
+  "distinct_modal_languages": 291,
+  "median_stars_spearman_repo_count": 0.09947047986904871,
+  "max_stars_spearman_repo_count": 0.333861537285637,
+  "median_age_spearman_repo_count": 0.08001267034265774,
+  "p99_repo_count": 13.0,
+  "feature_table": "data/processed/rq2_repository_features.parquet",
+  "validation_status": "passed"
+}
