@@ -27,6 +27,7 @@ import matplotlib.pyplot as plt
 STAR_BINS = [(0, 1), (1, 10), (10, 100), (100, 1000), (1000, 10000), (10000, None)]
 AGE_BINS = [(0, 180), (180, 365), (365, 730), (730, 1460), (1460, 2920), (2920, None)]
 TOP_LANGUAGES = 10
+SHUFFLE_SEED = 20261209
 # repo_count is constant within single-repository contents, so Spearman is undefined there;
 # multi_owner_only keeps the owner-based reuse definition from the project overview in view.
 SCOPES = {
@@ -182,6 +183,21 @@ def main():
     require(scalar('SELECT count(*) FROM (SELECT content_hash, full_name FROM content_repos GROUP BY ALL HAVING count(*) > 1)') == 0,
             'Duplicate content-repository rows; the Q1 table should already be distinct.')
 
+    # Null model: permute stars across all content-repository rows with a fixed order, so
+    # repository counts and the star distribution are unchanged but the link to the content
+    # is destroyed. Aggregating a heavy-tailed variable over N rows depends on N by itself;
+    # this says how much of the observed star association that alone can produce.
+    c.execute('''CREATE TEMP TABLE numbered AS SELECT content_hash, stars,
+        row_number() OVER(ORDER BY content_hash, full_name) AS rn FROM content_repos''')
+    c.execute(f'''CREATE TEMP TABLE permuted AS SELECT stars AS shuffled_stars,
+        row_number() OVER(ORDER BY hash(rn * 1000003 + {SHUFFLE_SEED}), rn) AS rn FROM numbered''')
+    require(scalar('SELECT count(*) FROM permuted') == scalar('SELECT count(*) FROM numbered')
+            and scalar('SELECT sum(shuffled_stars) FROM permuted') == scalar('SELECT sum(stars) FROM numbered'),
+            'The star permutation changed the data.')
+    c.execute('''CREATE TEMP TABLE shuffled AS SELECT n.content_hash,
+        median(p.shuffled_stars) AS shuffled_median_stars
+        FROM numbered n JOIN permuted p USING(rn) GROUP BY n.content_hash''')
+
     # Modal language: most repositories, alphabetical tie-break, so reruns agree.
     c.execute('''CREATE TEMP TABLE modal AS SELECT content_hash, language AS modal_language,
         n_repos AS modal_language_repos FROM (
@@ -200,8 +216,10 @@ def main():
         median(stars) AS median_stars, max(stars) AS max_stars, min(stars) AS min_stars,
         median(repo_age_days) AS median_repo_age_days, max(repo_age_days) AS max_repo_age_days
         FROM content_repos GROUP BY content_hash''')
-    c.execute('''CREATE TEMP TABLE features AS SELECT a.*, m.modal_language, m.modal_language_repos
-        FROM aggregated a LEFT JOIN modal m USING(content_hash)''')
+    c.execute('''CREATE TEMP TABLE features AS SELECT a.*, m.modal_language, m.modal_language_repos,
+        n.shuffled_median_stars
+        FROM aggregated a LEFT JOIN modal m USING(content_hash)
+        JOIN shuffled n USING(content_hash)''')
 
     n = scalar('SELECT count(*) FROM reuse')
     require(scalar('SELECT count(*) FROM features') == n
@@ -233,7 +251,8 @@ def main():
 
     p99 = scalar('SELECT quantile_cont(repo_count, .99) FROM features')
     correlations = []
-    for feature in ['median_stars', 'max_stars', 'median_repo_age_days', 'max_repo_age_days']:
+    for feature in ['median_stars', 'shuffled_median_stars', 'max_stars',
+                    'median_repo_age_days', 'max_repo_age_days']:
         for scope, predicate in SCOPES.items():
             stats = rows(SPEARMAN.format(feature=feature, predicate=predicate.format(p99=p99)))[0]
             require(stats['n_contents'] > 1 and stats['spearman_repo_count'] == stats['spearman_repo_count'],
@@ -266,7 +285,7 @@ def main():
 
     languages = rows(f'''SELECT modal_language AS language, {GROUP_STATS}
         FROM features WHERE modal_language IS NOT NULL
-        GROUP BY modal_language ORDER BY n_contents DESC''')
+        GROUP BY modal_language ORDER BY n_contents DESC, language''')
     write_csv(out / 'repository_languages.csv', languages)
     top = sorted(languages[:TOP_LANGUAGES], key=lambda g: g['reuse_prevalence'], reverse=True)
     fig, ax = plt.subplots(figsize=(11, 6))
@@ -299,6 +318,10 @@ def main():
         contents_with_no_detected_language=scalar("SELECT count(*) FROM features WHERE modal_language = 'none'"),
         distinct_modal_languages=len(languages),
         median_stars_spearman_repo_count=correlations[0]['spearman_repo_count'],
+        median_stars_spearman_reused_only=next(r['spearman_repo_count'] for r in correlations
+            if r['feature'] == 'median_stars' and r['scope'] == 'reused_only'),
+        shuffled_median_stars_spearman_reused_only=next(r['spearman_repo_count'] for r in correlations
+            if r['feature'] == 'shuffled_median_stars' and r['scope'] == 'reused_only'),
         max_stars_spearman_repo_count=next(r['spearman_repo_count'] for r in correlations
                                            if r['feature'] == 'max_stars' and r['scope'] == 'all_contents'),
         median_age_spearman_repo_count=next(r['spearman_repo_count'] for r in correlations
@@ -317,6 +340,8 @@ def main():
         reuse_counts_match_q1='passed', join_cardinality='passed',
         output_parquet_roundtrip='passed', bin_coverage='passed',
         aggregation='median primary, maximum as sensitivity only; modal language with alphabetical tie-break',
+        star_permutation_null=dict(seed=SHUFFLE_SEED, preserves='repository counts and the star distribution',
+            destroys='the link between a content and the stars of its repositories'),
         output_features_sha256=file_hash(target), summary=summary, correlations=correlations,
         star_distribution=rows('''SELECT count(*) AS n_contents, median(median_stars) AS median_of_medians,
             quantile_cont(median_stars, .9) AS p90, quantile_cont(median_stars, .99) AS p99,
@@ -325,7 +350,8 @@ def main():
             count(*) AS n_contents FROM features GROUP BY ALL ORDER BY complete_metadata'''),
         fork_coverage=rows('''SELECT fork_repo_count > 0 AS touches_a_fork,
             repos_with_metadata < repo_count AS fork_status_partly_unknown,
-            count(*) AS n_contents FROM features GROUP BY ALL ORDER BY n_contents DESC'''),
+            count(*) AS n_contents FROM features GROUP BY ALL
+            ORDER BY touches_a_fork, fork_status_partly_unknown'''),
         languages=languages, groups=groups)
     (out / 'repository_audit.json').write_text(json.dumps(audit, indent=2) + '\n')
     print(json.dumps(summary, indent=2), flush=True)

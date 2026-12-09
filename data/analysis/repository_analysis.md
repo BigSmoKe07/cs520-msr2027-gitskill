@@ -16,9 +16,11 @@ content–repository pairs, 1,877,981 unique contents.
 ### Experiment 1: repository popularity
 
 Median stars across a content's repositories has a weak positive association
-with repository count (Spearman rho = 0.0995, average ranks for ties). The
-binned relationship is not monotonic, so popularity should not be described as
-uniformly raising reuse.
+with repository count (Spearman rho = 0.0995, average ranks for ties). Most of
+that is an artifact: permuting stars across repositories, which keeps every
+repository count and the whole star distribution but destroys the link to the
+content, still gives rho = 0.0633. The binned relationship is also not
+monotonic, so popularity should not be described as uniformly raising reuse.
 
 | Median stars | Contents | Mean repositories | Reused in 2+ repositories |
 | --- | ---: | ---: | ---: |
@@ -86,11 +88,12 @@ likely separates kinds of repositories, such as documentation or catalogue
 sites, rather than kinds of skills. Full statistics for all 291 languages,
 including medians, P95, and maxima, are in `repository_languages.csv`.
 
-### Sensitivity: the reversal inside reused contents
+### Sensitivity: aggregation artifacts and the reversal inside reused contents
 
 | Feature | All contents | Reused only | Multi-owner only | Excluding above P99 reuse | No known forks |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | median_stars | 0.0995 | −0.3929 | −0.5093 | 0.1272 | 0.0995 |
+| **shuffled_median_stars (null)** | **0.0633** | **−0.2552** | **−0.2547** | **0.0714** | **0.0633** |
 | max_stars | 0.3339 | 0.2948 | 0.2384 | 0.3107 | 0.3339 |
 | median_repo_age_days | 0.0800 | −0.2256 | −0.1696 | 0.0910 | 0.0800 |
 | max_repo_age_days | 0.3162 | 0.3242 | 0.3624 | 0.2938 | 0.3162 |
@@ -98,22 +101,37 @@ including medians, P95, and maxima, are in `repository_languages.csv`.
 Spearman rho against repository count; `repository_correlations.csv` also has
 the owner-count column and the exact n per cell.
 
-Median stars flips from +0.0995 over all contents to −0.3929 among reused
-contents and −0.5093 among contents in two or more owner accounts. The sign
-depends entirely on the sample. Being in a starred repository at all goes with
-being copied, but among contents that are already copied, the heavily copied
-ones sit in **less** popular repositories: widely copied material spreads into
-many small repositories, which drags the median down. Median age behaves the
-same way, +0.0800 against −0.2256. Any single number for "stars and reuse" is
-therefore misleading without its sample, and Member 4's model should carry
-this reversal.
+**Every aggregate is coupled to the outcome by construction.** A content in N
+repositories has its features aggregated over those same N repositories, and
+the behaviour of an aggregate depends on N by itself. The null row above makes
+this concrete: stars are permuted across all 3,127,142 content–repository rows
+with a fixed order, so every repository count and the whole star distribution
+survive and only the content's link to its stars is destroyed. Any association
+left is produced by the aggregation alone. Its n differs slightly from the
+observed row because the permutation moves the 515 metadata-less repositories'
+missing stars onto different contents.
 
-**The maximum aggregates are inflated by construction.** Drawing more
-repositories raises the expected maximum of any repository property, so
+Median stars flips from +0.0995 over all contents to −0.3929 among reused
+contents and −0.5093 among contents in two or more owner accounts, but the
+null flips too, to −0.2552 and −0.2547. Roughly two-thirds of the reused-only
+reversal is therefore mechanical: medians over more repositories pull toward
+the low population median, while single-repository contents keep the full
+heavy tail. The observed value is still clearly below the null in both reused
+scopes, and the gap is widest for multi-owner contents (−0.5093 against
+−0.2547), so some genuine negative association remains. It is about half the
+size the raw number suggests. Median age almost certainly carries the same
+artifact; no null was computed for it.
+
+**The maximum aggregates are inflated the same way, more strongly.** Drawing
+more repositories raises the expected maximum of any repository property, so
 `max_stars` (+0.3339) and `max_repo_age_days` (+0.3162) correlate with
 repository count partly because repository count is their sample size. They
 are reported as a sensitivity check only, never as the headline, and should
 not be read as evidence that popular or old repositories drive reuse.
+
+The practical rule for Member 4: treat the repository terms as coupled to the
+outcome and headline the skill-level terms, which are properties of the
+content itself and carry no such coupling.
 
 Forks are effectively absent: 3 of 282,200 repositories are forks, touching
 6 contents, so the `no_known_forks` scope changes nothing beyond the fifth
@@ -132,6 +150,7 @@ material effect on this dataset.
 | Language | Modal language, alphabetical tie-break, `none` kept as a category |
 | Forks | `fork_repo_count` and `nonfork_repo_count` kept separately |
 | Missing metadata | Excluded from aggregates, never read as zero |
+| Artifact check | `shuffled_median_stars`, a seeded permutation null |
 
 ## Data processing
 
@@ -151,11 +170,17 @@ material effect on this dataset.
   their reuse counts and get NULL features rather than zeros.
 - Keep every content in the export, singletons included. Scopes are applied
   only when computing statistics.
+- Build `shuffled_median_stars` from a fixed permutation of stars over the
+  content–repository rows (seed 20261209) and require the row count and star
+  total to survive it. It is a diagnostic null, not a feature to model.
 
 ## Limitations
 
 - Repository features describe where a content was found, not where it came
   from. The data cannot identify an original repository or author.
+- Aggregates are computed over the same repositories that define the outcome,
+  so part of every association here is mechanical. The permutation null
+  measures how much, for stars.
 - The repositories used to build these features are the same repositories that
   define the outcome, so the two are not independent by construction. This is
   clearest in the maximum aggregates.
