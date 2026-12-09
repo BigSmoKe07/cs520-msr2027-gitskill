@@ -17,9 +17,11 @@ description length goes with 0.74 to 0.89 times the repository count across
 five models. The two results measure different things rather than disagreeing.
 In that model sample 84.7% of contents sit at zero extra repositories, so the
 ranks are mostly ties and a monotone ordering barely exists, while an incidence
-rate ratio tracks a mean the long tail dominates. The model also holds skill
-body size fixed, and body size carries the opposite sign, so its description
-term is a partial effect that no unadjusted correlation can show. Read the
+rate ratio tracks a mean the long tail dominates. The group means below are not
+monotone either: mean repositories rise from 1.4583 under five words to 1.8350
+at 20 to 40, then fall to 1.1868 above 320. A rank coefficient over the whole
+range nets those two directions out to nearly nothing, while a log-linear rate
+ratio follows the falling part, which holds most of the data. Read the
 coefficients below as the strength of an ordering over all contents, and
 Member 4's as the size of an effect on the expected number of copies:
 [modeling_analysis.md](modeling_analysis.md).
