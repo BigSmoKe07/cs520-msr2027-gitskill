@@ -145,14 +145,46 @@ expected and does not change any reported figure.
 
 - Content hashes match byte-identical files only, so modified copies are
   missed and all reuse figures are lower bounds.
-- Repository metadata is stored for one representative per content, and no
-  field identifies which repository created a skill. Repository-level results
-  are associations over where a skill was found.
+- The dataset enriches one representative per content with the skill's full
+  text and folder contents, so skill-level features describe that
+  representative. Repository metadata comes from the separate repository table
+  covering all 282,200 repositories, so the medians are taken over genuinely
+  differing values (median and maximum stars differ for 85.2% of reused
+  contents). No field identifies which repository created a skill, so
+  repository-level results describe where a skill was found, not where it came
+  from.
 - Everything reported is an association. Nothing here supports a causal claim.
 - 21.2% of contents fall outside the RQ2 model sample, mostly for a missing
   description or a truncated composition, and they are not missing at random.
 - Forks are 3 of 282,200 repositories, so the planned fork robustness check
   cannot distinguish anything on this dataset.
+
+## The report
+
+`report/report.tex` is the final write-up; `report/report.pdf` is the built
+copy. Rebuild it with a TeX Live installation:
+
+```
+cd report
+pdflatex report.tex && bibtex report && pdflatex report.tex && pdflatex report.tex
+```
+
+Every table and figure in the report comes from a committed output of the
+pipeline above:
+
+| Report item | Produced by | Output read |
+| --- | --- | --- |
+| Table 1 (data points per analysis) | all scripts | each `*_summary.json` / `*.csv` |
+| Table 2 (concentration) | `analyze_reuse_concentration.py` | `concentration_metrics.csv` |
+| Table 3 (negative binomial) | `model_reuse.py` | `modeling_coefficients.csv` |
+| Table 4 (permutation nulls) | `analyze_repositories.py` | `repository_correlations.csv` |
+| Figure 1 (concentration curve) | `analyze_reuse_concentration.py` | `concentration_curve.png` |
+| Figure 2 (language tie-break) | `analyze_repositories.py` | `repository_language_reuse.png` |
+| RQ1 prevalence figures | `analyze_reuse_prevalence.py` | `reuse_summary.csv` |
+| Head/top-1% coding shares | `classify_reused_skills.py` | `qualitative_summary.csv` |
+| Description correlations | `analyze_descriptions.py` | `description_correlations.csv`, `description_groups.csv` |
+| Structure prevalences | `analyze_structure.py` | `structure_resource_groups.csv` |
+| Overdispersion, fit check | `model_reuse.py` | `modeling_summary.json`, `modeling_fit_check.csv` |
 
 [plan.md](plan.md) is the task split; [project_overview.md](project_overview.md)
 is the original proposal.
