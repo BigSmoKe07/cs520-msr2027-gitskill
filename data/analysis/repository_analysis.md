@@ -124,12 +124,21 @@ scopes, and the gap is widest for multi-owner contents (−0.5093 against
 −0.2547), so some genuine negative association remains. It is about half the
 size the raw number suggests. **Age behaves differently, and mostly survives its null.** Median age flips
 from +0.0800 to −0.2256 among reused contents, but its null moves only from
-+0.0246 to −0.0460, so roughly four fifths of the age reversal is genuine. The
-contrast with stars is explained by their distributions: stars span zero to
-383,040 with a median of 1, so a median over more repositories collapses hard
-toward the population median, while repository age is bounded by GitHub's own
-lifetime and 82.5% of contents already sit in the youngest band. Older
-repositories really do hold less-copied skills.
++0.0246 to −0.0460. The artifact accounts for about a third of the all-contents
+figure and a fifth of the reused-only one, so most of the age association is not
+median-of-N shrinkage. The contrast with stars is explained by their
+distributions: stars span zero to 383,040 with a median of 1, so a median over
+more repositories collapses hard toward the population median, while repository
+age is bounded by GitHub's own lifetime and 82.5% of contents already sit in the
+youngest band.
+
+What the null does **not** settle is the sign, which depends on how reuse is
+measured. Over all contents the rank association is positive (+0.0800); among
+reused contents it is negative (−0.2256); the binned table above shows the
+oldest repositories with by far the lowest chance of any reuse (1.39%); and
+Member 4's adjusted model puts the coefficient marginally above one. The
+permutation null rules out one specific artifact, not the sample dependence that
+affects every aggregate here. Quote age with the measure attached.
 
 **The maximum aggregates are inflated the same way, more strongly.** Drawing
 more repositories raises the expected maximum of any repository property, so
